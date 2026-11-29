@@ -38,7 +38,7 @@ async function call(action,data={}){
  const d=await r.json();if(!r.ok)throw Error(d.message||'Synchronisation indisponible');return d;
 }
 function validRemote(x){try{return !!validateLibrary({format:'guiltanas-cof2-campaigns-1',library:x});}catch{return false;}}
-function sameData(a,b){try{return JSON.stringify(a)===JSON.stringify(b)}catch{return false}}
+function sameData(a,b){try{const canonical=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);return canonical(a)===canonical(b)}catch{return false}}
 function backupLocal(reason){
  const payload={format:'guiltanas-cof2-campaigns-1',library,reason,savedAt:new Date().toISOString()};
  try{localStorage.setItem(backupKey,JSON.stringify(payload));}catch{}
