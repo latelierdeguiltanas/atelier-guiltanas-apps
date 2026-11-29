@@ -89,8 +89,44 @@ if(!library){const c=newCampaign(query.get('name')||'Ma campagne',query.get('for
 if(!Array.isArray(library.campaigns)||!library.campaigns.length)throw Error('Bibliothèque de combat invalide.');
 let current=library.campaigns.find(c=>c.id===library.selected)||library.campaigns[0],blocked=false;
 const islandAccess=query.get('pack')==='island'||library.campaigns.some(c=>c.pack);
-function persistLibrary(){if(blocked)throw Error('Cet espace a changé dans un autre onglet. Rechargez la page.');localStorage.setItem(LIBRARY_KEY,JSON.stringify(library));}
-window.addEventListener('storage',e=>{if(e.key===LIBRARY_KEY&&!blocked){blocked=true;alert('Les préparations ont changé dans un autre onglet. Rechargez cette page avant de continuer.');}});
+let lastKnownLibrary=JSON.stringify(library);
+function persistLibrary(){
+ if(blocked)throw Error('Une modification concurrente non sauvegardée nécessite une vérification. Exporte une copie avant de recharger.');
+ const next=JSON.stringify(library);
+ if(next!==lastKnownLibrary||localStorage.getItem(LIBRARY_KEY)!==next){
+  localStorage.setItem(LIBRARY_KEY,next);
+  lastKnownLibrary=next;
+ }
+}
+window.addEventListener('storage',event=>{
+ if(event.key!==LIBRARY_KEY||blocked)return;
+ if(!event.newValue||event.newValue===lastKnownLibrary)return;
+ let incoming;
+ try{
+  incoming=JSON.parse(event.newValue);
+  validateLibrary({format:'guiltanas-cof2-campaigns-1',library:incoming});
+ }catch(error){console.warn('Mise à jour combat ignorée : version externe illisible',error);return;}
+ // Si le joueur n'a rien modifié depuis le dernier enregistrement local,
+ // l'autre onglet est la nouvelle source valide : aucune raison de verrouiller.
+ if(JSON.stringify(library)===lastKnownLibrary){
+  library=incoming;
+  current=library.campaigns.find(c=>c.id===library.selected)||library.campaigns[0];
+  state=current.state;
+  lastKnownLibrary=event.newValue;
+  if(document.body?.classList.contains('campaign-home')){
+   showCampaignHome();
+  }else{
+   const el=document.getElementById('cloudSyncStatus');
+   if(el)el.textContent='Combat actualisé sur cet appareil ✓';
+   // La page de combat ouverte peut contenir d'anciens champs.
+   // Retour à l'écran de sélection sans auto-écraser une sauvegarde.
+   showCampaignHome();
+  }
+  return;
+ }
+ blocked=true;
+ alert('Un autre onglet a changé ce combat pendant une modification non enregistrée. Tes données restent en mémoire : exporte la sauvegarde avant de recharger.');
+});
 save=function(){current.state=state;persistLibrary();};
 const baseRecommend=recommend,baseBestiary=renderBestiary,baseMonster=openMonster;
 recommend=function(){if(!ENCOUNTERS[encounter.value]){state.lastRecommendation=null;recommendation.innerHTML='<p class="result">Aucun combat préparé. Créez une rencontre, ou ajoutez la campagne Île aux Tempêtes.</p>';return;}baseRecommend();if(current.encounters[encounter.value])recommendation.querySelector('.why').textContent='Composition manuelle du MJ : ajustez les quantités et validez la difficulté en fonction de votre groupe. Aucun renfort automatique.';};
