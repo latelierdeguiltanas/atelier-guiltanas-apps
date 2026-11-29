@@ -159,7 +159,7 @@ async function init(){
  lastSaved=JSON.stringify(remote.library);
  window.addEventListener('storage',e=>{if(e.key===key)changed()});
  const isIsland=t=>t.scenario?.copyright==='external-personal-use'&&/tempêtes/i.test(t.scenario?.name||'');
- const battleUrl='../../gestionnaire-combat-cof2/multi/?space='+encodeURIComponent(tableId)+'&name='+encodeURIComponent(table.name)+'&format=campaign'+(isIsland(table)?'&pack=island&party=empty':'');
+ const battleUrl='../../gestionnaire-combat-cof2/multi/?space='+encodeURIComponent(tableId)+'&name='+encodeURIComponent(table.name)+'&format=campaign&portal=1'+(isIsland(table)?'&pack=island&party=empty':'');
  $('battle').src=battleUrl;
  $('battle').hidden=false;$('feedback').hidden=true;
  status(conflict?'Conflit : exporte la préparation avant de recharger':'Combat connecté à ton compte MJ ✓',conflict);
