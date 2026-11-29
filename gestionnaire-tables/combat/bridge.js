@@ -9,11 +9,20 @@ const params=new URLSearchParams(location.search),tableId=params.get('table')||'
 const validUUID=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
 const key='guiltanas_cof2_campaigns_v1_'+tableId;
 const draftKey='guiltanas.mj.combat-draft.'+tableId;
+const backupKey='guiltanas.mj.combat-old-copy.'+tableId;
 const maxSize=2400000;
 let client,ownerId='',table,revision=0,dirty=false,conflict=false,sending=false,lastSaved='',timer=null,lastRemoteAt=0;
 const status=(value,bad=false)=>{$('status').textContent=value;$('status').classList.toggle('bad',!!bad)};
 const info=(value,error=false)=>{$('feedback').textContent=value;$('feedback').classList.toggle('error',!!error);$('feedback').hidden=false};
 const parsed=s=>{try{return JSON.parse(s||'null')}catch{return null}};
+function canonical(value){
+ return JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+}
+const sameLibrary=(a,b)=>validLibrary(a)&&validLibrary(b)&&canonical(a)===canonical(b);
+function keepOldCopy(lib,reason){
+ if(!validLibrary(lib))return;
+ try{localStorage.setItem(backupKey,JSON.stringify({library:lib,at:new Date().toISOString(),reason}))}catch{}
+}
 const safeName=s=>String(s||'').replace(/[^a-z0-9_.-]/gi,'-').slice(0,80);
 function validLibrary(data){
  if(!data||data.version!==1||!Array.isArray(data.campaigns)||data.campaigns.length<1||data.campaigns.length>100)return false;
@@ -30,7 +39,7 @@ function preserveDraft(lib){
 }
 function snapshot(){const d=readLocal();return d?JSON.stringify(d):''}
 function saveFile(){
- const data=readLocal();
+ const data=readLocal()||parsed(localStorage.getItem(backupKey))?.library;
  if(!data){info('Aucune préparation locale à exporter.',true);return}
  const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
  const u=URL.createObjectURL(b),a=document.createElement('a');
@@ -93,9 +102,21 @@ async function checkOtherDevice(){
  try{
   const r=await fetchRemote();
   if(r&&r.revision>revision){
+   const local=readLocal();
+   if(sameLibrary(r.library,local)){
+    revision=r.revision;lastSaved=snapshot();status('Combat déjà à jour ✓');return;
+   }
+   // The currently displayed campaign is clean. Receiving a new revision
+   // is a normal synchronization, not a reason to permanently lock it.
+   if(!readDraft()&&snapshot()===lastSaved&&validLibrary(r.library)){
+    keepOldCopy(local,'Ancienne version avant actualisation automatique');
+    localStorage.setItem(key,JSON.stringify(r.library));
+    revision=r.revision;lastSaved=JSON.stringify(r.library);
+    status('Combat actualisé depuis le cloud ✓');return;
+   }
    conflict=true;$('reload').hidden=false;
-   status('Une autre session a modifié ce combat',true);
-   info('Pour éviter d’effacer des actions, ferme le combat après avoir exporté ta copie si nécessaire, puis clique sur « Recharger depuis le cloud ».',true);
+   status('Des modifications non enregistrées existent sur cet appareil',true);
+   info('Sauvegarde locale différente de la version en ligne. Exporte ta copie avant de choisir la version à garder.',true);
   }
  }catch{/* Ne pas masquer le combat en cas de perte de connexion. */}
 }
@@ -117,14 +138,24 @@ async function init(){
  if(!remote||!validLibrary(remote.library))throw Error('Bibliothèque de combat distante invalide. Aucune donnée locale écrasée.');
  revision=remote.revision;
  const draft=readDraft();
- if(draft){
-  // Never discard an offline draft simply because cloud changed elsewhere.
+ if(draft&&sameLibrary(draft.library,remote.library)){
+  // A previous write was accepted, or a now-stale draft is already identical:
+  // clearing it avoids a permanent "another device" false conflict.
+  localStorage.removeItem(draftKey);
+  local=remote.library;
+ }else if(draft){
   if(draft.baseRevision!==revision)conflict=true;
-  local=draft.library;
-  dirty=true;
- }else local=remote.library;
+  local=draft.library;dirty=true;
+ }else{
+  // A valid local copy may predate a successful cloud write on another
+  // device. Retain it for recovery, then load the canonical cloud version.
+  if(local&&!sameLibrary(local,remote.library)){
+   keepOldCopy(local,'Copie locale différente avant ouverture du cloud');
+  }
+  local=remote.library;
+ }
  if(!validLibrary(local))throw Error('Bibliothèque de combat locale invalide.');
- localStorage.setItem(key,JSON.stringify(local));
+ if(!sameLibrary(readLocal(),local))localStorage.setItem(key,JSON.stringify(local));
  lastSaved=JSON.stringify(remote.library);
  window.addEventListener('storage',e=>{if(e.key===key)changed()});
  $('battle').src='../../gestionnaire-combat-cof2/multi/?space='+encodeURIComponent(tableId)+'&name='+encodeURIComponent(table.name)+'&format=campaign';
@@ -144,7 +175,7 @@ $('reload').addEventListener('click',async()=>{
   location.reload();
  }catch(e){info('Actualisation impossible : '+e.message,true)}
 });
-window.addEventListener('online',()=>{if(dirty)upload();else checkOtherDevice()});
+window.addEventListener('online',()=>{if(dirty&&!conflict)upload();else checkOtherDevice()});
 window.addEventListener('pagehide',()=>{if(dirty){const lib=readLocal();if(lib)preserveDraft(lib)}});
 init().catch(error=>{status('Connexion indisponible',true);info(error.message,true);$('return').hidden=false});
 })();
