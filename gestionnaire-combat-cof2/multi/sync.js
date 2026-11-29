@@ -1,5 +1,8 @@
 // Synchronisation distante optionnelle : activée uniquement avec le lien MJ du hub.
 (()=>{
+// Le pont de compte MJ synchronise déjà cette campagne avec Supabase.
+// Ne jamais lancer simultanément l'ancien mécanisme de synchronisation.
+if(new URLSearchParams(location.search).get('portal')==='1')return;
 const API='https://jitatmdbipjkvjstcgdc.supabase.co/rest/v1/rpc/hcfg_combat_api';
 const BASTIDE_API='https://jitatmdbipjkvjstcgdc.supabase.co/functions/v1/bastide-session?action=combat-library';
 const KEY='sb_publishable_XKVr4_kE2qsywCTgurH0CQ_GTXrEFeU';
