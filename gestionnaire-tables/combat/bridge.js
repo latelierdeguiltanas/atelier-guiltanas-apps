@@ -125,7 +125,7 @@ async function init(){
  if(!window.supabase?.createClient)throw Error('Module de connexion indisponible.');
  client=window.supabase.createClient(API,PUBLISHABLE,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  const {data:{user},error:authError}=await client.auth.getUser();
- if(authError||!user)throw Error('Compte MJ non connecté sur cet appareil. Connecte-toi dans le Gestionnaire de tables.');
+ if(authError||!user)throw Error('Compte MJ non connecté dans ce navigateur. Ouvre « Mes tables », connecte-toi avec le même compte, puis lance le combat depuis la table.');
  ownerId=user.id;
  const ws=await client.from('guiltanas_mj_workspaces').select('payload').eq('owner_id',ownerId).single();
  if(ws.error)throw ws.error;
@@ -158,7 +158,9 @@ async function init(){
  if(!sameLibrary(readLocal(),local))localStorage.setItem(key,JSON.stringify(local));
  lastSaved=JSON.stringify(remote.library);
  window.addEventListener('storage',e=>{if(e.key===key)changed()});
- $('battle').src='../../gestionnaire-combat-cof2/multi/?space='+encodeURIComponent(tableId)+'&name='+encodeURIComponent(table.name)+'&format=campaign';
+ const isIsland=t=>t.scenario?.copyright==='external-personal-use'&&/tempêtes/i.test(t.scenario?.name||'');
+ const battleUrl='../../gestionnaire-combat-cof2/multi/?space='+encodeURIComponent(tableId)+'&name='+encodeURIComponent(table.name)+'&format=campaign'+(isIsland(table)?'&pack=island&party=empty':'');
+ $('battle').src=battleUrl;
  $('battle').hidden=false;$('feedback').hidden=true;
  status(conflict?'Conflit : exporte la préparation avant de recharger':'Combat connecté à ton compte MJ ✓',conflict);
  if(conflict){$('reload').hidden=false;info('Une préparation de cet appareil n’est pas identique à celle du cloud. Exporte-la avant de choisir la copie à garder.',true)}
