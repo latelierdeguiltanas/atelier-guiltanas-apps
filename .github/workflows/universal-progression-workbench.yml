@@ -1,0 +1,33 @@
+name: Forge - moteur universel en construction
+on:
+  push:
+    paths:
+      - '.github/workflows/universal-progression-workbench.yml'
+      - 'forge-of-heroes/progression/universal/**'
+      - 'forge-of-heroes/scripts/build-universal-progression.cjs'
+      - 'fiches-personnages/tests/universal*.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-and-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node forge-of-heroes/scripts/build-universal-progression.cjs
+      - run: node forge-of-heroes/scripts/build-universal-progression.cjs --check
+      - run: node fiches-personnages/tests/universal-projection-oracles.cjs
+      - run: node fiches-personnages/tests/universal-progression.cjs
+      - run: node fiches-personnages/tests/universal-paths.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: universal-progression-workbench
+          path: |
+            forge-of-heroes/QA/universal-paths.json
+            forge-of-heroes/QA/universal-profiles.json
+            forge-of-heroes/progression/universal/source.json
