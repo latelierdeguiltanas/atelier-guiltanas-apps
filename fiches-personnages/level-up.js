@@ -25,7 +25,9 @@ function prepare(entry,catalog,core,storage=root.localStorage){
  core.save(storage,state.raw,{...state.data,records:{...state.data.records,[rec.key]:rec}});
  return rec;
 }
-async function open(entry){if(!entry?.id||!root.FOHPlayerLibrary.validCharacter(entry.character))throw Error('Fiche invalide.');const url=new URL('./progression/',location.href);url.searchParams.set('hero',entry.id);location.assign(url.href);}
+async function open(entry){if(!entry?.id||!root.FOHPlayerLibrary.validCharacter(entry.character))throw Error('Fiche invalide.');const c=entry.character,legacy=c.playerProgression,existingWarrior=!c.universalProgression&&(legacy?.base?.recovery?.mapping?.profileId==='class:guerrier:cof2-lb-2024'||c.paths.some(p=>p.kind==='prestige'));
+ if(existingWarrior){for(const path of ['prestige-catalog.js?v=20261123','../ENGINE/familier-fantastique.js?v=20261123-urgence-1','../ENGINE/familier-magic.js?v=20261123-invisibilite-1','../ENGINE/expert-catalog.js?v=20261123-urgence-1','../ENGINE/expert.js?v=20261123-urgence-1','prestige.js?v=20261123-gnome-expert-1','warrior.js?v=20261123-urgence-1'])await import('../forge-of-heroes/progression/'+path);await Promise.all([import('../forge-of-heroes/native-progression.js?v=20261202-level-up-1'),import('../forge-of-heroes/progression/core.js?v=20261202-level-up-1')]);const response=await fetch('../forge-of-heroes/progression/catalog.json',{cache:'no-store'});if(!response.ok)throw Error('Les règles de progression ne sont pas accessibles.');const catalog=await response.json(),core=root.FOHProgression.create(catalog),rec=prepare(entry,catalog,core),url=new URL('../forge-of-heroes/progression/',location.href);url.searchParams.set('hero',rec.key);url.searchParams.set('from','player');location.assign(url.href);return;}
+ const url=new URL('../fiches-personnages/progression/',location.href);url.searchParams.set('hero',entry.id);location.assign(url.href);}
 
 root.FOHPlayerLevelUp={prepare,open};
 if(typeof module==='object')module.exports=root.FOHPlayerLevelUp;
