@@ -4,7 +4,7 @@ function prepare(entry,catalog,core,storage=root.localStorage){
  if(!entry?.id?.startsWith('forge:')||!root.FOHPlayerLibrary.validCharacter(entry.character))throw Error('Fiche invalide : aucun personnage modifié.');
  const heroId=entry.id.slice(6),c=clone(entry.character),state=core.read(storage);
  let rec=c.playerProgression||Object.values(state.data.records).find(r=>r.base.nativeHeroId===heroId);
- if(rec){rec=clone(rec);core.validate(rec);if(rec.head.level<c.level)throw Error('Le carnet est plus ancien que la fiche. Restaure le dernier carnet avant de poursuivre.');}
+ if(rec){rec=clone(rec);core.validate(rec);if(rec.base.nativeHeroId!==heroId)throw Error('Ce carnet appartient à un autre personnage. Aucune sauvegarde modifiée.');if(rec.head.level<c.level)throw Error('Le carnet est plus ancien que la fiche. Restaure le dernier carnet avant de poursuivre.');}
  else{
   if(c.level!==1)throw Error('Le carnet des niveaux précédents manque sur cet appareil. Restaure la dernière sauvegarde du personnage.');
   const ids=[...new Set([...(c.forgeSnapshot?.equipmentRules?.masteryProfiles||[]),...c.paths.map(p=>catalog.paths.find(ref=>ref.id===p.pathId)?.classId)].filter(Boolean))];
@@ -26,7 +26,7 @@ function prepare(entry,catalog,core,storage=root.localStorage){
  return rec;
 }
 async function open(entry){
- await Promise.all([import('../forge-of-heroes/native-progression.js'),import('../forge-of-heroes/progression/core.js')]);
+ await Promise.all([import('../forge-of-heroes/native-progression.js?v=20261202-level-up-1'),import('../forge-of-heroes/progression/core.js?v=20261202-level-up-1')]);
  const r=await fetch('../forge-of-heroes/progression/catalog.json',{cache:'no-store'});if(!r.ok)throw Error('Les règles de progression ne sont pas accessibles. Réessaie avec Internet.');
  const catalog=await r.json(),core=root.FOHProgression.create(catalog),rec=prepare(entry,catalog,core);
  const url=new URL('../forge-of-heroes/progression/',location.href);url.searchParams.set('hero',rec.key);url.searchParams.set('from','player');location.assign(url.href);
