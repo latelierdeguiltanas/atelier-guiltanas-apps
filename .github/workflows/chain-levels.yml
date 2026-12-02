@@ -15,7 +15,7 @@ permissions:
 jobs:
   matrix:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,6 +25,7 @@ jobs:
       - run: node fiches-personnages/tests/chain-matrix.cjs --hybrids
       - run: node fiches-personnages/tests/chain-levels.cjs
       - run: node fiches-personnages/tests/chain-migrations.cjs
+      - run: node fiches-personnages/tests/chain-histories.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

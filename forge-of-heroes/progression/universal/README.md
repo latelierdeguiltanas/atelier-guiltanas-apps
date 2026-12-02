@@ -1,44 +1,28 @@
-# Moteur général de progression — travail non livré
+# Progression des fiches personnelles
 
-Objectif demandé : toutes les fiches créées dans Forge, du niveau 2 aux niveaux suivants, sans liste technique de profils admis. Les prérequis, budgets et restrictions du jeu restent applicables.
+L’écran `fiches-personnages/progression/` permet de préparer, contrôler et sauvegarder chaque niveau, puis de revenir à la fiche ou de préparer immédiatement le suivant. Le point d’entrée habituel de la fiche et celui du héros Forge ouvrent ce même parcours.
 
-## État réel
+Le moteur est construit depuis la source de création publiée sans modifier `forge-of-heroes/index.html`. Les projections avant/après conservent les valeurs acquises, appliquent les achats et calculent les gains de niveau. Les choix sont demandés au joueur, conservés dans le carnet, rejoués après rechargement et exportables avec le personnage. Les données de partie, notes et inventaire sont préservées. Une révision concurrente interdit l’écrasement.
 
-Ce répertoire contient une refonte en construction. Aucun écran de production ne l’utilise. La correction N1 → N2 déjà publiée reste distincte. `allCharactersCertified` et `productionEnabled` restent faux dans les preuves.
+## Vérifications
 
-La méthode `projectLevel` réutilise les effets sémantiques, permanents et les calculs des voies du moteur de création. Le code est construit depuis le seul `index.html` publié, sans modifier ce fichier. Les projections avant/après permettent de conserver les valeurs de départ, d’ajouter les gains de niveau et d’appliquer les changements de rang sans recopier une liste de bonus par personnage.
+La suite `chain-levels.yml` vérifie cinq gains successifs jusqu’au niveau 6 : 468 couples profil/peuple, 306 hybrides ordonnés et 22 parcours réels au clic sur écran mobile. Les scénarios complémentaires couvrent les historiques, des créations sans profil, les quatre archétypes du groupe et la récupération de fiches anciennes. Les références de campagne sont des copies locales importées dans les fiches personnelles ; ces tests ne modifient pas le serveur des campagnes.
 
-Les PV de famille, le demi-PV des achats mixtes, le plafond d’attaque au niveau 10, les gains de CON rétroactifs et les PM des sorts sont pris en compte. Les choix persistants et les capacités accordées restent identifiés par leurs sources.
+La suite de calcul vérifie séparément les gains rétroactifs de CON, les attaques après le niveau 10, les ressources et la reproductibilité. Les parcours des 95 voies jusqu’au rang 5 vérifient leur accessibilité, pas l’ensemble des effets de toutes les combinaisons.
 
-## Preuves exécutées
+## Limites du périmètre validé
 
-- Un parcours humain de chacun des 18 profils présents jusqu’au niveau 12.
-- Un parcours de chacune des 95 voies de profil présentes, y compris les cinq voies optionnelles et la variante arbalétrier, jusqu’au rang 5.
-- Oracles numériques indépendants : gain rétroactif de CON au niveau 8 et Vigueur au nouveau rang ; arrêt des gains d’attaque après le niveau 10 ; PV au niveau 11 ; PM d’un nouveau sort ; reproductibilité du calcul.
-
-Ces parcours prouvent l’accessibilité des achats et le fonctionnement du calcul sur leurs données de test. Ils ne prouvent pas tous les effets numériques de chaque capacité ni toutes les combinaisons de personnages. Le choix de certaines capacités impose des options légales : ces options sont renseignées par les scénarios de test, elles ne sont pas choisies à la place du joueur en production.
-
-## Travail restant avant livraison générale
-
-1. Brancher le moteur sur le carnet et les fiches, présenter tous les choix requis dans l’interface et vérifier le retour à la fiche.
-2. Migrer les sauvegardes existantes en préservant leur historique et les valeurs acquises ; traiter les fiches dépourvues de données complètes de création.
-3. Vérifier les 27 voies de peuple, les historiques et leurs capacités accordées, les hybrides et les créations sans profil. Le prototype conserve encore des règles d’accès à généraliser : il ne satisfait donc pas encore l’absence de restrictions techniques demandée.
-4. Intégrer et vérifier les voies de prestige, leurs prérequis et leurs effets. Les catalogues existants ne sont pas à eux seuls une intégration de progression.
-5. Vérifier les gains permanents, les choix qui évoluent avec le rang, les interactions d’équipement et les compagnons sur les parcours concernés.
-6. Rejouer les passages réels dans le navigateur, sauvegarde, rechargement, export et restauration sur un autre appareil.
-
-Aucune certification globale ni publication automatique de ce prototype ne doit être déduite des résultats de test.
+Ces preuves ne constituent pas une certification universelle de chaque pouvoir. Les voies de prestige et l’ensemble des effets de haut niveau restent à intégrer ou à vérifier. Le serveur historique de campagne n’est pas modifié par cette livraison. Les anciennes fiches sans informations suffisantes sont conservées et signalées plutôt que remplacées par une reconstruction arbitraire.
 
 ## Reproduction
 
-Depuis la racine du dépôt :
-
 ```sh
 node forge-of-heroes/scripts/build-universal-progression.cjs
-node forge-of-heroes/scripts/build-universal-progression.cjs --check
 node fiches-personnages/tests/universal-projection-oracles.cjs
-node fiches-personnages/tests/universal-progression.cjs
-node fiches-personnages/tests/universal-paths.cjs
+node fiches-personnages/tests/chain-matrix.cjs --hybrids
+node fiches-personnages/tests/chain-levels.cjs
+node fiches-personnages/tests/chain-migrations.cjs
+node fiches-personnages/tests/chain-histories.cjs
 ```
 
-Les deux fichiers générés de données et de moteur ne sont pas suivis dans Git : ils se reconstruisent à l’identique depuis l’index de la révision testée. Les rapports QA précisent leur périmètre et leur statut non publié.
+Les fichiers générés `creation-db.json` et `creation-engine.js` sont reconstruits lors du déploiement Pages. Ils ne sont pas suivis dans Git.
