@@ -1,0 +1,28 @@
+name: Fiches interactives - passage de niveau
+on:
+  push:
+    paths:
+      - '.github/workflows/player-level-up.yml'
+      - 'fiches-personnages/level-up.js'
+      - 'fiches-personnages/tests/level-up*.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  level-up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tester les gains et les parcours mobiles
+        run: |
+          npm install --prefix /tmp/forge-test --no-package-lock playwright
+          python3 -m http.server 4173 &
+          export NODE_PATH=/tmp/forge-test/node_modules
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node fiches-personnages/tests/level-up-browser.cjs
+          node fiches-personnages/tests/vault-merge.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/native_progression_runner.cjs
