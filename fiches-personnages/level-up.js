@@ -25,12 +25,8 @@ function prepare(entry,catalog,core,storage=root.localStorage){
  core.save(storage,state.raw,{...state.data,records:{...state.data.records,[rec.key]:rec}});
  return rec;
 }
-async function open(entry){
- await Promise.all([import('../forge-of-heroes/native-progression.js?v=20261202-level-up-1'),import('../forge-of-heroes/progression/core.js?v=20261202-level-up-1')]);
- const r=await fetch('../forge-of-heroes/progression/catalog.json',{cache:'no-store'});if(!r.ok)throw Error('Les règles de progression ne sont pas accessibles. Réessaie avec Internet.');
- const catalog=await r.json(),core=root.FOHProgression.create(catalog),rec=prepare(entry,catalog,core);
- const url=new URL('../forge-of-heroes/progression/',location.href);url.searchParams.set('hero',rec.key);url.searchParams.set('from','player');location.assign(url.href);
-}
+async function open(entry){if(!entry?.id||!root.FOHPlayerLibrary.validCharacter(entry.character))throw Error('Fiche invalide.');const url=new URL('./progression/',location.href);url.searchParams.set('hero',entry.id);location.assign(url.href);}
+
 root.FOHPlayerLevelUp={prepare,open};
 if(typeof module==='object')module.exports=root.FOHPlayerLevelUp;
 })(typeof window==='undefined'?globalThis:window);

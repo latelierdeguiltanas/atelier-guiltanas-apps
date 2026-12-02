@@ -1,7 +1,7 @@
 (function(root){'use strict';
 const script=typeof document!=='undefined'?document.currentScript?.src:null,base=typeof location!=='undefined'?(script?new URL('./',script):new URL('../../fiches-personnages/',location.href)):null;
 let ready=null,catalogPromise=null;
-function library(){return ready||=(root.FOHPlayerLibrary?Promise.resolve(root.FOHPlayerLibrary):import(new URL('library.js?v=20261202-level-up-1',base).href).then(()=>{if(!root.FOHPlayerLibrary)throw Error('Le coffre de fiches n’a pas été chargé.');return root.FOHPlayerLibrary;}).catch(e=>{ready=null;throw e;}));}
+function library(){return ready||=(root.FOHPlayerLibrary?Promise.resolve(root.FOHPlayerLibrary):import(new URL('library.js?v=20261202-chain-1',base).href).then(()=>{if(!root.FOHPlayerLibrary)throw Error('Le coffre de fiches n’a pas été chargé.');return root.FOHPlayerLibrary;}).catch(e=>{ready=null;throw e;}));}
 async function catalog(){return catalogPromise||=fetch(new URL('../forge-of-heroes/progression/catalog.json',base),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Les données Forge ne sont pas disponibles.');return r.json();});}
 function sheetUrl(entry){const u=new URL('./',base);u.searchParams.set('hero',entry.id);u.searchParams.set('fromForge','1');return u.href;}function navigate(entry){root.location.assign(sheetUrl(entry));}
 async function openCharacter(character,heroId,{redirect=true}={}){const L=await library(),entry=L.upsert(character,{heroId});if(redirect)navigate(entry);return entry;}

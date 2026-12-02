@@ -23,6 +23,7 @@ jobs:
           python3 -m http.server 4173 &
           export NODE_PATH=/tmp/forge-test/node_modules
           export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/scripts/build-universal-progression.cjs
           node fiches-personnages/tests/level-up-browser.cjs
           node fiches-personnages/tests/vault-merge.cjs
           node forge-of-heroes/FINAL_FREEZE_TESTS/native_progression_runner.cjs

@@ -24,6 +24,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Préparer les règles de progression
+        run: node forge-of-heroes/scripts/build-universal-progression.cjs
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
