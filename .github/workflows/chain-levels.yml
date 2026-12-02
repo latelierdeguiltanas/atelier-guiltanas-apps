@@ -26,6 +26,7 @@ jobs:
       - run: node fiches-personnages/tests/chain-levels.cjs
       - run: node fiches-personnages/tests/chain-migrations.cjs
       - run: node fiches-personnages/tests/chain-histories.cjs
+      - run: node fiches-personnages/tests/chain-no-profile.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
