@@ -7,7 +7,7 @@ on:
       - 'fiches-personnages/level-up.js'
       - 'fiches-personnages/library.js'
       - 'fiches-personnages/fiche/**'
-      - 'fiches-personnages/tests/progression-regressions.cjs'
+      - 'fiches-personnages/tests/progression-*.cjs'
       - 'fiches-personnages/tests/chain-*.cjs'
       - 'forge-of-heroes/progression/universal/**'
       - 'forge-of-heroes/scripts/build-universal-progression.cjs'
@@ -26,6 +26,7 @@ jobs:
       - run: node forge-of-heroes/scripts/build-universal-progression.cjs
       - run: npm install --prefix /tmp/forge-regression --no-package-lock jsdom
       - run: NODE_PATH=/tmp/forge-regression/node_modules node fiches-personnages/tests/progression-regressions.cjs
+      - run: NODE_PATH=/tmp/forge-regression/node_modules node fiches-personnages/tests/progression-cloud.cjs
       - run: node fiches-personnages/tests/chain-matrix.cjs --hybrids
       - run: node fiches-personnages/tests/chain-levels.cjs
       - run: node fiches-personnages/tests/chain-migrations.cjs
