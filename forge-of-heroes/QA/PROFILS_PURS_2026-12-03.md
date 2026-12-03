@@ -1,4 +1,4 @@
-# Profils purs : parcours N1 à N7 et recette Arquebusier
+# Profils purs : parcours N1 à N7, Arquebusier et Barbare
 
 La création au clic, le transfert vers la fiche personnelle et les six montées
 jusqu’au niveau 7 passent pour les 18 profils intégrés. Chaque parcours revient
@@ -71,7 +71,7 @@ Cette livraison ne ferme pas la certification universelle N1. Elle ne prouve
 pas tous les choix, tous les objets personnalisés ou toutes les interactions
 de tous les pouvoirs des 18 profils. Le suivi des parcours et la recette
 détaillée des capacités restent distincts. La prochaine recette détaillée N7
-concerne le Barbare ; la suite Guerrier N1–N10 reste conservée séparément.
+concerne le Barde ; la suite Guerrier N1–N10 reste conservée séparément.
 
 Les dés sont lancés physiquement. Les actions disponibles, les décisions des
 victimes et les effets sur d’autres acteurs sont appliqués à la table. Le
@@ -79,3 +79,55 @@ panneau affiche les résultats et ne modifie pas une fiche adverse distante.
 Les essais mobiles sont des essais Chrome à largeur mobile. Les sauvegardes
 privées présentes uniquement sur le téléphone des joueurs ne sont pas lues.
 Le serveur historique des campagnes n’est pas modifié par cette livraison.
+
+
+## Barbare pur : recette des 25 capacités
+
+La recette de référence utilise le Livre de base fourni, p.79–82 (et les
+oppositions d’attaque p.212). Cinq carrières humaines légales N1→N7 atteignent
+chacune un rang 5 différent. Les valeurs attendues de FOR, CON, PV rétroactifs,
+DEF, INIT et critiques sont calculées indépendamment du moteur de création.
+Les 23 groupes de contrôles couvrent les 25 capacités et leurs conditions ;
+les combinaisons synthétiques de plusieurs rangs 5 restent distinguées de ces
+carrières légales. Une chaîne supplémentaire vérifie qu’une rage engagée au N3
+reste enregistrée jusqu’au N7 avec sa dépense, les blessures et le carnet.
+
+La fiche du profil pur propose désormais les attaques brutales, charges,
+enchaînements, Déchaînement d’acier et Attaque tourbillon. Les cibles traversées
+ou dans les 5 m sont renseignées à la table. Le tourbillon est limité à une fois
+par combat et ne déclenche pas Enchaînement. Les dés bonus ne sont pas doublés
+par un critique ; Briseur d’os ajoute l’étourdissement d’un round.
+
+Rage et furie partagent la réserve quotidienne (1 + nombre de voies de barbare
+au rang 4). La furie consomme deux usages, ajoute deux dés de DM et retire
+4 DEF. Les états, essais de sortie et usages persistent après sauvegarde.
+Défier la mort, Même pas mal, Peau d’acier, la résistance à la magie une fois
+par round et Vitalité débordante sont suivis par leurs actions dédiées. L’entrée
+en rage facultative après Même pas mal dépense une utilisation quotidienne.
+L’ajustement manuel des PV reste une correction directe : le bouton « Recevoir
+des dégâts » applique la RD 3 et les protections choisies.
+
+Les tatouages utilisent la caractéristique enregistrée, leur bonus magique
+ne s’ajoute pas à un bonus d’objet magique, et Étourdi devient Ralenti. Les
+actions limitées sont refusées lorsqu’on est ralenti. Les plafonds d’armure des
+actions passent de 3 à 4 avec Tour de force et à 5 avec Briseur d’os.
+
+- Code testé : `a5b0fc9a015afbf907f30c840405c9341060d132`.
+- [Barbare, moteur, DOM et cinq fiches mobiles](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/47151765125),
+  rapports récupérés des artefacts : `barbare-n7.json` et `barbare-browser.json`.
+- Les cinq parcours mobiles vérifient les actions de rang 5, les PV et les
+  usages après actualisation ; le parcours Rage vérifie aussi le mode hors connexion.
+- Contrôle manuel dans la fiche : DEF 13→9, +2d6 et réserve 3→1 avec la furie ;
+  actualisation sans perte, refus d’un second essai au même tour, puis sortie
+  au test de VOL 20 et retour à DEF 13.
+- Vérifications de création rejouées : 32 combinaisons peuple/âge/rangs,
+  sept choix de tatouage, quatre plafonds AGI/CON et ancien choix absent.
+  Rapports `QA/N1/barbare-peuples-moteur.json` et `barbare-tattoo.json`.
+- La suite mobile N1 Barbare existante passe aussi :
+  [Actions 47150864168](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/47150864168).
+- Régressions Arquebusier :
+  [Actions 47151498667](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/47151498667).
+
+Le suivi affiche donc 18/18 parcours N1→N7 et 2/18 recettes détaillées N7,
+soit 11,1 % de cette campagne de vérification des pouvoirs. Le prochain profil
+est le Barde. Ces pourcentages ne mesurent pas la certification universelle N1.

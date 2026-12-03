@@ -1,13 +1,13 @@
 {
   "schema": "FOH_PURE_PROFILES_N7_STATUS_V1",
-  "at": "2026-12-03T15:00:30.575909+00:00",
-  "runtimeCommit": "3067eabf3b65bf686d46ee92a221ea538e4d5315",
-  "journeyRun": 47132118548,
-  "arquebusierRun": 47132118649,
+  "at": "2026-12-03T16:34:38.547509+00:00",
+  "runtimeCommit": "a5b0fc9a015afbf907f30c840405c9341060d132",
+  "journeyRun": 47150864246,
+  "arquebusierRun": 47151498667,
   "scope": "18 créations pures par les contrôles de Forge, peuple humain, fiche interactive, six montées jusqu’au N7 et six actualisations par personnage. Quatre références de groupe supplémentaires passent le même parcours.",
   "limits": [
     "Les parcours N1→N7 ne certifient pas tous les pouvoirs et toutes leurs interactions.",
-    "La nouvelle recette détaillée de l’Arquebusier couvre ses 25 capacités sur cinq carrières légales N7.",
+    "Les recettes détaillées de l’Arquebusier et du Barbare couvrent chacune 25 capacités sur cinq carrières légales N7.",
     "Les autres peuples sont couverts par des matrices moteur distinctes, sans prétendre à une création au clic pour chacun.",
     "Prestiges, serveur historique des campagnes et sauvegardes privées des téléphones hors de cette recette."
   ],
@@ -38,9 +38,13 @@
         "reloads": 6
       },
       "abilities": {
-        "status": "A_POURSUIVRE"
+        "status": "SCENARIOS_PASS",
+        "checked": 25,
+        "total": 25,
+        "careers": 5,
+        "cases": 23
       },
-      "next": true
+      "next": false
     },
     {
       "id": "class:barde:cof2-lb-2024",
@@ -53,7 +57,7 @@
       "abilities": {
         "status": "A_POURSUIVRE"
       },
-      "next": false
+      "next": true
     },
     {
       "id": "class:chevalier:cof2-lb-2024",
@@ -250,5 +254,7 @@
       },
       "next": false
     }
-  ]
+  ],
+  "journeyRuntimeCommit": "9e1dcd3cf6748b5c8f0ddf2e18a49065177e0623",
+  "barbareRun": 47151765125
 }
