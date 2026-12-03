@@ -1,0 +1,49 @@
+name: Barbare pur - 25 capacités et N7
+on:
+  push:
+    paths:
+      - '.github/workflows/barbare-n7.yml'
+      - 'forge-of-heroes/ENGINE/barbare-combat.js'
+      - 'fiches-personnages/fiche/**'
+      - 'fiches-personnages/tests/barbare*.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node forge-of-heroes/scripts/build-universal-progression.cjs
+      - run: npm install --prefix /tmp/forge-regression --no-package-lock jsdom
+      - run: NODE_PATH=/tmp/forge-regression/node_modules node fiches-personnages/tests/barbare.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: barbare-rules
+          path: forge-of-heroes/QA/barbare-n7.json
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node forge-of-heroes/scripts/build-universal-progression.cjs
+      - name: Tester les cinq voies sur la fiche mobile
+        run: |
+          npm install --prefix /tmp/forge-test --no-package-lock playwright
+          python3 -m http.server 4173 &
+          export NODE_PATH=/tmp/forge-test/node_modules
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node fiches-personnages/tests/barbare-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: barbare-browser
+          path: forge-of-heroes/QA/barbare-browser.json
