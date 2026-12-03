@@ -6,7 +6,7 @@ Le moteur est construit depuis la source de création publiée sans modifier `fo
 
 ## Vérifications
 
-La suite `chain-levels.yml` vérifie cinq gains successifs jusqu’au niveau 6 : 468 couples profil/peuple, 306 hybrides ordonnés et 22 parcours réels au clic sur écran mobile. Les scénarios complémentaires couvrent les historiques, des créations sans profil, les quatre archétypes du groupe et la récupération de fiches anciennes. Les références de campagne sont des copies locales importées dans les fiches personnelles ; ces tests ne modifient pas le serveur des campagnes.
+La suite `chain-levels.yml` vérifie six gains successifs jusqu’au niveau 7 : 468 couples profil/peuple, 306 hybrides ordonnés et 22 parcours réels au clic sur écran mobile, dont 18 créations N1 par les contrôles de Forge. Les scénarios complémentaires couvrent les historiques, des créations sans profil, les quatre archétypes du groupe et la récupération de fiches anciennes. Les anciens carnets gardent leur version de calcul ; les nouvelles validations prennent aussi en compte le déplacement permanent. Le loup alpha et ses gains sont affichés dans la fiche. Les références de campagne sont des copies locales importées dans les fiches personnelles ; ces tests ne modifient pas le serveur des campagnes.
 
 La suite de calcul vérifie séparément les gains rétroactifs de CON, les attaques après le niveau 10, les ressources et la reproductibilité. Les parcours des 95 voies jusqu’au rang 5 vérifient leur accessibilité, pas l’ensemble des effets de toutes les combinaisons.
 
@@ -22,6 +22,8 @@ node fiches-personnages/tests/universal-projection-oracles.cjs
 node fiches-personnages/tests/chain-matrix.cjs --hybrids
 node fiches-personnages/tests/chain-levels.cjs
 node fiches-personnages/tests/chain-migrations.cjs
+NODE_PATH=/tmp/forge-regression/node_modules node fiches-personnages/tests/progression-regressions.cjs
+NODE_PATH=/tmp/forge-regression/node_modules node fiches-personnages/tests/progression-cloud.cjs
 node fiches-personnages/tests/chain-histories.cjs
 ```
 
