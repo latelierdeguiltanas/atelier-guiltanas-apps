@@ -1,11 +1,11 @@
 {
   "schema": "FOH_ARQUEBUSIER_PURE_N7_V1",
-  "at": "2026-12-03T10:25:49.891Z",
+  "at": "2026-12-03T14:20:07.614Z",
   "status": "ENGINE_DOM_PASS",
   "scope": "25 capacités du profil arquebusier pur ; cinq carrières légales N1→N7 et contrats de calcul séparés",
   "counts": {
     "abilities": 25,
-    "engineCases": 30,
+    "engineCases": 32,
     "legalCareers": 5,
     "levelUps": 30
   },
@@ -16,12 +16,17 @@
     "Arbalétrier, profils hybrides et prestige exclus de ce rapport."
   ],
   "inputs": {
-    "forge-of-heroes/ENGINE/arquebusier-combat.js": "79b37e1a1d35589f5ea292b4c50b8dd67b023fa8ca6c21a6b375cbc82abffa33",
+    "fiches-personnages/library.js": "a27556407714521a02a8dfb9e39dda6f745c7c4cd1369af11ff87e1459e704b5",
+    "forge-of-heroes/index.html": "58643f0bd07b419e2ef7353d8816ec15ffc6c26cc799120c050728da67ad4e11",
+    "forge-of-heroes/progression/universal/core.js": "be89707bd4dc11bf9f945a2398440179235ff814dd44d121956a8fced8495bd1",
+    "forge-of-heroes/progression/universal/session.js": "908ec1e477b02792d48d51d56d1251eb7109a610fbb3fa2c3ead0af95938b7b5",
+    "forge-of-heroes/ENGINE/arquebusier-combat.js": "22bd133f0910d35fa7e1b8f503f41b41fe211a50b426de0ba965f2a9c5d3d110",
     "fiches-personnages/fiche/arquebusier.js": "e73a1a9ec34db9a2e24e874c4891bc95795cfa51dca13f7190519e1f102ee923",
-    "fiches-personnages/fiche/fiche.js": "c94f4f480bda8a176fa84d708ca49e068a42d99c37ef02acb62249344e013903"
+    "fiches-personnages/fiche/fiche.js": "0f25b3e7063b4e9516133495e92c2f952372139c4cfa1cc8c64deef460a4f616"
   },
   "cases": [
     "25 capacities are identified; an unowned rank cannot act",
+    "The pure-profile console leaves hybrid sheets on their existing controls",
     "Mechanisms, artificer and tavern bonuses scale with current path rank",
     "Magazine: 2 + INT + five rank-3 paths, independently loaded weapons",
     "Barrage: preparation, weapon range, movement trigger and victim choice",
@@ -50,6 +55,7 @@
     "Inventory: a purchased second pistol is distinct; source gun preserves its ammo key",
     "Armour, shield, consciousness and invalid rolls reject without any resource loss",
     "Legacy optional pistol stock survives and is never spent by cannon/explosives",
+    "N1 shot → N2 magazine → N7: the empty gun, its double barrel, notes and quota stay saved",
     "Five legal N1→N7 careers reach each R5; heroic stats, retroactive HP and DEF are correct"
   ]
 }
