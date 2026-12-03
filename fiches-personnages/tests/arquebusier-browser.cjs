@@ -1,0 +1,29 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright'),{careers}=require('./arquebusier-fixtures.cjs');
+const results=[],covered=new Set(),base=process.env.FOH_TEST_URL||'http://127.0.0.1:4173';
+async function main(){const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',args:['--no-sandbox']});try{for(const {focus,entry}of careers()){
+ const page=await browser.newPage({viewport:{width:393,height:852}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/fiches-personnages/');
+ const id=await page.evaluate(({c,key})=>window.FOHPlayerLibrary.upsert(c,{heroId:'qa-arq-'+key}).id,{c:entry.character,key:focus.id});await page.goto(base+'/fiches-personnages/?hero='+encodeURIComponent(id));
+ const f=page.frameLocator('#sheet'),panel=f.locator('#arquebusier-tools');await panel.waitFor();const choose=k=>f.locator('[data-arq-ability]').selectOption(k),set=async(k,v)=>{const el=panel.locator('[data-arq-value="'+k+'"]');if(typeof v==='boolean')await el.setChecked(v);else if(await el.evaluate(e=>e.tagName)==='SELECT')await el.selectOption(String(v));else await el.fill(String(v));},action=k=>panel.locator('[data-arq-action="'+k+'"]').click(),status=()=>panel.locator('[data-arq-result]').innerText();
+ for(const code of await panel.locator('[data-arq-ability] option').evaluateAll(os=>os.map(o=>o.value)))covered.add(code);
+ const getPlay=()=>page.evaluate(id=>window.FOHPlayerLibrary.read().data.entries[id].play,id);
+ const shot=async(extra={})=>{for(const[k,v]of Object.entries({target:'Ogre témoin',roll:10,roll2:15,defense:12,distance:15,targetAGI:1,...extra}))await set(k,v);};
+ let key;
+ if(focus.id.includes('voie-de-l-artilleur')){
+  key='artillery';await choose('artillery:5');await set('weaponId','arq-couleuvrine');await action('load');assert.match(await status(),/premier round/);await action('load');assert.match(await status(),/tour suivant/);await action('round');await action('load');assert.match(await status(),/deux rounds/);await shot({distance:105});await action('attack');assert.match(await status(),/5d6\+5/);assert.equal((await getPlay()).ammo['arq-couleuvrine'],0);
+  await choose('artillery:4');await set('weaponId','weapon:powder-pistol-0');await set('workshopConfirmed',true);await action('double');await set('barrels','2');await shot();await action('attack');assert.match(await status(),/2d10\+2/);assert.equal((await getPlay()).ammo['weapon:powder-pistol-0'],5);
+ }else if(focus.id.includes('voie-des-explosifs')){
+  key='explosives';await choose('explosives:5');for(const[k,v]of Object.entries({distance:20,damageRoll:12,agilityTotal:9}))await set(k,v);await action('explode');assert.match(await status(),/15 DM perforant.*Aveuglé 1 round/);
+  await choose('explosives:4');await set('trapName','Escalier');await set('minutePrepared',true);await action('armTrap');assert.equal((await getPlay()).uses['charges-explosives'],2);await page.reload();await panel.waitFor();assert.match(await panel.innerText(),/Escalier/);await choose('explosives:4');for(const[k,v]of Object.entries({trapName:'Escalier',damageRoll:17,agilityTotal:15}))await set(k,v);await action('explode');assert.match(await status(),/10 DM feu/);assert.equal((await getPlay()).uses['charges-explosives'],2);
+ }else if(focus.id.includes('voie-du-mercenaire')){
+  key='mercenary';await choose('mercenary:5');await set('activeCreatures',10);await set('extraAction','attack');await action('mass');assert.match(await status(),/attaque.*supplémentaire/);await action('mass');assert.match(await status(),/déjà utilisée/);await action('round');await choose('mercenary:1');await set('incomingDamage',12);const hp=entry.character.combat.pvMax;await action('nonLethal');assert.equal((await getPlay()).hp,hp);assert.equal((await getPlay()).arquebusier.temporaryDamage,6);
+ }else if(focus.id.includes('voie-du-pistolero')){
+  key='pistolero';await choose('pistolero:2');await set('target','Ogre témoin');await set('missedRangedAttack',true);await action('adjust');await choose('pistolero:5');await shot();await action('normalAttack');assert.match(await status(),/Attaque 24.*2d6/);assert.equal((await getPlay()).arquebusier.adjust,undefined);
+ }else{
+  key='precision';await choose('precision:5');await shot();await set('targetNC',3);await set('intelligenceTotal',13);await action('attack');assert.match(await status(),/Tir fatal.*mort de la cible/);await choose('precision:2');await set('target','Ogre témoin');await action('prepare');await action('round');await choose('precision:4');await shot({defense:99});await action('attack');assert.match(await status(),/contre DEF 11 : touché/);
+ }
+ const before=await getPlay();await page.reload();await panel.waitFor();const after=await getPlay();assert.deepEqual(after.ammo,before.ammo);assert.deepEqual(after.arquebusier,before.arquebusier);assert.deepEqual(after.uses,before.uses);
+ if(key==='artillery'){await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));await page.context().setOffline(true);await page.reload();await panel.waitFor();assert.match(await panel.innerText(),/Arquebusier · mes actions/);await page.context().setOffline(false);}
+ assert.deepEqual(errors,[]);results.push({path:key,level:7,reload:true,status:'PASS'});console.log('PASS mobile Arquebusier N7 :',key,'; état conservé après actualisation');await page.close();
+ }assert.equal(covered.size,25);}finally{await browser.close();fs.writeFileSync(path.resolve(__dirname,'../../forge-of-heroes/QA/arquebusier-browser.json'),JSON.stringify({scope:'Cinq carrières pures légales N7 ; actions, sauvegarde, actualisation et installation hors connexion à largeur mobile',abilitiesAvailable:covered.size,results},null,2)+'\n');}}
+main().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,55 @@
+{
+  "schema": "FOH_ARQUEBUSIER_PURE_N7_V1",
+  "at": "2026-12-03T10:25:49.891Z",
+  "status": "ENGINE_DOM_PASS",
+  "scope": "25 capacités du profil arquebusier pur ; cinq carrières légales N1→N7 et contrats de calcul séparés",
+  "counts": {
+    "abilities": 25,
+    "engineCases": 30,
+    "legalCareers": 5,
+    "levelUps": 30
+  },
+  "limits": [
+    "Peuple humain pour les cinq carrières légales.",
+    "Les contrats synthétiques combinent des capacités pour vérifier leurs interactions ; ils ne sont pas présentés comme une création N7 légale.",
+    "Les dés, le choix des victimes, les actions disponibles et les effets sur les adversaires restent gérés à la table.",
+    "Arbalétrier, profils hybrides et prestige exclus de ce rapport."
+  ],
+  "inputs": {
+    "forge-of-heroes/ENGINE/arquebusier-combat.js": "79b37e1a1d35589f5ea292b4c50b8dd67b023fa8ca6c21a6b375cbc82abffa33",
+    "fiches-personnages/fiche/arquebusier.js": "e73a1a9ec34db9a2e24e874c4891bc95795cfa51dca13f7190519e1f102ee923",
+    "fiches-personnages/fiche/fiche.js": "c94f4f480bda8a176fa84d708ca49e068a42d99c37ef02acb62249344e013903"
+  },
+  "cases": [
+    "25 capacities are identified; an unowned rank cannot act",
+    "Mechanisms, artificer and tavern bonuses scale with current path rank",
+    "Magazine: 2 + INT + five rank-3 paths, independently loaded weapons",
+    "Barrage: preparation, weapon range, movement trigger and victim choice",
+    "Double barrel: 2 weapon dice, 3 on critical, flat bonus doubled only on crit",
+    "Cannon: evolving 5d6 + INT + powder, bonus die, two separate reload rounds",
+    "Grapeshot: declared loading, cone 10 by 5, half damage, one projectile",
+    "Demolition: three complete rounds, 3 evolving dice + INT, half structural RD",
+    "Powerful powder is a projected passive; no second damage addition by the sheet",
+    "Trap: one-minute arming spends once, persists, explodes once, AGI 15 halves",
+    "Explosive ball: range 20, AGI 10, blindness only on a failed save",
+    "Tavern brawler: evolving unarmed damage and separate non-lethal damage; HP unchanged",
+    "Dead or alive: NC strictly below path rank; one effect, two on a crit",
+    "Veteran, heroic CON and heroic AGI are projected, with no second bonus",
+    "Mass combat: ten active creatures, one extra attack or movement per own turn",
+    "Quick draw: held and loaded powder weapon required, initiative +5",
+    "Contact shooting: pistolero removes disadvantage, cannon bonus cancels its contact disadvantage",
+    "Adjust aim: same next target +5, different next target consumes it, expiry next round",
+    "Double shot: two distinct loaded one-handed guns, independent rolls/targets, -2 only for different targets",
+    "Ace: powder/crossbow and total at least DEF+10; evolving bonus dice never doubled",
+    "Additional damage dice are never multiplied by a critical or a double barrel",
+    "Cover: partial ignored and important reduced to -2",
+    "Weak point: next round, same target, DEF 10+AGI; immaterial RD exception",
+    "Precise shot: critical 19 at R3, 18 at R5; natural 1 still misses",
+    "Elite shot: minimum 10 m, double range, stable and no contact, +2 evolving dice",
+    "Fatal shot: strict NC < ceil(level/2), INT DC 10+NC; ordinary attack otherwise",
+    "Inventory: a purchased second pistol is distinct; source gun preserves its ammo key",
+    "Armour, shield, consciousness and invalid rolls reject without any resource loss",
+    "Legacy optional pistol stock survives and is never spent by cannon/explosives",
+    "Five legal N1→N7 careers reach each R5; heroic stats, retroactive HP and DEF are correct"
+  ]
+}
