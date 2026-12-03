@@ -33,6 +33,7 @@ a{color:var(--gold)}.footer{font-size:11px;color:var(--muted);margin-top:19px}
 <div class="kicker">FORGE OF HEROES · CERTIFICATION NIVEAU 1</div>
 <h1>Un profil entier. Des peuples séparés.</h1>
 <p class="soft">Forge · <a id="forge-global" href="../">Voir la validation globale</a></p>
+<p class="soft"><a href="progression.html">Fiches et profils purs : création et passages N1 à N7</a></p>
 <section class="panel" aria-label="Progression du profil">
 <div class="kicker">PROFIL EN COURS</div>
 <div class="head"><div><h2 id="profile-name">Profil en cours</h2><p class="soft">Les cinq voies, tous les rangs disponibles au niveau 1 et leurs calculs</p></div><span class="big" id="profile-percent">—</span></div>
@@ -97,4 +98,4 @@ fetch('../data/forge-global-progress.json',{cache:'no-store'}).then(response=>{
 fetch('./focus.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('suivi indisponible');return r.json()}).then(d=>{
  if(!d.profile||d.profile.paths?.length!==5||!d.certificationPlan?.current||d.peoples?.length!==8)throw Error('suivi incomplet');render(d)
 }).catch(err=>{$('profile-recap').textContent='Le suivi ne peut pas être chargé : '+err.message;$('races').textContent='Données momentanément indisponibles.'});
-</script><script src="reconciliation-view.js?v=20261124-purs-mage"></script></body></html>
+</script><script src="reconciliation-view.js?v=20261203-purs-n7"></script></body></html>
