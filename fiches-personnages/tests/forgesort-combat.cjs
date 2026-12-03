@@ -23,7 +23,7 @@ const {load}=require('../../forge-of-heroes/FINAL_FREEZE_TESTS/forge_product_run
     combat:{def:12,init:13,contact:2,distance:3,magic:4,pvMax:9,pmMax:8,pcMax:2,recoveryMax:3,speedMeters:10},
     attacks:[{name:'Bâton ferré',type:'contact',attack:4,damage:'1d4°+3'},{name:'Marteau',type:'contact',attack:4,damage:'1d6+1'}],
     equipment:[],traits:[],paths
-   },play:{}}));
+   },play:JSON.parse(localStorage.getItem('cof2_solo_play_forgesort-combat-qa')||'null')}));
   },paths);
   await page.goto('http://127.0.0.1:4173/fiches-personnages/fiche/');
   const dialog=page.locator('dialog');
