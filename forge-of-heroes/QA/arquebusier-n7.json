@@ -1,11 +1,11 @@
 {
   "schema": "FOH_ARQUEBUSIER_PURE_N7_V1",
-  "at": "2026-12-03T14:20:07.614Z",
+  "at": "2026-12-03T14:34:59.806Z",
   "status": "ENGINE_DOM_PASS",
   "scope": "25 capacités du profil arquebusier pur ; cinq carrières légales N1→N7 et contrats de calcul séparés",
   "counts": {
     "abilities": 25,
-    "engineCases": 32,
+    "engineCases": 33,
     "legalCareers": 5,
     "levelUps": 30
   },
@@ -16,12 +16,12 @@
     "Arbalétrier, profils hybrides et prestige exclus de ce rapport."
   ],
   "inputs": {
-    "fiches-personnages/library.js": "a27556407714521a02a8dfb9e39dda6f745c7c4cd1369af11ff87e1459e704b5",
+    "fiches-personnages/library.js": "cba478c5eca03ec8e58fb1d1ce777b79ac36197badee8ade510e955532e09c53",
     "forge-of-heroes/index.html": "58643f0bd07b419e2ef7353d8816ec15ffc6c26cc799120c050728da67ad4e11",
     "forge-of-heroes/progression/universal/core.js": "be89707bd4dc11bf9f945a2398440179235ff814dd44d121956a8fced8495bd1",
     "forge-of-heroes/progression/universal/session.js": "908ec1e477b02792d48d51d56d1251eb7109a610fbb3fa2c3ead0af95938b7b5",
-    "forge-of-heroes/ENGINE/arquebusier-combat.js": "22bd133f0910d35fa7e1b8f503f41b41fe211a50b426de0ba965f2a9c5d3d110",
-    "fiches-personnages/fiche/arquebusier.js": "e73a1a9ec34db9a2e24e874c4891bc95795cfa51dca13f7190519e1f102ee923",
+    "forge-of-heroes/ENGINE/arquebusier-combat.js": "e8cf43322165291dc4ed35b6a479851f48dc16fc52f4b49836f58e860c9ac722",
+    "fiches-personnages/fiche/arquebusier.js": "4ba89d3550e6392dffd748c34ff458f8ba1116b53b6a3e403fb7d59c0b262dcc",
     "fiches-personnages/fiche/fiche.js": "0f25b3e7063b4e9516133495e92c2f952372139c4cfa1cc8c64deef460a4f616"
   },
   "cases": [
@@ -53,6 +53,7 @@
     "Elite shot: minimum 10 m, double range, stable and no contact, +2 evolving dice",
     "Fatal shot: strict NC < ceil(level/2), INT DC 10+NC; ordinary attack otherwise",
     "Inventory: a purchased second pistol is distinct; source gun preserves its ammo key",
+    "Repeaters belong to at most two physical guns; buying a gun does not copy an upgrade",
     "Armour, shield, consciousness and invalid rolls reject without any resource loss",
     "Legacy optional pistol stock survives and is never spent by cannon/explosives",
     "N1 shot → N2 magazine → N7: the empty gun, its double barrel, notes and quota stay saved",
