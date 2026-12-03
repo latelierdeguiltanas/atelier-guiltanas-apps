@@ -25,7 +25,7 @@ const {chromium}=require('playwright');
        {rank:2,name:'Défier la mort',owned:true,text:'Une fois par combat, test de CON difficulté 10.'},
        {rank:3,name:'Rage du berserk (L)',owned:true,text:'Une fois par jour.'}
       ]}
-     ]},play:{}
+     ]},play:JSON.parse(localStorage.getItem('cof2_solo_play_barbare-combat-qa')||'null')
    }));
   });
   await page.goto('http://127.0.0.1:4173/fiches-personnages/fiche/');

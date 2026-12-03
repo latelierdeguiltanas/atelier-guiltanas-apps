@@ -20,7 +20,7 @@ const {chromium}=require('playwright');
       {name:'Voie du preux',ranks:[{rank:1,name:'Ignorer la douleur (G)',owned:true},{rank:2,name:'Piqûres d’insectes',owned:true}]},
       {name:'Voie de la guerre',ranks:[{rank:2,name:'Encaisser un coup (M)',owned:true}]},
       {name:'Voie du meneur d’homme',ranks:[{rank:2,name:'Intercepter (G)',owned:true}]}
-     ]},play:{}
+     ]},play:JSON.parse(localStorage.getItem('cof2_solo_play_chevalier-combat-qa')||'null')
    }));
   });
   await page.goto('http://127.0.0.1:4173/fiches-personnages/fiche/');

@@ -22,7 +22,7 @@ const {load}=require('../../forge-of-heroes/FINAL_FREEZE_TESTS/forge_product_run
     stats:{PER:3,AGI:1,FOR:1,CON:1,VOL:1,INT:0,CHA:0},
     combat:{def:12,init:13,contact:2,distance:3,magic:4,pvMax:9,pmMax:8,pcMax:2,recoveryMax:3,speedMeters:10},
     attacks:[{name:'Bâton',type:'contact',attack:2,damage:'1d6'}],equipment:[],traits:[],paths
-   },play:{}}));
+   },play:JSON.parse(localStorage.getItem('cof2_solo_play_druide-combat-qa')||'null')}));
   },paths);
   await page.goto('http://127.0.0.1:4173/fiches-personnages/fiche/');
   const dialog=page.locator('dialog'),open=name=>page.locator('#play').getByRole('button',{name}).tap();

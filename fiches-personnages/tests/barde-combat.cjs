@@ -17,7 +17,7 @@ const {chromium}=require('playwright');
       {name:'Voie de l’escrime',ranks:[{rank:2,name:'Feinte (L)',owned:true}]},
       {name:'Voie du musicien',ranks:[{rank:1,name:'Chant des héros (L)*',owned:true},{rank:2,name:'Chant de réconfort (L)*',owned:true}]},
       {name:'Voie du saltimbanque',ranks:[{rank:2,name:'Grâce féline',owned:true,text:'Il ajoute son rang + 2 aux tests de danse, de mime ou de jonglerie.'}]}
-     ]},play:{}
+     ]},play:JSON.parse(localStorage.getItem('cof2_solo_play_barde-combat-qa')||'null')
    }));
   });
   await page.goto('http://127.0.0.1:4173/fiches-personnages/fiche/');
@@ -26,7 +26,7 @@ const {chromium}=require('playwright');
   const close=()=>dialog.locator('[data-ui-close]').tap();
   const button=name=>dialog.getByRole('button',{name,exact:true});
   const hp=()=>page.locator('#resources .counter b').first().innerText();
-  assert.match(await page.locator('#play .action-bonuses').innerText(),/Danse, mime et jonglerie.*\+4/);
+  assert.match(await page.locator('#quick-bonus-overview .action-bonuses').innerText(),/Danse, mime et jonglerie.*\+4/);
   await open(/Feinte/);
   await button('Préparer la feinte').tap();
   assert.match(await dialog.innerText(),/Indique l’adversaire/);
