@@ -21,6 +21,7 @@ jobs:
       - run: node forge-of-heroes/scripts/build-universal-progression.cjs
       - run: npm install --prefix /tmp/forge-regression --no-package-lock jsdom
       - run: NODE_PATH=/tmp/forge-regression/node_modules node fiches-personnages/tests/barbare.cjs
+      - run: NODE_PATH=/tmp/forge-regression/node_modules node fiches-personnages/tests/barbare-combat-dom.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
