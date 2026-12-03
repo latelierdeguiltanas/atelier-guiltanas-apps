@@ -26,6 +26,7 @@ const {chromium}=require('playwright');
   const close=()=>dialog.locator('[data-ui-close]').tap();
   const button=name=>dialog.getByRole('button',{name,exact:true});
   const hp=()=>page.locator('#resources .counter b').first().innerText();
+  await page.locator('#quick-bonus-overview summary').click();
   assert.match(await page.locator('#quick-bonus-overview .action-bonuses').innerText(),/Danse, mime et jonglerie.*\+4/);
   await open(/Feinte/);
   await button('Préparer la feinte').tap();
