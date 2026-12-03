@@ -29,7 +29,7 @@ for(const [key,people,profile,peopleId,profileId] of cases){
  const currentDef=Number(await page.locator('#resources .resource').filter({hasText:'Défense'}).locator('b').innerText());assert.equal(currentDef,c.combat.def,key+' DEF à la création');
  await page.locator('[data-page=stats]').click();if(c.passiveFeatures?.length)assert.match(await page.locator('#stats').innerText(),/Effets passifs enregistrés par Forge/i);
  await page.locator('[data-page=play]').click();const play=await page.locator('#play').innerText();
- if(key==='halfelin-arquebusier'){assert.match(play,/Armes à poudre et petite taille/);if(/p[ée]toire/i.test(c.equipment.join(' ')+c.attacks.map(a=>a.name).join(' ')))assert(await page.locator('[data-petoire-load]').count()>0);}
+ if(key==='halfelin-arquebusier'){assert.match(play,/Armes à poudre et petite taille/);if(/p[ée]toire/i.test(c.equipment.join(' ')+c.attacks.map(a=>a.name).join(' ')))assert.equal(await page.locator('#arquebusier-tools [data-arq-action=load]').count(),1);}
  if(key==='demi-ogre-barbare')assert.match(play,/Demi-ogre/);
  if(key==='haut-elfe-sorcier')assert(c.combat.pmMax>0&&await page.locator('[data-count=pm]').count()>0);
  assert.deepEqual(errors,[],key+' erreur JS');console.log('PASS | affichage et fonctions '+key);await page.close();

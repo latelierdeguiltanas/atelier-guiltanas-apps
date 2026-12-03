@@ -21,6 +21,7 @@ jobs:
       - run: |
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
+      - run: node forge-of-heroes/scripts/build-universal-progression.cjs
       - run: |
           mkdir -p /tmp/skinlab-site
           ln -s "$PWD" /tmp/skinlab-site/atelier-guiltanas-apps
