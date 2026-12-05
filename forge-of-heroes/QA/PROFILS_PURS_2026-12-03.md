@@ -131,3 +131,11 @@ actions passent de 3 à 4 avec Tour de force et à 5 avec Briseur d’os.
 Le suivi affiche donc 18/18 parcours N1→N7 et 2/18 recettes détaillées N7,
 soit 11,1 % de cette campagne de vérification des pouvoirs. Le prochain profil
 est le Barde. Ces pourcentages ne mesurent pas la certification universelle N1.
+
+## Barde pur : vérifications du 5 décembre
+
+- Version testée : `992bfddb123c5b978f4872452cd53092e544bd60`.
+- [Moteur et DOM](barde-n7.json) : 25 capacités, 23 groupes de contrôles, cinq carrières légales et 30 montées cumulées.
+- [Fiche au clic](barde-browser.json) : Escrime, Musicien, Saltimbanque, Séduction et Vagabond réussissent en Chromium à 393 px. Les états, ressources et usages sont conservés à la réouverture ; Vagabond est aussi testé hors connexion.
+- [Copilote, accueil et détail](../../centre-synchronisation/data/pure-profiles-ui.json) : affichage du nouveau total et actualisation vérifiés aux largeurs 393 et 1280 px avec données de test. [Écran N1 et détail](../../centre-synchronisation/forge-n1/qa-reconciliation-browser.json) : six vérifications réussies. Les deux contrôles du registre N1 restent distincts.
+- Bilan de la recette N7 : **18/18** parcours de progression et **3/18** profils détaillés. Le prochain profil est le **Chevalier**. Cette recette ne valide pas les sauvegardes privées ni la certification exhaustive N1.
