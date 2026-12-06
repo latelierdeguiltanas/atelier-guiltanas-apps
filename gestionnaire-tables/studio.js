@@ -84,7 +84,7 @@ function renderModules(t){
     '<div class="actions">'+(on&&k==='scenario'?'<button class="button sm" data-st="open-tab" data-tab="scenario">Ouvrir</button>':'')+
     (on&&k==='combat'&&t.system==='COF2'?'<button class="button sm primary" data-st="open-combat">Combat COF2</button>':'')+
     (on&&k==='shop'?'<button class="button sm" data-st="open-tab" data-tab="resources">Mila / boutique</button>':'')+
-    (on&&k==='players'?'<button class="button sm" data-st="open-tab" data-tab="characters">Fiches PJ</button>':'')+
+    (on&&k==='players'?'<button class="button sm" data-st="open-tab" data-tab="characters">Fiches PJ</button><a class="button sm primary" href="https://latelierdeguiltanas.github.io/atelier-guiltanas-apps/forge-of-heroes/" rel="noopener noreferrer">⚒ Ouvrir Forge COF2</a>':'')+
     (on&&k==='soundboard'?'<a class="button sm" href="https://latelierdeguiltanas.github.io/soundboard/" target="_blank" rel="noopener noreferrer">Soundboard</a>':'')+
     (on&&k==='notes'?'<button class="button sm" data-st="open-tab" data-tab="sessions">Séances</button>':'')+
     '<button class="button sm" data-st="toggle" data-tool="'+k+'">'+(on?'Désactiver':'Activer')+'</button></div></article>';
