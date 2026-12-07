@@ -1,6 +1,12 @@
 (function(root){'use strict';
-const VERSION='20261207-device-update-1';
+const VERSION='20261207-device-update-2';
 const base=new URL('./',document.currentScript?.src||new URL('../fiches-personnages/',location.href));
+const watched=new WeakSet(),tracked=new WeakSet();
+function watch(reg){
+ if(!reg||watched.has(reg))return;watched.add(reg);
+ function track(worker){if(!worker||tracked.has(worker))return;tracked.add(worker);function check(){if(worker.state==='installed')worker.postMessage({type:'PLAYER_ACTIVATE_UPDATE'});if(['activated','redundant'].includes(worker.state))worker.removeEventListener('statechange',check);}worker.addEventListener('statechange',check);check();}
+ track(reg.installing);track(reg.waiting);reg.addEventListener('updatefound',()=>track(reg.installing));
+}
 function waitForWorker(reg){
  const worker=reg.installing||reg.waiting;
  if(!worker)return reg.active?Promise.resolve():Promise.reject(Error('La mise à jour n’est pas encore disponible. Réessaie dans un instant.'));
@@ -21,11 +27,15 @@ async function refresh(){
  if(navigator.onLine===false)throw Error('Connecte cet appareil à Internet pour actualiser les fiches.');
  if(!navigator.serviceWorker)throw Error('Ouvre cette page dans le navigateur qui contient tes fiches.');
  const reg=await navigator.serviceWorker.register(new URL('install-sw.js',base).href,{scope:base.pathname,updateViaCache:'none'});
- await reg.update();await waitForWorker(reg);
+ watch(reg);
+ // register() can already be downloading an update. Do not start a competing
+ // update job before following the worker it has just installed.
+ if(!reg.installing&&!reg.waiting)try{await reg.update();}catch(e){if(!reg.installing&&!reg.waiting)throw e;}
+ await waitForWorker(reg);
  const result=await version(reg.active);
  if(result.version!==VERSION||result.ready!==true)throw Error('La nouvelle version n’est pas encore téléchargée entièrement. Réessaie dans un instant.');
  return result;
 }
 function reloadUrl(address=location.href){const u=new URL(address);u.searchParams.set('appVersion',VERSION);return u.href;}
-root.GuiltanasPlayerUpdates={VERSION,refresh,reloadUrl};
+root.GuiltanasPlayerUpdates={VERSION,watch,refresh,reloadUrl};
 })(window);
