@@ -10,6 +10,7 @@ on:
       - 'fiches-personnages/index.html'
       - 'fiches-personnages/cloud.js'
       - 'fiches-personnages/tests/cloud-access.cjs'
+      - 'fiches-personnages/tests/update-worker.cjs'
       - 'fiches-personnages/tests/device-update-browser.cjs'
       - 'fiches-personnages/tests/fixtures/legacy-player-update.json'
   workflow_dispatch:
@@ -30,6 +31,7 @@ jobs:
           npm install --prefix /tmp/forge-test --no-package-lock playwright jsdom@26
           export NODE_PATH=/tmp/forge-test/node_modules
           export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node fiches-personnages/tests/update-worker.cjs
           node fiches-personnages/tests/cloud-access.cjs
           node fiches-personnages/tests/vault-merge.cjs
           node fiches-personnages/tests/progression-cloud.cjs
