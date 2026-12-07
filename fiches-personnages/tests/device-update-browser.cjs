@@ -41,7 +41,7 @@ async function futureProfiles(browser){
  try{
   await page.goto(base+'/fiches-personnages/');await page.evaluate(()=>navigator.serviceWorker.ready);
   for(const [index,profile]of db.tables.classes.entries()){
-   const identity=require('node:crypto').randomUUID(),name='QA création future '+identity,c=fixture(standardState(db,profile.id),name);c.profile=profile.label;
+   const identity=require('node:crypto').randomUUID(),name='QA création future '+identity,c=fixture(standardState(db,profile.id),name,identity);c.profile=profile.label;
    await page.goto(base+'/fiches-personnages/');
    // Use the same transfer bridge as Forge, with an identity unknown to production code.
    await page.addScriptTag({url:base+'/fiches-personnages/forge-link.js'});
@@ -51,14 +51,14 @@ async function futureProfiles(browser){
     if(individual)return GuiltanasInstallSlots.urlFor(e.id,e.character.name,new URL('../fiches-installations/',location.href),localStorage);
     const url=new URL('./',location.href);url.searchParams.set('hero',e.id);return url.href;
    },{character:c,identity,individual:index%2===1});
-   await page.goto(target);const individual=index%2===1,shell=individual?page.frameLocator('#sheet'):page,content=individual?page.frames().find(f=>f.parentFrame()===page.mainFrame()):page;
+   await page.goto(target);const individual=index%2===1,shell=individual?page.frameLocator('#sheet'):page,content=()=>individual?page.frames().find(f=>f.parentFrame()===page.mainFrame()):page;
    await shell.frameLocator('#sheet').locator('#solo-level-up').waitFor();
    assert.equal(await shell.frameLocator('#sheet').locator('.identity h1').innerText(),name);
    await shell.locator('#play-sync').click();await shell.locator('#cloud-detail-create').waitFor();await shell.locator('#cloud-detail-close').click();
    await shell.locator('#play-level-up').click();await shell.locator('#workspace:not([hidden])').waitFor();
-   assert.equal(new URL(content.url()).searchParams.get('hero'),'forge:'+identity);
+   assert.equal(new URL(content().url()).searchParams.get('hero'),'forge:'+identity);
    assert.match(await shell.locator('#level-label').innerText(),/Niveau 1 acquis/);
-   const saved=await content.evaluate(id=>FOHPlayerLibrary.read().data.entries[id],'forge:'+identity);
+   const saved=await content().evaluate(id=>FOHPlayerLibrary.read().data.entries[id],'forge:'+identity);
    assert.equal(saved.character.level,1);assert.equal(saved.play.notes,'Carnet futur '+identity);assert.equal(saved.play.hp,c.combat.pvMax-1);
    results.push({future:true,profile:profile.id,individual,creation:'Forge transfer bridge',unknownIdentity:true,directLevelUp:true,cloudSetup:true,playPreserved:true,status:'PASS'});
    console.log('PASS nouvelle fiche après mise à jour',profile.id,individual?'installation individuelle':'fiche directe');
