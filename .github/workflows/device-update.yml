@@ -4,15 +4,12 @@ on:
     paths:
       - '.github/workflows/device-update.yml'
       - 'fiches-maj/**'
-      - 'fiches-personnages/updates.js'
-      - 'fiches-personnages/install-sw.js'
-      - 'fiches-personnages/app.js'
-      - 'fiches-personnages/index.html'
-      - 'fiches-personnages/cloud.js'
-      - 'fiches-personnages/tests/cloud-access.cjs'
-      - 'fiches-personnages/tests/update-worker.cjs'
-      - 'fiches-personnages/tests/device-update-browser.cjs'
-      - 'fiches-personnages/tests/fixtures/legacy-player-update.json'
+      - 'fiches-personnages/**'
+      - 'fiches-installations/**'
+      - 'forge-of-heroes/index.html'
+      - 'forge-of-heroes/*.js'
+      - 'forge-of-heroes/ENGINE/**'
+      - 'forge-of-heroes/progression/**'
   workflow_dispatch:
 permissions:
   contents: read
