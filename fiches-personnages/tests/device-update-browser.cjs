@@ -34,5 +34,37 @@ async function scenario(browser,individual){
   assert.deepEqual(errors,[]);results.push({individual,characters:3,oldShellUpgraded:true,playPreserved:true,cloudOptIn:true,recovery:true,oldShellUpgradedThroughRecoveryLink:true,draftKeptOpen:true,status:'PASS'});console.log('PASS ancienne fiche → mise à jour',individual?'installation individuelle imbriquée':'fiche directe');
  }catch(e){console.error('MISSING REQUESTS',missingRequests);console.error('WORKER STATE',await content().evaluate(async()=>({controller:navigator.serviceWorker.controller?.state,registrations:(await navigator.serviceWorker.getRegistrations()).map(r=>({scope:r.scope,active:r.active?.state,waiting:r.waiting?.state,installing:r.installing?.state})),caches:await caches.keys()})).catch(()=>null));console.error('DIAGNOSTIC',individual,page.url(),errors);for(const f of page.frames())console.error('FRAME',f.url(),await f.locator('body').innerText().then(s=>s.slice(0,600)).catch(()=>''));throw e;}finally{await context.close();}
 }
-async function main(){await new Promise(resolve=>server.listen(4174,'127.0.0.1',resolve));const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--no-sandbox']});try{await scenario(browser,false);await scenario(browser,true);}finally{await browser.close();await new Promise(resolve=>server.close(resolve));fs.writeFileSync(root+'/forge-of-heroes/QA/device-update.json',JSON.stringify({schema:'FOH_DEVICE_UPDATE_V1',at:new Date().toISOString(),results},null,2)+'\n');}}
+async function futureProfiles(browser){
+ published=true;workerEdition=0;
+ const context=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:'allow'}),page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ try{
+  await page.goto(base+'/fiches-personnages/');await page.evaluate(()=>navigator.serviceWorker.ready);
+  for(const [index,profile]of db.tables.classes.entries()){
+   const identity=require('node:crypto').randomUUID(),name='QA création future '+identity,c=fixture(standardState(db,profile.id),name);c.profile=profile.label;
+   await page.goto(base+'/fiches-personnages/');
+   // Use the same transfer bridge as Forge, with an identity unknown to production code.
+   await page.addScriptTag({url:base+'/fiches-personnages/forge-link.js'});
+   const target=await page.evaluate(async({character,identity,individual})=>{
+    const e=await FOHPlayerBridge.openCharacter(character,identity,{redirect:false});
+    FOHPlayerLibrary.savePlay(e.id,{hp:character.combat.pvMax-1,notes:'Carnet futur '+identity,inventory:[],conditions:[]});
+    if(individual)return GuiltanasInstallSlots.urlFor(e.id,e.character.name,new URL('../fiches-installations/',location.href),localStorage);
+    const url=new URL('./',location.href);url.searchParams.set('hero',e.id);return url.href;
+   },{character:c,identity,individual:index%2===1});
+   await page.goto(target);const individual=index%2===1,shell=individual?page.frameLocator('#sheet'):page,content=individual?page.frames().find(f=>f.parentFrame()===page.mainFrame()):page;
+   await shell.frameLocator('#sheet').locator('#solo-level-up').waitFor();
+   assert.equal(await shell.frameLocator('#sheet').locator('.identity h1').innerText(),name);
+   await shell.locator('#play-sync').click();await shell.locator('#cloud-detail-create').waitFor();await shell.locator('#cloud-detail-close').click();
+   await shell.locator('#play-level-up').click();await shell.locator('#workspace:not([hidden])').waitFor();
+   assert.equal(new URL(content.url()).searchParams.get('hero'),'forge:'+identity);
+   assert.match(await shell.locator('#level-label').innerText(),/Niveau 1 acquis/);
+   const saved=await content.evaluate(id=>FOHPlayerLibrary.read().data.entries[id],'forge:'+identity);
+   assert.equal(saved.character.level,1);assert.equal(saved.play.notes,'Carnet futur '+identity);assert.equal(saved.play.hp,c.combat.pvMax-1);
+   results.push({future:true,profile:profile.id,individual,creation:'Forge transfer bridge',unknownIdentity:true,directLevelUp:true,cloudSetup:true,playPreserved:true,status:'PASS'});
+   console.log('PASS nouvelle fiche après mise à jour',profile.id,individual?'installation individuelle':'fiche directe');
+  }
+  assert.deepEqual(errors,[]);
+ }finally{await context.close();}
+}
+async function main(){await new Promise(resolve=>server.listen(4174,'127.0.0.1',resolve));const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--no-sandbox']});try{await scenario(browser,false);await scenario(browser,true);await futureProfiles(browser);}finally{await browser.close();await new Promise(resolve=>server.close(resolve));fs.writeFileSync(root+'/forge-of-heroes/QA/device-update.json',JSON.stringify({schema:'FOH_DEVICE_UPDATE_V2',at:new Date().toISOString(),results},null,2)+'\n');}}
 main().catch(e=>{console.error(e);process.exitCode=1;server.close();});
