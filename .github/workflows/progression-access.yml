@@ -1,0 +1,36 @@
+name: Fiches - accès et contraste du passage de niveau
+on:
+  push:
+    paths:
+      - '.github/workflows/progression-access.yml'
+      - 'fiches-personnages/app.js'
+      - 'fiches-personnages/index.html'
+      - 'fiches-personnages/fiche/index.html'
+      - 'fiches-personnages/fiche/fiche.js'
+      - 'fiches-personnages/progression/**'
+      - 'fiches-personnages/tests/progression-access-browser.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node forge-of-heroes/scripts/build-universal-progression.cjs
+      - name: Tester les accès et les deux palettes
+        run: |
+          npm install --prefix /tmp/forge-test --no-package-lock playwright
+          python3 -m http.server 4173 &
+          export NODE_PATH=/tmp/forge-test/node_modules
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node fiches-personnages/tests/progression-access-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: progression-access
+          path: forge-of-heroes/QA/progression-access.json
