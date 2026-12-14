@@ -1,0 +1,39 @@
+name: Fiches - équipe N3 vers N5
+on:
+  push:
+    paths:
+      - '.github/workflows/party-n3-n5.yml'
+      - 'fiches-personnages/tests/party-n3-n5*.cjs'
+      - 'fiches-personnages/progression/**'
+      - 'fiches-personnages/library.js'
+      - 'fiches-personnages/level-up.js'
+      - 'fiches-personnages/fiche/**'
+      - 'forge-of-heroes/progression/universal/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  level3-to-level5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node forge-of-heroes/scripts/build-universal-progression.cjs
+      - name: Vérifier les règles puis les vrais clics sur mobile
+        run: |
+          npm install --prefix /tmp/forge-test --no-package-lock playwright
+          export NODE_PATH=/tmp/forge-test/node_modules
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node fiches-personnages/tests/party-n3-n5.cjs
+          python3 -m http.server 4173 &
+          node fiches-personnages/tests/party-n3-n5-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: party-n3-n5
+          path: |
+            forge-of-heroes/QA/party-n3-n5.json
+            forge-of-heroes/QA/party-n3-n5-browser/
