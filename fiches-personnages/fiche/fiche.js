@@ -947,8 +947,36 @@ function resolveDruide(t){
  updateAfterAction();
 }
 const damageElementLabels={fire:'Feu',cold:'Froid',lightning:'Électricité',acid:'Acide'};
+function currentPassiveFeatures(){return Array.isArray(D.forgeSnapshot?.passiveFeatures)?D.forgeSnapshot.passiveFeatures:Array.isArray(D.passiveFeatures)?D.passiveFeatures:[];}
+function damageReductionEntries(){
+ const snapshot=D.forgeSnapshot||{},traits=snapshot.traits&&typeof snapshot.traits==='object'&&!Array.isArray(snapshot.traits)?snapshot.traits:D.traitDetails||{},features=currentPassiveFeatures(),abilities=ownedAbilities(),rows=[],seen=new Set();
+ const racialAbilities=abilities.filter(a=>a.pathId==='path:voie-du-drakonide:compagnon-cof2'||slug(a.path)==='voie-du-drakonide'),drakonide=Math.max(0,...racialAbilities.map(a=>Number(a.rank)||0)),breath=racialAbilities.find(a=>Number(a.rank)===2),breathId=breath?.abilityId||'ability:drakonide-r2:path:voie-du-drakonide:compagnon-cof2';
+ const choice=breath?.choices?.drakonideBreath||D.universalInput?.abilityChoices?.[breathId]?.drakonideBreath||snapshot.persistentChoices?.[breathId]?.drakonideBreath||features.find(f=>f.kind==='breath'&&f.sourceAbilityId===breathId)?.element;
+ const element=Object.hasOwn(damageElementLabels,choice)?choice:null;
+ const racialSource=racialAbilities.find(a=>Number(a.rank)===3)?.abilityId||'ability:drakonide-r3:path:voie-du-drakonide:compagnon-cof2';
+ function add(r,source='',note=''){
+  const value=Number(r.value);if(!Number.isFinite(value)||value<=0)return;
+  const types=Array.isArray(r.types)?r.types.filter(t=>typeof t==='string'):[],labels={...damageElementLabels,weapon:'Armes',physical:'Dégâts physiques',life_drain:'Absorption de vie'};
+  const scope=types.length?types.map(t=>labels[t]||t).join(', '):r.scope==='all'?'Tous les dégâts':r.scope||'Selon la capacité';
+  const details=[source,note,typeof r.condition==='string'?r.condition:'',r.exceptMaterial==='cold_iron'?'Sauf les armes en fer froid':'',Number(r.minimumDamage)===1?'Minimum de 1 DM par attaque':''].filter(Boolean).join(' · '),key=JSON.stringify([value,types,scope,details]);
+  if(!seen.has(key)){seen.add(key);rows.push({value,types,scope,details});}
+ }
+ // People traits used to stay in their creation copy after levelling. The current
+ // projection wins; the acquired racial ranks also recover old incomplete exports.
+ for(const r of Array.isArray(traits.damageReduction)?traits.damageReduction:[]){
+  if(!r||typeof r!=='object')continue;
+  if(drakonide&&r.sourceAbilityId===racialSource)continue;
+  if(drakonide&&Array.isArray(r.types)&&r.types.length===1&&Object.hasOwn(damageElementLabels,r.types[0])&&!r.sourceAbilityId)continue;
+  add(r);
+ }
+ if(drakonide>=3)add({value:drakonide,types:element?[element]:[],scope:'Élément du souffle à préciser'},'Écailles robustes','Voie du Drakonide · rang '+drakonide);
+ for(const f of features.filter(f=>f.kind==='damage_reduction')){if(drakonide&&f.sourceAbilityId===racialSource)continue;const a=abilities.find(a=>(a.abilityId||a.id)===f.sourceAbilityId);add(f,a?.name||'');}
+ return rows;
+}
+function damageReductionList(){return damageReductionEntries().map(r=>'<div class="damage-reduction-entry" data-rd-value="'+r.value+'" data-rd-types="'+esc(r.types.join(' '))+'"><b>RD '+r.value+' · '+esc(r.scope)+'</b>'+(r.details?'<em>'+esc(r.details)+'</em>':'')+'</div>').join('');}
+function damageReductionResourceHtml(){const list=damageReductionList();return list?'<div class="resource damage-reductions"><small>Réductions des dégâts</small>'+list+'</div>':'';}
 function breathFeature(a){
- const features=D.passiveFeatures??D.forgeSnapshot?.passiveFeatures;
+ const features=currentPassiveFeatures();
  return Array.isArray(features)&&a.abilityId?features.find(f=>f.kind==='breath'&&f.sourceAbilityId===a.abilityId):undefined;
 }
 function breathDetails(a){
@@ -1030,8 +1058,8 @@ window.addEventListener('hashchange',()=>activatePage(location.hash.slice(1)));
 const escapeSelector=value=>window.CSS?.escape?window.CSS.escape(value):String(value).replace(/["\\]/g,'\\$&');
 const openInventoryItems=new Set();document.addEventListener('toggle',event=>{const details=event.target.closest?.('details[data-item]');if(!details)return;if(details.open)openInventoryItems.add(details.dataset.item);else openInventoryItems.delete(details.dataset.item)},true);if(window.MutationObserver)new MutationObserver(()=>{openInventoryItems.forEach(itemId=>{const details=document.querySelector(`details[data-item="${escapeSelector(itemId)}"]`);if(details)details.open=true})}).observe($('#bag'),{childList:true,subtree:true});
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2400)}
-function fullResourcesHtml(){S.hp=clamp(S.hp,0,max.hp);S.pc=clamp(S.pc,0,max.pc);S.pm=clamp(S.pm,0,max.pm);S.dr=clamp(S.dr,0,max.dr);S.silver=Math.max(0,Number(S.silver)||0);const rows=[['hp','PV',max.hp],['pc','Chance',max.pc],['pm','Mana',max.pm],['dr','Récup.',max.dr]],move=movement();return rows.map(([k,label,m])=>`<div class="resource"><small>${label}</small><div class="counter"><button data-count="${k}" data-delta="-1" aria-label="Retirer 1 ${label}">−</button><b>${S[k]}/${m}</b><button data-count="${k}" data-delta="1" aria-label="Ajouter 1 ${label}">+</button></div></div>`).join('')+`<div class="resource"><small>Défense</small><b>${esc(finalValue('def'))}</b><em>${esc(defenseDetail())}</em></div><div class="resource"><small>Initiative</small><b>${esc(finalValue('init'))}</b><em>${esc(initiativeDetail())}</em></div><div class="resource"><small>Vitesse</small><b>${move.meters} m</b><em>${move.cases} cases</em></div>`}
-function renderResources(){const quick=$('#quick-bonus-overview');if(quick){const wasOpen=!!quick.querySelector('details[open]');quick.innerHTML=actionBonusesHtml(wasOpen);filterQuick();}const full=fullResourcesHtml();$('#resources').innerHTML=sheetView==='complete'?full:`<div class="resource"><small>${S.prestige?.form?.type==='ours'?'PV humains conservés':'Points de vie'}</small><div class="counter"><button data-count="hp" data-delta="-1" aria-label="Retirer un point de vie">−</button><b>${S.hp}/${max.hp}</b><button data-count="hp" data-delta="1" aria-label="Ajouter un point de vie">+</button></div></div><div class="resource"><small>Défense</small><b>${esc(finalValue('def'))}</b><em>${esc(defenseDetail())}</em></div><div class="resource"><small>Vitesse</small><b>${movement().meters} m</b></div><button class="resource resource-more" data-ui-modal="resources">Mana, chance<br>et récupération →</button>`;if(infoDialog.open&&uiTopic==='resources')drawInfo()}
+function fullResourcesHtml(){S.hp=clamp(S.hp,0,max.hp);S.pc=clamp(S.pc,0,max.pc);S.pm=clamp(S.pm,0,max.pm);S.dr=clamp(S.dr,0,max.dr);S.silver=Math.max(0,Number(S.silver)||0);const rows=[['hp','PV',max.hp],['pc','Chance',max.pc],['pm','Mana',max.pm],['dr','Récup.',max.dr]],move=movement();return rows.map(([k,label,m])=>`<div class="resource"><small>${label}</small><div class="counter"><button data-count="${k}" data-delta="-1" aria-label="Retirer 1 ${label}">−</button><b>${S[k]}/${m}</b><button data-count="${k}" data-delta="1" aria-label="Ajouter 1 ${label}">+</button></div></div>`).join('')+`<div class="resource"><small>Défense</small><b>${esc(finalValue('def'))}</b><em>${esc(defenseDetail())}</em></div><div class="resource"><small>Initiative</small><b>${esc(finalValue('init'))}</b><em>${esc(initiativeDetail())}</em></div><div class="resource"><small>Vitesse</small><b>${move.meters} m</b><em>${move.cases} cases</em></div>`+damageReductionResourceHtml()}
+function renderResources(){const quick=$('#quick-bonus-overview');if(quick){const wasOpen=!!quick.querySelector('details[open]');quick.innerHTML=actionBonusesHtml(wasOpen);filterQuick();}const full=fullResourcesHtml();$('#resources').innerHTML=sheetView==='complete'?full:`<div class="resource"><small>${S.prestige?.form?.type==='ours'?'PV humains conservés':'Points de vie'}</small><div class="counter"><button data-count="hp" data-delta="-1" aria-label="Retirer un point de vie">−</button><b>${S.hp}/${max.hp}</b><button data-count="hp" data-delta="1" aria-label="Ajouter un point de vie">+</button></div></div><div class="resource"><small>Défense</small><b>${esc(finalValue('def'))}</b><em>${esc(defenseDetail())}</em></div><div class="resource"><small>Vitesse</small><b>${movement().meters} m</b></div><button class="resource resource-more" data-ui-modal="resources">Mana, chance<br>et récupération →</button>`+damageReductionResourceHtml();if(infoDialog.open&&uiTopic==='resources')drawInfo()}
 
 const ensorceleurSpells={
  'sous-tension-m':'tension',
@@ -1466,12 +1494,11 @@ function testCards(){const labels={FOR:'Force',AGI:'Agilité',CON:'Constitution'
 
 function featureLabel(f){const kind=slug(f.kind||'');const target=f.target||f.stat||'';if(kind==='violent-reaction')return 'Réaction violente';if(kind==='large-size')return 'Grande taille';if(kind==='bonus-die')return 'Dé bonus'+(target?' : '+target:'');if(kind==='damage-reduction')return 'Réduction des dégâts'+(f.value!=null?' : '+f.value:'');return [f.label,f.name,f.text,f.description,f.effect,kind?kind.replace(/-/g,' '):''].find(Boolean)||'Effet passif';}
 function featuresInfoHtml(){
- const lines=[],features=Array.isArray(D.passiveFeatures)?D.passiveFeatures:Array.isArray(D.forgeSnapshot?.passiveFeatures)?D.forgeSnapshot.passiveFeatures:[],languages=(D.languages&&typeof D.languages==='object'?D.languages:D.forgeSnapshot?.languages)||null;
+ const lines=[],features=currentPassiveFeatures().filter(f=>f.kind!=='damage_reduction'),languages=(D.languages&&typeof D.languages==='object'?D.languages:D.forgeSnapshot?.languages)||null;
  if(D.age)lines.push('<p><b>Âge :</b> '+esc(D.age)+'</p>');if(Array.isArray(D.mechanicalWarnings)&&D.mechanicalWarnings.length)lines.push('<div class="section-title">Points de règle à confirmer</div><div class="notice">'+D.mechanicalWarnings.map(w=>'<p>'+esc(w)+'</p>').join('')+'</div>');
  if(features.length){const ids=new Map(ownedAbilities().filter(a=>a.abilityId).map(a=>[a.abilityId,a]));lines.push('<div class="section-title">Effets passifs enregistrés par Forge</div><div class="list">'+features.map(f=>{const source=ids.get(f.sourceAbilityId),label=featureLabel(f);return '<article class="item"><b>'+esc(label)+'</b>'+(source?'<p>'+esc(source.path+' · '+source.name)+'</p>':'')+(f.condition?'<small>'+esc(f.condition)+'</small>':'')+'</article>';}).join('')+'</div>');}
- const reductions=D.traitDetails?.damageReduction;
- const elementalReductions=Array.isArray(reductions)?reductions.filter(r=>r&&Array.isArray(r.types)&&Number.isFinite(r.value)):[];
- if(elementalReductions.length)lines.push('<div class="section-title">Réductions des dégâts</div>'+elementalReductions.map(r=>'<p>RD '+esc(r.value)+' · '+esc(r.types.map(type=>damageElementLabels[type]||type).join(', '))+'</p>').join(''));
+ const reductions=damageReductionList();
+ if(reductions)lines.push('<div class="section-title">Réductions des dégâts</div>'+reductions);
  if(languages&&Object.keys(languages).length){const explain=value=>Array.isArray(value)?value.map(x=>typeof x==='string'?x:(x?.name||x?.label||JSON.stringify(x))).join(', '):typeof value==='string'?value:JSON.stringify(value);const titles={automatic:'Langues connues',selected:'Langues choisies',choicesAllowed:'Langues proposées',literacy:'Lecture et écriture',remainingSlots:'Langues encore à choisir'};lines.push('<div class="section-title">Langues et écritures</div><div class="list">'+Object.entries(languages).map(([key,value])=>'<article class="item"><b>'+esc(titles[key]||key.replace(/_/g,' '))+'</b><p>'+esc(explain(value))+'</p></article>').join('')+'</div>');}
  return lines.join('');
 }
