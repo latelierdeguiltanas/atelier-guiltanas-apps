@@ -451,7 +451,10 @@ function recordedCombatPassives(target){
   const rows=ledger.filter(x=>x.abilityId===sourceId&&x.key===target);
   if(!rows.length&&(a.inactive?.active===false||(snapshot.inactiveAbilities||[]).some(x=>x.id===sourceId)))continue;
   const effects=a.mechanics?.effects||source?.mechanics?.effects||[];
-  const value=rows.length?rows.reduce((n,x)=>n+(Number(x.value)||0)+(Number(x.legacyReplaced)||0),0):effects.filter(e=>e.type==='add'&&e.target===target&&!e.condition&&!e.when&&Number.isFinite(e.value)).reduce((n,e)=>n+e.value,0);
+  // Older level-up exports kept the rank and its name without mechanics or a ledger.
+  const reflexes=Number(a.rank)===1&&slug(a.path)==='voie-du-pourfendeur';
+  const legacy=reflexes?(target==='INIT'?3:target==='DEF'?(ownedPathRank('voie-du-pourfendeur')>=5?2:1):0):0;
+  const value=rows.length?rows.reduce((n,x)=>n+(Number(x.value)||0)+(Number(x.legacyReplaced)||0),0):legacy||effects.filter(e=>e.type==='add'&&e.target===target&&!e.condition&&!e.when&&Number.isFinite(e.value)).reduce((n,e)=>n+e.value,0);
   if(value)result.push({name:a.name,value});
  }
  return result;

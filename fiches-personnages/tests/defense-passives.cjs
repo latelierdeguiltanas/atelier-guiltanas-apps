@@ -33,8 +33,10 @@ legacy.forgeSnapshot={ruleCompletionLedger:clone(fresh.forgeSnapshot.ruleComplet
 const play={hp:7,notes:'Carnet conservé',inventory:clone(legacy.equipment),conditions:[],uses:{temoin:1}};
 assert.equal(check(legacy,play,16,13,1),'Base 10 · Réflexes éclair +1 · Armure +5 · Bouclier +0');
 check(legacy,play,16,13,1);
+const untraced=clone(legacy);delete untraced.forgeSnapshot;for(const p of untraced.paths)for(const a of p.ranks){delete a.abilityId;delete a.mechanics;}
+assert.equal(check(untraced,play,16,13,1),'Base 10 · Réflexes éclair +1 · Armure +5 · Bouclier +0');
 const unarmored=clone(play);unarmored.inventory[0].equipped=false;check(legacy,unarmored,11,13,1);
-console.log('PASS ancienne structure : DEF 16 = 10 + 1 + 5, relecture et retrait de l’armure, ressources intactes');
+console.log('PASS anciennes structures avec et sans carnet : DEF 16 = 10 + 1 + 5, relecture et retrait de l’armure, ressources intactes');
 
 const spec=scenarios()[0],storage=memory();L.restore({format:'GUILTANAS_PLAYER_LIBRARY',version:1,entries:{[spec.entry.id]:clone(spec.entry)}},{storage});let entry=spec.entry,rec=S.begin(entry,storage),initial=clone(entry);
 check(entry.character,entry.play,10,11,0);
@@ -45,4 +47,5 @@ console.log('PASS acquisition N3 → N4 → N5 : DEF +1, INIT +3, relectures san
 // The rank-5 threshold has a zero initial legacy part plus the authored increment.
 const fifth=clone(fresh);fifth.level=7;const p=fifth.paths.find(p=>p.name==='Voie du pourfendeur');for(let r=2;r<=5;r++)p.ranks.push({rank:r,owned:true,name:'Capacité '+r});fifth.combat.def++;fifth.forgeSnapshot.ruleCompletionLedger.find(x=>x.key==='DEF').value=1;
 check(fifth,null,10+fifth.stats.AGI+2+2,10+fifth.stats.PER+3,2);
+const fifthLegacy=clone(fifth);delete fifthLegacy.forgeSnapshot;check(fifthLegacy,null,10+fifth.stats.AGI+2+2,10+fifth.stats.PER+3,2);
 console.log('PASS seuil R5 : Réflexes éclair +2 DEF, INIT +3');

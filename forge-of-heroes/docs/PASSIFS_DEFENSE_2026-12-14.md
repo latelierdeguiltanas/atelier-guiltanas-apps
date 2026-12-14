@@ -8,8 +8,8 @@ La fiche commune décompose désormais les contributions permanentes enregistré
 
 ## Vérifications reproductibles
 
-- `fiches-personnages/tests/defense-passives.cjs` : nouvelle création Forge avec identité imprévue ; ancienne structure reproduisant les nombres signalés ; armure portée et retirée ; acquisition N3 → N4 → N5, relecture après chaque montée ; seuil de rang 5 (+2 DEF) ; absence de double application et de modification des données.
+- `fiches-personnages/tests/defense-passives.cjs` : nouvelle création Forge avec identité imprévue ; anciennes structures avec et sans carnet de règles reproduisant les nombres signalés ; armure portée et retirée ; acquisition N3 → N4 → N5, relecture après chaque montée ; seuil de rang 5 (+2 DEF) ; absence de double application et de modification des données.
 - `fiches-personnages/tests/party-n3-n5-browser.cjs` : contrôles des valeurs DEF et INIT réellement affichées, et des noms des passifs après montée et rechargement. Barbare sur fiche directe et installation individuelle, en clair et sombre sur mobile. Les autres configurations de l’équipe conservent leurs contrôles de progression.
-- Tests de mise à jour et de cache : version `20261214-passive-details-1`, cache `guiltanas-player-v54-passive-details`. Les données de jeu ne sont pas effacées.
+- Tests de mise à jour et de cache : version `20261214-passive-details-2`, cache `guiltanas-player-v55-passive-details`. Les données de jeu ne sont pas effacées.
 
 La sauvegarde privée du personnage signalé n’était pas accessible. Le diagnostic de son total s’appuie sur les valeurs et les capacités confirmées par le joueur ; les vérifications automatisées utilisent des références synthétiques, sans publication de la sauvegarde privée. Ce contrôle ciblé ne certifie pas tous les passifs de tous les profils.

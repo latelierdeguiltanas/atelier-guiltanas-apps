@@ -1,5 +1,5 @@
 (function(root){'use strict';
-const VERSION='20261214-passive-details-1';
+const VERSION='20261214-passive-details-2';
 const base=new URL('./',document.currentScript?.src||new URL('../fiches-personnages/',location.href));
 const watched=new WeakSet(),tracked=new WeakSet();
 function watch(reg){
