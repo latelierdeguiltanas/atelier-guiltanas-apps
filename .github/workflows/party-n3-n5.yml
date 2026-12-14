@@ -24,9 +24,10 @@ jobs:
       - run: node forge-of-heroes/scripts/build-universal-progression.cjs
       - name: Vérifier les règles puis les vrais clics sur mobile
         run: |
-          npm install --prefix /tmp/forge-test --no-package-lock playwright
+          npm install --prefix /tmp/forge-test --no-package-lock playwright jsdom@26
           export NODE_PATH=/tmp/forge-test/node_modules
           export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node fiches-personnages/tests/defense-passives.cjs
           node fiches-personnages/tests/party-n3-n5.cjs
           python3 -m http.server 4173 &
           node fiches-personnages/tests/party-n3-n5-browser.cjs

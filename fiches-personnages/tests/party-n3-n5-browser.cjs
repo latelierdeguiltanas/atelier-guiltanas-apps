@@ -11,14 +11,16 @@ async function choices(root){if(!await root.locator('#choices[open]').count())re
 }
 async function pick(root,p){const details=root.locator('details[data-path="'+p.pathId+'"]');if(await details.getAttribute('open')===null)await details.locator(':scope>summary').click();await details.locator('[data-pick][data-rank="'+p.rank+'"]').click();await choices(root);}
 async function run(){fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--no-sandbox']}),results=[];try{
- for(const theme of ['light','dark'])for(const spec of scenarios()){
+ const references=scenarios();
+ for(const theme of ['light','dark'])for(const spec of [...references,{...references[0],direct:true}]){
   const context=await browser.newContext({viewport:{width:393,height:852},colorScheme:theme,serviceWorkers:'allow'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   try{
    await page.goto(base+'/fiches-personnages/');await page.evaluate(e=>FOHPlayerLibrary.restore({format:'GUILTANAS_PLAYER_LIBRARY',version:1,entries:{[e.id]:e}}),spec.entry);
-   const individual=['barbare','chevalier-pretre'].includes(spec.key),url=individual?base+'/fiches-installations/01/?hero='+encodeURIComponent(spec.entry.id):base+'/fiches-personnages/?hero='+encodeURIComponent(spec.entry.id);
+   const individual=!spec.direct&&['barbare','chevalier-pretre'].includes(spec.key),url=individual?base+'/fiches-installations/01/?hero='+encodeURIComponent(spec.entry.id):base+'/fiches-personnages/?hero='+encodeURIComponent(spec.entry.id);
    await page.goto(url);const root=individual?page.frameLocator('#sheet'):page,content=()=>individual?page.frames().find(f=>f.parentFrame()===page.mainFrame()):page;
    const storage=memory();L.restore({format:'GUILTANAS_PLAYER_LIBRARY',version:1,entries:{[spec.entry.id]:clone(spec.entry)}},{storage});let expected=clone(spec.entry),rec=S.begin(expected,storage);
    await root.frameLocator('#sheet').locator('.identity h1').waitFor();assert.equal(await root.frameLocator('#sheet').locator('.level b').innerText(),'3');
+   if(spec.key==='barbare')assert.equal(await root.frameLocator('#sheet').locator('#resources .resource').filter({hasText:'Défense'}).locator('b').innerText(),'10');
    for(const level of [4,5]){
     await root.locator('#play-level-up').click();await root.locator('#workspace:not([hidden])').waitFor();assert.equal(new URL(content().url()).searchParams.get('hero'),spec.entry.id);assert.match(await root.locator('#level-label').innerText(),new RegExp('Niveau '+(level-1)+' acquis'));
     if(level===4)assert.equal(await root.locator('[data-pick="'+spec.focus+'"][data-rank="4"]').isEnabled(),false);
@@ -29,6 +31,7 @@ async function run(){fs.mkdirSync(out,{recursive:true});const browser=await chro
     await page.reload();await root.frameLocator('#sheet').locator('.level b').waitFor();assert.equal(await root.frameLocator('#sheet').locator('.level b').innerText(),String(level));
     const saved=await content().evaluate(id=>FOHPlayerLibrary.read().data.entries[id],spec.entry.id);assert.equal(saved.character.level,level);assert.deepEqual(saved.character.stats,expected.character.stats);assert.deepEqual(saved.character.combat,expected.character.combat);preserved(spec.entry,saved);
     const hp=(await root.frameLocator('#sheet').locator('#resources').innerText()).replace(/\s/g,'');assert(hp.includes(saved.play.hp+'/'+saved.character.combat.pvMax),'PV acquis visibles après rechargement');
+    if(spec.key==='barbare'){const f=root.frameLocator('#sheet'),def=f.locator('#resources .resource').filter({hasText:'Défense'});assert.equal(await def.locator('b').innerText(),'11');assert.match(await def.locator('em').innerText(),/Réflexes éclair \+1/);await f.locator('[data-view=complete]').click();const init=f.locator('#resources .resource').filter({hasText:'Initiative'});assert.equal(await init.locator('b').innerText(),'14');assert.match(await init.locator('em').innerText(),/Réflexes éclair \+3/);await f.locator('[data-view=simple]').click();}
    }
    assert.deepEqual(errors,[]);results.push({configuration:spec.key,theme,individual,source:'synthetic reference',sourceLevel:3,finalLevel:5,reloads:2,resourcesAndPlayPreserved:true,status:'PASS'});console.log('PASS clics mobile N3 → N4 → N5 :',spec.key,theme);
   }finally{await context.close();}
