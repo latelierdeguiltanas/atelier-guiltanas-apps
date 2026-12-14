@@ -41,7 +41,10 @@ function check(){const results=[];for(const spec of scenarios()){
   const restored=memory();L.restore(L.read(storage).data,{storage:restored});assert.equal(S.begin(L.read(restored).data.entries[entry.id],restored).head.level,level);
  }
  assert.equal(U.rank(rec.head,spec.focus),4);assert.equal(JSON.stringify(before4.head),JSON.stringify(spec.entry.character.universalProgression.head));assert.equal(S.begin(spec.entry,memory()).head.level,3);assert.throws(()=>S.commit(rec,[],storage,spec.entry.revision),/autre fenêtre/);
- results.push({configuration:spec.key,source:'synthetic reference',sourceLevel:3,finalLevel:5,rank4At5:true,resourcesAndPlayPreserved:true,status:'PASS'});console.log('PASS N3 → N4 → N5, règles et sauvegarde :',spec.key);
+ const legacy=clone(spec.entry.character);delete legacy.universalProgression;delete legacy.universalInput;if(legacy.forgeSnapshot?.characterState)delete legacy.forgeSnapshot.characterState.creationInput;
+ const migratedStorage=memory();let migrated=L.upsert(legacy,{heroId:'old35-'+spec.key,storage:migratedStorage}),migratedRecord=S.begin(migrated,migratedStorage);
+ assert.equal(migratedRecord.head.level,3);for(const n of [4,5]){const next=S.commit(migratedRecord,complete(migratedRecord,clone(spec.plans[n])),migratedStorage,migrated.revision);migrated=next.entry;migratedRecord=S.begin(migrated,migratedStorage);assert.equal(migratedRecord.head.level,n);}
+ results.push({configuration:spec.key,source:'synthetic reference',sourceLevel:3,finalLevel:5,rank4At5:true,resourcesAndPlayPreserved:true,legacyN3WithoutLedger:true,status:'PASS'});console.log('PASS N3 → N4 → N5, règles, sauvegarde et reprise sans ancien carnet :',spec.key);
  }
  fs.writeFileSync(path.resolve(__dirname,'../../forge-of-heroes/QA/party-n3-n5.json'),JSON.stringify({schema:'FOH_PARTY_3_5_V1',scope:'Four representative configurations; these are not the three unavailable private player saves.',results},null,2)+'\n');return results;}
 if(require.main===module)check();module.exports={scenarios,preserved,check};
