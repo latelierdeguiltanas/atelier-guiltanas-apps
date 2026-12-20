@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/arquebusier-n7.yml'
       - 'forge-of-heroes/ENGINE/arquebusier-combat.js'
+      - 'forge-of-heroes/native-progression.js'
       - 'fiches-personnages/fiche/**'
       - 'fiches-personnages/tests/arquebusier*.cjs'
   workflow_dispatch:
@@ -21,11 +22,14 @@ jobs:
       - run: node forge-of-heroes/scripts/build-universal-progression.cjs
       - run: npm install --prefix /tmp/forge-regression --no-package-lock jsdom
       - run: NODE_PATH=/tmp/forge-regression/node_modules node fiches-personnages/tests/arquebusier.cjs
+      - run: NODE_PATH=/tmp/forge-regression/node_modules node fiches-personnages/tests/arquebusier-granted-console.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: arquebusier-rules
-          path: forge-of-heroes/QA/arquebusier-n7.json
+          path: |
+            forge-of-heroes/QA/arquebusier-n7.json
+            forge-of-heroes/QA/N1/arquebusier-granted-console.json
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 10

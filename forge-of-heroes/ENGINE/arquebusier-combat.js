@@ -6,7 +6,13 @@ const paths={artillery:'voie-de-l-artilleur',explosives:'voie-des-explosifs',mer
 const rank=(c,key)=>Math.max(0,...(c.paths||[]).filter(p=>String(p.pathId||'').includes('classpath:'+paths[key]+':class-arquebusier:')).flatMap(p=>p.ranks.filter(a=>a.owned).map(a=>a.rank)));
 const owns=(c,key,r)=>(c.paths||[]).some(p=>String(p.pathId||'').includes('classpath:'+paths[key]+':class-arquebusier:')&&p.ranks.some(a=>a.owned&&a.rank===r));
 function code(a){const key=Object.keys(paths).find(k=>String(a?.pathId||'').includes('classpath:'+paths[k]+':class-arquebusier:'));return key?key+':'+a.rank:null;}
-const active=c=>Object.keys(paths).some(k=>rank(c,k)>0)&&!c.universalInput?.hybrid?.enabled&&(c.paths||[]).filter(p=>(p.ranks||[]).some(a=>a.owned&&!a.grantedByAbilityId)&&/:class-/.test(p.pathId||'')).every(p=>/:class-arquebusier:/.test(p.pathId)),die=c=>[4,6,8,10,12][Math.max(0,Math.min(4,Math.floor((c.level-3)/3)))];
+// A racial gift or Combattant aguerri grants a capacity, not a second profile.
+// Older player sheets omitted the origin on ranks but kept it in their snapshot.
+function grantedRank(c,p,a){
+ const id=a.abilityId||a.id,source=a.grantedByAbilityId||(c.forgeSnapshot?.acquiredAbilities||[]).find(g=>g.id===id&&g.pathId===p.pathId&&Number(g.rank)===Number(a.rank))?.grantedByAbilityId;
+ return !!source&&(c.paths||[]).some(q=>(q.ranks||[]).some(r=>r.owned&&(r.abilityId||r.id)===source));
+}
+const active=c=>Object.keys(paths).some(k=>rank(c,k)>0)&&!c.universalInput?.hybrid?.enabled&&(c.paths||[]).filter(p=>(p.ranks||[]).some(a=>a.owned&&!grantedRank(c,p,a))&&/:class-/.test(p.pathId||'')).every(p=>/:class-arquebusier:/.test(p.pathId)),die=c=>[4,6,8,10,12][Math.max(0,Math.min(4,Math.floor((c.level-3)/3)))];
 const number=(v,min,max,label)=>{if(v===''||v==null||!Number.isFinite(Number(v))||Number(v)<min||Number(v)>max)fail('Renseigne '+label+' ('+min+' à '+max+').');return Number(v);};
 const integer=(v,min,max,label)=>{const n=number(v,min,max,label);if(!Number.isInteger(n))fail(label+' doit être entier.');return n;};
 const state=p=>({round:1,weapons:{},doubleWeapons:[],traps:{},...(clone(p?.arquebusier||{}))}),kind=w=>/couleuvrine/i.test(w?.name||w?.label||'')?'cannon':/powder|pétoire|petoire|mousquet|tromblon|pistolet/i.test(w?.weaponId||' '+w?.name)?'powder':/crossbow|arbal[eè]te/i.test((w?.weaponId||'')+' '+(w?.name||''))?'crossbow':'other';
