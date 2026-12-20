@@ -1,0 +1,50 @@
+{
+  "schema": "FOH_ARQ_PURE_LIVE_REPAIR_V1",
+  "at": "2026-12-20",
+  "testedCommit": "38970fb9966274ee497a42c7d26467093b6df55a",
+  "status": "LIVE_PASS",
+  "profile": "Arquebusier pur",
+  "scenario": {
+    "people": "Nain",
+    "age": "Vénérable",
+    "level": 1,
+    "paths": {
+      "mercenaire": 3,
+      "pistolero": 2
+    },
+    "gift": "Robustesse"
+  },
+  "before": [
+    "Création complète au clic réussie",
+    "Sauvegarde et reprise réussies, PV12 DEF15 INIT11 PC2 DR3d8",
+    "Robustesse présente et +3PV correct",
+    "Résoudre cette capacité sans effet : console inactive"
+  ],
+  "after": [
+    "Même fiche existante rechargée après déploiement, sans recréation",
+    "Console Arquebusier présente",
+    "Bouton Résoudre cette capacité ferme la fenêtre et sélectionne Plus vite que son ombre",
+    "Arme déjà chargée avant déploiement conservée à1/1",
+    "Arme tenue confirmée : initiative calculée16 =11+5",
+    "Actualisation : PV12/12, Robustesse, chargement1/1 et résultat16 conservés"
+  ],
+  "ci": {
+    "pureN1": {
+      "run": 50659406054,
+      "conclusion": "success"
+    },
+    "abilitiesAndN7": {
+      "run": 50659406132,
+      "conclusion": "success"
+    },
+    "pages": {
+      "run": 50659406011,
+      "conclusion": "success"
+    }
+  },
+  "limits": [
+    "Scénario témoin réel au clic ; les 400 créations et 10240 cas arithmétiques sont des contrôles moteur, pas autant de parcours navigateur.",
+    "Certification intégrale N1 tous historiques, méthodes et PDF encore ouverte.",
+    "Hybrides, prestige et Compagnon hors de cette passe."
+  ]
+}
