@@ -1,0 +1,63 @@
+name: Forge N1 - Barbare pur, source et parcours mobiles
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/forge-pure-barbare-n1.yml'
+      - 'forge-of-heroes/index.html'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_*.cjs'
+      - 'forge-of-heroes/ENGINE/barbare-combat.js'
+      - 'fiches-personnages/fiche/barbare.js'
+permissions:
+  contents: read
+concurrency:
+  group: forge-pure-barbare-n1
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-barbare --no-package-lock jsdom@26
+      - run: node forge-of-heroes/scripts/build-universal-progression.cjs
+      - name: Calculs indépendants du livre, âges et frontières d’armure
+        run: node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_source_oracle.cjs
+      - name: Huit peuples, toutes les paires et tous les âges, transfert de fiche
+        run: node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pure_fast_batch.cjs --profile=Barbare --representative --verify-transfer
+      - name: Capacités et sauvegarde dans la fiche interactive
+        env:
+          NODE_PATH: /tmp/forge-barbare/node_modules
+        run: node fiches-personnages/tests/barbare.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: barbare-pure-source
+          path: |
+            forge-of-heroes/QA/N1/barbare-source-oracle.json
+            forge-of-heroes/QA/N1/pure-profile-sample-barbare.json
+            forge-of-heroes/QA/barbare-n7.json
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-barbare --no-package-lock playwright@1.55.0
+      - name: Les dix paires de voies en création tactile, reprise et fiche
+        env:
+          NODE_PATH: /tmp/forge-barbare/node_modules
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/forge-barbare-clicks.log 2>&1 &
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_ten_real_mobile_clicks.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: barbare-pure-mobile
+          path: forge-of-heroes/QA/N1/barbare-10-real-mobile-pairs.json
