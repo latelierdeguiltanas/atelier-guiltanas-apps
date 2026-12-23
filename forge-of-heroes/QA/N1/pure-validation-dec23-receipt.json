@@ -36,6 +36,35 @@
       "jobs": [
         158727356209
       ]
+    },
+    {
+      "id": 51377098902,
+      "commit": "a517a3ca39a0a54af63fd65cf818f28dffc3ba61",
+      "status": "SUCCESS",
+      "scope": "All 37 existing N1 regression families, including native/shared catalogue parity and characteristic methods",
+      "jobs": [
+        158736853807
+      ]
+    },
+    {
+      "id": 51378657713,
+      "commit": "af6a762ee2e5aa8f8fc8d81b95126217418cff32",
+      "status": "SUCCESS",
+      "scope": "Real browser migration of old direct and nested installed sheets; current update source/worker/shell version agreement; existing saves and resources; future unknown identities through Forge bridge and level-up access",
+      "jobs": [
+        158742301960
+      ],
+      "futureProfiles": 18,
+      "oldInstallations": 2
+    },
+    {
+      "id": 51378657693,
+      "commit": "af6a762ee2e5aa8f8fc8d81b95126217418cff32",
+      "status": "SUCCESS",
+      "scope": "Existing browser regression: access and contrast of level-up interface",
+      "jobs": [
+        158742301644
+      ]
     }
   ],
   "open": [
@@ -55,7 +84,7 @@
   "resolved": [
     {
       "scope": "Installed-sheet update workflow fixture",
-      "reason": "Old test fixed: both obsolete player caches are removed, the currently deployed cache is retained, navigation uses current deployed VERSION; same hero/hash, open preparations and private caches preserved. Local update-worker.cjs PASS; production worker unchanged."
+      "reason": "Old unit cache fixture fixed, then real updater/worker/shell version mismatch fixed in af6a762ee2e5aa8f8fc8d81b95126217418cff32. Unit and full real-browser migration workflow PASS, existing heroes/resources/notes/private state and open preparations retained."
     }
   ]
 }
