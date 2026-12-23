@@ -12,6 +12,8 @@ Produit contrôlé : `index.html`, SHA-256 `774af3ad58dfca8892cc7a24458f0f3abecc
 - La catégorie **mains nues** reste autorisée pour Armes de prédilection du Guerrier, y compris si cette capacité provient de Combattant aguerri. La suppression introduite pendant cette passe a été annulée : le livre imprimé doit être complété par la correction de Laurent Kegron Bernasconi, https://black-book-editions.fr/forums.php?topic_id=80411. Le test mobile ancien attendait cinq catégories ; il vérifie désormais la liste exacte des six catégories. La voie propre de l’Arbalétrier reste limitée aux arbalètes.
 - Le texte de cette correction et la catégorie ont été réconciliés dans le catalogue du PDF partagé : 745 textes de capacités comparés au catalogue natif, sans différence de libellé, rang, voie ou description.
 
+- Le test d’activation des fiches installées utilise désormais la version réellement déployée. Il vérifie la suppression des deux caches obsolètes, la conservation du cache courant et des caches privés, le même héros, son fragment d’URL et les préparations ouvertes. Test local réussi ; aucun changement du service worker de production.
+
 ### Résultats acquis
 
 | Domaine | Résultat et preuve |

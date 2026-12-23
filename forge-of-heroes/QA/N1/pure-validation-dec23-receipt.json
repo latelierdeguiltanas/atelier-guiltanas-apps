@@ -44,16 +44,18 @@
       "reason": "Stale evidence; exact dependency-bound reports must be refreshed before a global certificate."
     },
     {
-      "scope": "Installed-sheet update workflow",
-      "reason": "Existing update-worker test still expects an older cache fixture; failure inspected, not fixed in this pass."
-    },
-    {
       "scope": "Historical workflows publishing reports",
       "reason": "Concurrent automatic commits caused rejected pushes; successful test execution and publication failure are distinguished."
     },
     {
       "scope": "Full real browser PDF download",
       "reason": "Remote browser alert could not be dismissed by the automation tool; 90 actual PDFs generated and inspected locally."
+    }
+  ],
+  "resolved": [
+    {
+      "scope": "Installed-sheet update workflow fixture",
+      "reason": "Old test fixed: both obsolete player caches are removed, the currently deployed cache is retained, navigation uses current deployed VERSION; same hero/hash, open preparations and private caches preserved. Local update-worker.cjs PASS; production worker unchanged."
     }
   ]
 }
