@@ -1,0 +1,31 @@
+{
+  "schema": "FOH_N1_CHARACTERISTIC_METHODS",
+  "status": "PASS",
+  "profile": "Arquebusier",
+  "source": {
+    "document": "règles avancées.pdf",
+    "pdfPage": 1,
+    "printedPages": [
+      152,
+      153
+    ],
+    "review": "Photo rendered, rotated and visually checked; OCR was used only to locate the page"
+  },
+  "indexSha256": "bccc804a10733c0f31124f1564df5bb27b06eca98f9563447d41195df702aa46",
+  "engineSha256": "cff5ea47cebe680a7287448fd138046eeddccc39e69a2535bfafacdee7893ad5",
+  "counts": {
+    "pointBuy": 279936,
+    "pointBuyValid": 27568,
+    "pointBuyInvalid": 252368,
+    "pointBuyCreations": 284,
+    "classicCreations": 2940,
+    "semiTriples": 1331,
+    "semiCreations": 9381,
+    "balancedLowCreations": 64,
+    "replayChecks": 407,
+    "invalidInputs": 12,
+    "uiFixtureChecks": 4
+  },
+  "scope": "Exhaustive finite point-buy domain -1..4 for seven stats; all unique allocations of the three classic series on a human Arquebusier; all 1331 2d6-total triples with 7 cyclic allocations each and all 64 all-low balanced alternatives. Selected point-buy creations and sampled serialization; no claim of every profile/people/method Cartesian combination.",
+  "numericOracle": "Independent human adjustment, PV/DEF/INIT/PC/PM, attack bases and recovery on the selected pure adventurer without numeric path bonuses. UI checked by DOM fixture on both products, not real Android clicks."
+}
