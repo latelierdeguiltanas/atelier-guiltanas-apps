@@ -1,6 +1,10 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const source=fs.readFileSync(require('node:path').resolve(__dirname,'../updates.js'),'utf8'),version=source.match(/const VERSION='([^']+)'/)[1];
+const folder=require('node:path').resolve(__dirname,'..'),workerSource=fs.readFileSync(folder+'/install-sw.js','utf8'),shellSource=fs.readFileSync(folder+'/index.html','utf8');
+assert.equal(version,workerSource.match(/VERSION='([^']+)'/)[1],'Gestionnaire et worker doivent annoncer la même version');
+assert.equal(version,shellSource.match(/data-player-version="([^"]+)"/)[1],'La fiche doit annoncer la même version');
+assert(shellSource.includes('updates.js?v='+version),'Le gestionnaire doit contourner les anciens caches');
 class Worker extends EventTarget{
  constructor(reg,state){super();this.reg=reg;this.state=state;}
  set(state){this.state=state;this.dispatchEvent(new Event('statechange'));}

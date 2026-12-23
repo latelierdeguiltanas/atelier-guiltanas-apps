@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{chromium}=require('playwright');
 const {standardState}=require('../../forge-of-heroes/FINAL_FREEZE_TESTS/forge_product_runner'),{db,fixture,S,memory,nextPicks}=require('./chain-levels.cjs'),L=require('../library');
-const root=path.resolve(__dirname,'../..'),legacy=require('./fixtures/legacy-player-update.json'),version='20261214-damage-reduction-1',base='http://127.0.0.1:4174',results=[];
+const root=path.resolve(__dirname,'../..'),legacy=require('./fixtures/legacy-player-update.json'),version=fs.readFileSync(path.resolve(__dirname,'../updates.js'),'utf8').match(/const VERSION='([^']+)'/)[1],base='http://127.0.0.1:4174',results=[];
 let published=false,workerEdition=0;const missingRequests=[];
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{try{
