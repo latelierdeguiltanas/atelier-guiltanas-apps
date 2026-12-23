@@ -11038,7 +11038,7 @@
       "path_id": "classpath:voie-du-maitre-d-armes:class-guerrier:cof2-lb-2024",
       "rank": 1,
       "label": "Armes de prédilection",
-      "desc": "Le guerrier choisit une catégorie d’armes de prédilection parmi épées, haches, masses, lances (épieu, lance, pique) et enfin armes de jet (dague de lancer, javelot, etc.), et il gagne +1 en attaque lorsqu’il l’utilise une arme de cette catégorie. De plus, vous ajoutez votre rang + 2 à tous les tests destinés à estimer la valeur d’une arme ou la réputation martiale d’un adversaire.",
+      "desc": "Le guerrier choisit une catégorie d’armes de prédilection parmi épées, haches, masses, lances (épieu, lance, pique) et enfin armes de jet (dague de lancer, javelot, etc.), et il gagne +1 en attaque lorsqu’il l’utilise une arme de cette catégorie. De plus, vous ajoutez votre rang + 2 à tous les tests destinés à estimer la valeur d’une arme ou la réputation martiale d’un adversaire. Correction de l’auteur : la catégorie mains nues est également disponible.",
       "mechanics": {
         "kind": "passive",
         "requiresChoice": "preferredWeaponCategory",
@@ -11051,7 +11051,8 @@
               "axes",
               "maces",
               "spears",
-              "thrown"
+              "thrown",
+              "unarmed"
             ],
             "choiceField": "preferredWeaponCategory"
           }
