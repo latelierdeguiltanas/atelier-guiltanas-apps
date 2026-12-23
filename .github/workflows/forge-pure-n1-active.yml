@@ -1,0 +1,91 @@
+name: Forge N1 - clôture du profil pur actif
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/forge-pure-n1-active.yml'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_characteristic_methods_runner.cjs'
+permissions:
+  contents: read
+concurrency:
+  group: forge-pure-n1-active
+  cancel-in-progress: false
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rangs N1, âges et conditions des quinze capacités
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_pure_age_ranks.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_context_oracle.cjs
+      - name: Tous les historiques et leurs reprises
+        run: node forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs
+      - name: Domaine fini des méthodes de caractéristiques sur Arquebusier pur
+        env:
+          METHODS_PROFILE: Arquebusier
+        run: node forge-of-heroes/FINAL_FREEZE_TESTS/n1_characteristic_methods_runner.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pure-n1-active-rules
+          path: |
+            forge-of-heroes/QA/N1/arquebusier-pure-age-ranks.json
+            forge-of-heroes/QA/N1/arquebusier-context-canonical.json
+            forge-of-heroes/QA/N1/arquebusier-history-people-cross.json
+            forge-of-heroes/QA/N1/lot2/characteristic-methods-arquebusier.json
+  choices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-clicks --no-package-lock playwright@1.55.0
+      - name: Création tactile, peuples, âges, dons et sauvegardes
+        env:
+          NODE_PATH: /tmp/forge-clicks/node_modules
+          CHOICES_SHARDS: '4'
+          CHOICES_SHARD: ${{ matrix.shard }}
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/forge-clicks.log 2>&1 &
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_choices_click.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pure-n1-active-choices-${{ matrix.shard }}
+          path: forge-of-heroes/QA/N1/arquebusier-choices-shard-*.json
+  paths:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-clicks --no-package-lock playwright@1.55.0
+      - name: Toutes les paires et les historiques au clic
+        env:
+          NODE_PATH: /tmp/forge-clicks/node_modules
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/forge-clicks.log 2>&1 &
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_twenty_real_mobile_clicks.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_rank_click.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pure-n1-active-paths
+          path: |
+            forge-of-heroes/QA/N1/arquebusier-20-real-mobile-pairs.json
+            forge-of-heroes/QA/N1/arquebusier-history-rank-click.json
