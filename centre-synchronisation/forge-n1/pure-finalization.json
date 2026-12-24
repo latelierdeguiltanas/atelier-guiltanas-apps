@@ -1,0 +1,1704 @@
+{
+  "schema": "FOH_N1_PURE_FINALIZATION_V1",
+  "generatedAt": "2026-12-24T10:39:27.450Z",
+  "sourceCommit": "d3fb7109ad5018f00cef7194b41517eccc296aca",
+  "indexSha256": "774af3ad58dfca8892cc7a24458f0f3abeccd5237de024a40dfddc2d826798ec",
+  "runtimeCurrent": true,
+  "scope": "Recette de finalisation N1 des quatorze profils purs du Livre de base, seize critères par profil. La clôture d’un profil ne clôt pas les voies de peuple, les hybrides, extensions ou prestiges. Les passages de niveau sont suivis séparément.",
+  "interpretation": "Le pourcentage indique les critères documentés acquis, jamais une probabilité d’absence de bug. Un profil n’est terminé que lorsque ses seize critères sont acquis sur le produit contrôlé.",
+  "summary": {
+    "profiles": 14,
+    "completed": 1,
+    "completionPercent": 7.1,
+    "criteriaPassed": 108,
+    "criteriaTotal": 224,
+    "criteriaPercent": 48.2
+  },
+  "activeProfile": {
+    "id": "class:barbare:cof2-lb-2024",
+    "name": "Barbare"
+  },
+  "profiles": [
+    {
+      "id": "class:arquebusier:cof2-lb-2024",
+      "name": "Arquebusier",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Les cinq voies et leurs 15 rangs accessibles sont présents et référencés.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Toutes les paires de voies légales",
+          "status": "ACQUIS",
+          "detail": "Les dix choix possibles de deux voies du profil, avec chacun des huit peuples et les cinq modalités d’âge N1, sont créés, validés et conservés après sauvegarde. Les dix couples de l’Arbalétrier sont aussi éprouvés.",
+          "evidence": "QA/N1/pure-profile-sample-arquebusier.json"
+        },
+        {
+          "id": "r1",
+          "name": "Recevoir les capacités de rang 1",
+          "status": "ACQUIS",
+          "detail": "Les cinq rangs 1 sont attribués et sauvegardés dans les créations de référence.",
+          "evidence": "QA/N1/pure-profile-sample-arquebusier.json"
+        },
+        {
+          "id": "r2",
+          "name": "Recevoir les capacités de rang 2",
+          "status": "ACQUIS",
+          "detail": "Les cinq rangs 2 obtenus à N1 par l’âge mûr sont attribués et sauvegardés.",
+          "evidence": "QA/N1/pure-profile-sample-arquebusier.json"
+        },
+        {
+          "id": "r3",
+          "name": "Recevoir les capacités de rang 3",
+          "status": "ACQUIS",
+          "detail": "Les cinq rangs 3 obtenus à N1 par l’âge vénérable sont attribués et sauvegardés."
+        },
+        {
+          "id": "age",
+          "name": "Dépenses de rangs selon l’âge",
+          "status": "ACQUIS",
+          "detail": "Très jeune, jeune, mûr et vénérable : rangs supplémentaires et restrictions vérifiés.",
+          "evidence": "QA/N1/pure-profile-sample-arquebusier.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de répartition des caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Séries, achat et tirages représentatifs avec toutes les races officielles ; règles raciales évaluées séparément.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "PV, DEF, initiative, chance, mana, attaques et dommages",
+          "status": "ACQUIS",
+          "detail": "10 240 comparaisons arithmétiques indépendantes : deux variantes, huit peuples, vingt paires ordonnées, cinq modalités d’âge, deux séries et deux armures, quinze dons et échange PC/DR. Attaques, dégâts, portée, critique, pouvoirs permanents et sauvegardes. 18 contrôles des frontières poudre/arbalètes et 10 doubles choix de prédilection. Les activations de combat restent au critère R3."
+        },
+        {
+          "id": "r1effects",
+          "name": "Tous les effets des cinq capacités de rang 1",
+          "status": "ACQUIS",
+          "detail": "Cinq capacités R1 calculées selon contexte dans l’interface réelle : mécanismes et armes de siège, grenaille en cône, Pilier de bar 1d4° et résistance non létale, initiative armée chargée, couvert, sans faire intervenir les hybrides. Plus de 60 cas oracle historiques + quatre situations réelles au clic sur la Forge publiée."
+        },
+        {
+          "id": "r2effects",
+          "name": "Tous les effets des cinq capacités de rang 2",
+          "status": "ACQUIS",
+          "detail": "Cinq capacités R2 contrôlées par oracles contextuels (cas applicables, absence de contexte et capacité non acquise) et cinq créations vénérables au clic sur la version courante. Chargeurs calculés depuis les rangs acquis, rechargement, charges/préparation de Démolition, NC/critique de Mort ou vif, cible/délai d’Ajuster le tir et préparation/DEF/RD de Défaut dans la cuirasse. Rangs et sauvegardes croisés aux huit peuples."
+        },
+        {
+          "id": "r3effects",
+          "name": "Tous les effets des cinq capacités de rang 3",
+          "status": "ACQUIS",
+          "detail": "Calcul des cinq capacités R3, plus les 15 dons de Combattant aguerri dans les deux variantes. Conditions, restrictions d’armure, réouverture et non-application vérifiées. Vivacité testée au clic dans les deux situations."
+        },
+        {
+          "id": "gear",
+          "name": "Toutes les armes, armures et variante Arbalétrier",
+          "status": "ACQUIS",
+          "detail": "100 contrôles des frontières d’équipement sur la Forge publiée (200 dans l’ancien rapport comprenant le maître supprimé) : 41 armes, sept armures, deux boucliers et deux variantes, avec sauvegardes. Variante sans poudre : pétoire et mousquet refusés. 120 contrôles des dons et plafonds d’armure sur la Forge publiée et vingt créations réelles au clic. Les restrictions raciales de taille restent suivies dans les critères propres aux peuples."
+        },
+        {
+          "id": "history",
+          "name": "Origines, métiers et historiques avancés",
+          "status": "ACQUIS",
+          "detail": "Neuf origines et huit métiers testés à tous les rangs accessibles, dans les deux variantes. Bonus permanents et en situation, choix, limites, sauvegardes, réouverture et PDF vérifiés. Les décisions prévues par les règles restent au MJ."
+        },
+        {
+          "id": "save",
+          "name": "Enregistrer et reprendre les pouvoirs obtenus",
+          "status": "ACQUIS",
+          "detail": "Les états de référence des rangs 1, 2 et 3 avec l’âge ont été enregistrés et restaurés à l’identique.",
+          "evidence": "QA/N1/pure-profile-sample-arquebusier.json"
+        },
+        {
+          "id": "pdf",
+          "name": "Fiche officielle et annexes",
+          "status": "ACQUIS",
+          "detail": "28 exports sur le vrai modèle officiel : cinq voies et rangs R1–R3 des deux variantes, deux exporteurs, bonus de Doigts agiles actif/inactif selon l’armure. 4 368 widgets relus (valeurs et apparences), fiche et annexe inspectées visuellement. Quinze dons contrôlés dans 60 annexes, uniquement leurs rangs acquis et textes intégraux. Import du vrai modèle et huit téléchargements au clic contrôlés, deux variantes et bureau/mobile émulé. Les autres interactions raciales et les prestiges restent séparés."
+        },
+        {
+          "id": "click",
+          "name": "Créer, sauvegarder et rouvrir au clic sur mobile",
+          "status": "ACQUIS",
+          "detail": "80 créations tactiles des huit peuples × cinq modalités d’âge × deux variantes : jeune, très jeune PC/DR, mûr et vénérable. Fiches, valeurs et attaques identiques après sauvegarde/rechargement/réouverture. Quinze dons de Combattant aguerri et six catégories de prédilection sélectionnés dans chaque variante. Complète les vingt paires, les cinq voies vénérables et les situations contextuelles déjà vérifiées au clic."
+        }
+      ],
+      "passed": 16,
+      "total": 16,
+      "percent": 100,
+      "completed": true,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-arquebusier.json"
+      },
+      "status": "TERMINE"
+    },
+    {
+      "id": "class:barbare:cof2-lb-2024",
+      "name": "Barbare",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-fast-barbare.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-fast-barbare.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-fast-barbare.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "ACQUIS",
+          "detail": "Les cinq voies sont chacune prioritaires au rang3 dans les vingt paires ordonnées, avec reprise.",
+          "evidence": "QA/N1/barbare-source-oracle.json"
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-fast-barbare.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "4250 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-fast-barbare.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 8,
+      "total": 16,
+      "percent": 50,
+      "completed": false,
+      "matrix": {
+        "passed": 4250,
+        "saved": 4250,
+        "transferred": 4250,
+        "evidence": "QA/N1/pure-profile-fast-barbare.json"
+      },
+      "status": "EN_COURS"
+    },
+    {
+      "id": "class:barde:cof2-lb-2024",
+      "name": "Barde",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-barde.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-barde.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-barde.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-barde.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-barde.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 7,
+      "total": 16,
+      "percent": 43.8,
+      "completed": false,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-barde.json"
+      },
+      "status": "EN_ATTENTE"
+    },
+    {
+      "id": "class:chevalier:cof2-lb-2024",
+      "name": "Chevalier",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-chevalier.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-chevalier.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-chevalier.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-chevalier.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-chevalier.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 7,
+      "total": 16,
+      "percent": 43.8,
+      "completed": false,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-chevalier.json"
+      },
+      "status": "EN_ATTENTE"
+    },
+    {
+      "id": "class:druide:cof2-lb-2024",
+      "name": "Druide",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-druide.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-druide.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-druide.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-druide.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-druide.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 7,
+      "total": 16,
+      "percent": 43.8,
+      "completed": false,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-druide.json"
+      },
+      "status": "EN_ATTENTE"
+    },
+    {
+      "id": "class:ensorceleur:cof2-lb-2024",
+      "name": "Ensorceleur",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-ensorceleur.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-ensorceleur.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-ensorceleur.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-ensorceleur.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-ensorceleur.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 7,
+      "total": 16,
+      "percent": 43.8,
+      "completed": false,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-ensorceleur.json"
+      },
+      "status": "EN_ATTENTE"
+    },
+    {
+      "id": "class:forgesort:cof2-lb-2024",
+      "name": "Forgesort",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-forgesort.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-forgesort.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-forgesort.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-forgesort.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-forgesort.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 7,
+      "total": 16,
+      "percent": 43.8,
+      "completed": false,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-forgesort.json"
+      },
+      "status": "EN_ATTENTE"
+    },
+    {
+      "id": "class:guerrier:cof2-lb-2024",
+      "name": "Guerrier",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-guerrier.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-guerrier.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-guerrier.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-guerrier.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-guerrier.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 7,
+      "total": 16,
+      "percent": 43.8,
+      "completed": false,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-guerrier.json"
+      },
+      "status": "EN_ATTENTE"
+    },
+    {
+      "id": "class:magicien:cof2-lb-2024",
+      "name": "Magicien",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-magicien.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-magicien.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-magicien.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-magicien.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-magicien.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 7,
+      "total": 16,
+      "percent": 43.8,
+      "completed": false,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-magicien.json"
+      },
+      "status": "EN_ATTENTE"
+    },
+    {
+      "id": "class:moine:cof2-lb-2024",
+      "name": "Moine",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-moine.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-moine.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-moine.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-moine.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-moine.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 7,
+      "total": 16,
+      "percent": 43.8,
+      "completed": false,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-moine.json"
+      },
+      "status": "EN_ATTENTE"
+    },
+    {
+      "id": "class:pretre:cof2-lb-2024",
+      "name": "Prêtre",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-pretre.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-pretre.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-pretre.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-pretre.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-pretre.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 7,
+      "total": 16,
+      "percent": 43.8,
+      "completed": false,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-pretre.json"
+      },
+      "status": "EN_ATTENTE"
+    },
+    {
+      "id": "class:rodeur:cof2-lb-2024",
+      "name": "Rôdeur",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-rodeur.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-rodeur.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-rodeur.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-rodeur.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-rodeur.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 7,
+      "total": 16,
+      "percent": 43.8,
+      "completed": false,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-rodeur.json"
+      },
+      "status": "EN_ATTENTE"
+    },
+    {
+      "id": "class:sorcier:cof2-lb-2024",
+      "name": "Sorcier",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-sorcier.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-sorcier.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-sorcier.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-sorcier.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-sorcier.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 7,
+      "total": 16,
+      "percent": 43.8,
+      "completed": false,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-sorcier.json"
+      },
+      "status": "EN_ATTENTE"
+    },
+    {
+      "id": "class:voleur:cof2-lb-2024",
+      "name": "Voleur",
+      "checks": [
+        {
+          "id": "paths",
+          "name": "Les cinq voies officielles",
+          "status": "ACQUIS",
+          "detail": "Cinq voies et quinze capacités N1 référencées dans le catalogue COF2.",
+          "evidence": "forge-of-heroes/index.html"
+        },
+        {
+          "id": "pairs",
+          "name": "Les dix paires de voies",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-voleur.json"
+        },
+        {
+          "id": "r1",
+          "name": "Acquisition des cinq rangs 1",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-voleur.json"
+        },
+        {
+          "id": "r2",
+          "name": "Acquisition des cinq rangs 2",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-voleur.json"
+        },
+        {
+          "id": "r3",
+          "name": "Acquisition des cinq rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "age",
+          "name": "Choix d’âge et rangs supplémentaires",
+          "status": "ACQUIS",
+          "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
+          "evidence": "QA/N1/pure-profile-sample-voleur.json"
+        },
+        {
+          "id": "methods",
+          "name": "Méthodes de caractéristiques",
+          "status": "ACQUIS",
+          "detail": "Domaine fini des méthodes et neuf configurations croisées aux huit peuples ; toutes les allocations possibles profil/peuple ne sont pas un produit cartésien certifié.",
+          "evidence": "QA/N1/official-methods-cross.json"
+        },
+        {
+          "id": "derived",
+          "name": "Calculs indépendants du livre",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r1effects",
+          "name": "Effets et conditions des rangs 1",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r2effects",
+          "name": "Effets et conditions des rangs 2",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "r3effects",
+          "name": "Effets et conditions des rangs 3",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "gear",
+          "name": "Armes, armures et maîtrises",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "history",
+          "name": "Historiques, choix et effets",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "save",
+          "name": "Sauvegarde, reprise et transfert",
+          "status": "ACQUIS",
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-voleur.json"
+        },
+        {
+          "id": "pdf",
+          "name": "PDF officiel et annexes",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        },
+        {
+          "id": "click",
+          "name": "Parcours réels au clic mobile",
+          "status": "A_VERIFIER",
+          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+        }
+      ],
+      "passed": 7,
+      "total": 16,
+      "percent": 43.8,
+      "completed": false,
+      "matrix": {
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-voleur.json"
+      },
+      "status": "EN_ATTENTE"
+    }
+  ]
+}

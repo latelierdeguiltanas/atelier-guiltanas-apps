@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forge · profils purs et niveaux 1 à 7</title>
+<title>Forge · finalisation des profils purs N1</title>
 <style>
 :root{color-scheme:dark;--bg:#161410;--panel:#24211c;--edge:#504638;--text:#f5f0e6;--muted:#c0b5a4;--gold:#efcf93;--green:#9ccb9f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:22px 14px}h1{font-size:clamp(24px,5vw,36px);line-height:1.2}h2{font-size:20px}p{color:var(--muted)}a{color:var(--gold)}.kicker{color:var(--gold);font-size:12px;letter-spacing:.1em}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card,article{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:15px}.card strong{display:block;color:var(--green);font-size:32px}.card span{display:block;font-size:14px}progress{width:100%;height:13px;accent-color:var(--green)}.list{display:grid;gap:10px}article header{display:flex;align-items:center;justify-content:space-between;gap:12px}article h3{margin:0;font-size:18px}article p{margin:6px 0;font-size:14px}.pass{color:var(--green)}.next{border-color:var(--gold)}small{font-size:13px;color:var(--muted)}details{border-top:1px solid var(--edge);padding-top:10px;margin-top:12px}summary{cursor:pointer;color:var(--gold)}.notice{border-left:3px solid var(--gold);padding-left:12px;margin:20px 0}code{overflow-wrap:anywhere}button,a,summary{min-height:36px}a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style></head><body><main>
 <div class="kicker">L’ATELIER DE GUILTANAS · FORGE ET FICHES</div>
-<h1>Profils purs · du niveau 1 au niveau 7</h1>
+<h1>Profils purs · création N1</h1><div id="n1-finalization" role="status">Chargement de la finalisation N1…</div><details id="level-up-history"><summary>Suivi séparé : fiches et passages N1 à N7</summary><h2>Fiches et passages N1 à N7</h2>
 <p>Créer dans Forge, ouvrir la fiche du personnage, puis enchaîner ses montées sans revenir à la liste des héros.</p>
 <div id="status" role="status">Chargement des preuves…</div>
 <div id="content" hidden><div class="cards" id="totals"></div>
@@ -13,7 +13,7 @@
 <h2>Par profil</h2><section class="list" id="profiles" aria-label="Profils purs"></section>
 <details><summary>Périmètre et preuves</summary><div id="evidence"></div></details>
 <p><a href="purs.html">Certification N1 détaillée</a> · <a href="../../forge-of-heroes/">Ouvrir Forge</a> · <a href="../../fiches-personnages/">Mes fiches</a></p>
-</div></main><script>
+</div></details></main><script src="pure-finalization-view.js?v=20261224-1"></script><script>fetch("./pure-finalization.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(d=>{document.getElementById("n1-finalization").innerHTML=FOHPureFinalizationView.markup(d)}).catch(e=>{document.getElementById("n1-finalization").textContent="Suivi N1 indisponible : "+e.message});</script><script>
 (async function(){'use strict';const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 try{const r=await fetch('../../forge-of-heroes/QA/profils-purs-n7.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json(),passed=d.profiles.filter(p=>p.journey.status==='PASS').length,detail=d.profiles.filter(p=>p.abilities.status==='SCENARIOS_PASS').length;
 $('totals').innerHTML='<div class="card"><strong>'+passed+'/'+d.profiles.length+'</strong><span>Créations pures et six montées au clic · '+Math.round(100*passed/d.profiles.length)+' %</span><progress max="'+d.profiles.length+'" value="'+passed+'" aria-label="Parcours N1 à N7 réussis"></progress></div><div class="card"><strong>'+detail+'/'+d.profiles.length+'</strong><span>Nouvelle recette détaillée des pouvoirs N7 · '+(100*detail/d.profiles.length).toFixed(1)+' %</span><progress max="'+d.profiles.length+'" value="'+detail+'" aria-label="Recettes détaillées N7 terminées"></progress></div>';

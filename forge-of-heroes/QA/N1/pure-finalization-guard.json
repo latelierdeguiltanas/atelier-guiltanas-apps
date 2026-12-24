@@ -1,0 +1,35 @@
+{
+  "schema": "FOH_N1_FINALIZATION_GUARD_V1",
+  "at": "2026-12-24T10:39:29.318Z",
+  "status": "PASS",
+  "cases": [
+    {
+      "name": "Failed official PDF blocks completion",
+      "status": "PASS"
+    },
+    {
+      "name": "Stale mobile index blocks completion",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing mobile case cannot be hidden behind passed=80",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing age proof writes a partial report",
+      "status": "PASS"
+    },
+    {
+      "name": "Changed runtime invalidates old certificates",
+      "status": "PASS"
+    },
+    {
+      "name": "Empty runtime snapshot cannot certify a profile",
+      "status": "PASS"
+    },
+    {
+      "name": "Renderer rejects a forged 100% label",
+      "status": "PASS"
+    }
+  ]
+}

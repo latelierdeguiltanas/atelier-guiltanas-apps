@@ -1,6 +1,27 @@
 # Validation séquentielle des profils purs
 
-Clôture du profil actif : **Arquebusier**. Contrôles N1 du **Barbare** également exécutés ; les certificats complets restent séparés des réussites des campagnes ciblées.
+Profil N1 terminé : **Arquebusier (Arbalétrier compris)**. Profil actif : **Barbare**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
+
+## Passe du 24 décembre 2026 — clôture N1 et Copilote
+
+**Arquebusier pur : 16/16 critères N1 acquis, recette terminée à 100 %, variante Arbalétrier comprise. Profil actif suivant : Barbare.** La grille des seize critères déjà présente dans le suivi par profil est conservée ; aucun critère n’a été supprimé. Les décisions de table et les dés physiques restent ceux du jeu. Ce certificat de recette ne prétend pas à une probabilité de réussite universelle ni à un Android physique testé.
+
+Le calcul par profil ne passe plus par la redirection vers le registre global, qui conserve sa portée beaucoup plus large (peuples, extensions, hybrides et obligations par règle). Les deux suivis sont conservés séparément. La progression N1→N7 reste accessible dans une section repliable ; elle ne remplace plus l’indicateur de finalisation N1 sur l’accueil.
+
+Le Copilote affiche le nombre de profils N1 terminés sur quatorze, leurs noms, le profil en cours, un pourcentage par profil et le détail acquis/restant des seize critères. Les pourcentages sont calculés depuis les rapports à empreintes correspondantes. Un changement du moteur, de la fiche ou des composants de transfert invalide la photographie de runtime et interdit les anciens 100 %. Sept contrôles négatifs vérifient notamment qu’un PDF en échec, un rapport périmé, un cas mobile manquant ou une preuve absente ne ferment pas un profil.
+
+Compléments exécutés sur le produit `774af3ad58dfca8892cc7a24458f0f3abeccd5237de024a40dfddc2d826798ec` :
+
+- 80/80 créations mobiles avec sauvegarde/reprise, quinze dons par variante et les six catégories officielles de prédilection ; agrégation corrigée pour prendre en compte mains nues.
+- 10 240 comparaisons numériques, 120 contrôles de dons/armures, 100 frontières d’équipement, 30 choix de don et 138 refus, 24 variantes lanceur et deux parcours lanceur au clic.
+- Historiques : 248 choix, 444 refus de choix illégaux ; 80 professions, 720 contextes et 2 188 refus contextuels ; neuf origines, 90 reprises et 1 440 refus ; six parcours de choix et huit parcours de situations réels au clic.
+- 24 exports supplémentaires sur le vrai modèle officiel : choix d’Érudit et dons de Courtisan ; 3 744 champs/widgets relus indépendamment et rendu inspecté sur des pages témoins.
+- Import du vrai modèle dans Chromium au clic : deux variantes × bureau/mobile émulé, huit téléchargements réellement récupérés et contrôlés. L’ancien blocage de dialogue du navigateur distant est ainsi levé pour cette recette locale.
+- Méthodes : 1 008 configurations profil/peuple/méthode représentatives, complétant le domaine fini de caractéristiques déjà réexécuté sur Arquebusier.
+- 5 600 créations témoins des quatorze profils (400 chacune), avec sauvegarde/reprise et transfert. Ces contrôles communs ne ferment pas à eux seuls les pouvoirs, équipements et historiques spécifiques de chaque profil.
+- Barbare : douze exports du modèle officiel (cinq voies, Peau de pierre AGI/CON et Tatouages), en complément des 4 250 créations et de l’oracle N1 de 1 200 cas de la passe précédente. Sa recette complète reste à terminer.
+
+Sources de suivi : `centre-synchronisation/forge-n1/pure-finalization.json`, `FINAL_FREEZE_TESTS/n1_pure_finalization.cjs`, `FINAL_FREEZE_TESTS/n1_arq_completion_checks.cjs`. Les rapports privés PDF restent locaux ; seules leurs métadonnées et les scripts sont publiés.
 
 ## Passe du 23 décembre 2026
 

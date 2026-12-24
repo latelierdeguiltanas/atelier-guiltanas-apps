@@ -1,0 +1,67 @@
+name: Copilote - finalisation N1 de chaque profil pur
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/forge-pure-finalization.yml'
+      - 'centre-synchronisation/forge-n1/pure-finalization*'
+      - 'centre-synchronisation/pilotage.js'
+      - 'centre-synchronisation/forge-quality-panel.js'
+      - 'centre-synchronisation/scripts/pure-progress-browser.cjs'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_completion_checks.cjs'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_pure_finalization.cjs'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_finalization_guard.cjs'
+      - 'forge-of-heroes/QA/N1/**'
+      - 'forge-of-heroes/index.html'
+      - 'forge-of-heroes/native-progression.js'
+      - 'forge-of-heroes/ENGINE/**'
+      - 'forge-of-heroes/progression/official-pdf-engine.js'
+      - 'forge-of-heroes/progression/pdf-labels.json'
+      - 'fiches-personnages/fiche/**'
+      - 'fiches-personnages/library.js'
+permissions:
+  contents: write
+concurrency:
+  group: forge-pure-finalization
+  cancel-in-progress: false
+jobs:
+  profiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compter les critères sur le produit et les preuves courants
+        run: node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pure_finalization.cjs
+      - name: Refuser les faux 100 pour cent et les preuves périmées
+        run: node forge-of-heroes/FINAL_FREEZE_TESTS/n1_finalization_guard.cjs
+      - name: Vérifier accueil, fiche projet et détail mobile/bureau
+        run: |
+          npm install --prefix /tmp/forge-finalization --no-package-lock playwright@1.55.0
+          export NODE_PATH=/tmp/forge-finalization/node_modules
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs centre-synchronisation/scripts/pure-progress-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pure-profile-finalization
+          path: |
+            centre-synchronisation/forge-n1/pure-finalization.json
+            centre-synchronisation/data/pure-profiles-ui.json
+            forge-of-heroes/QA/N1/pure-finalization-guard.json
+      - name: Publier le suivi sans écraser un changement concurrent
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pure_finalization.cjs
+            git add centre-synchronisation/forge-n1/pure-finalization.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "docs(copilote): finalisation N1 calculée profil par profil [skip ci]"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

@@ -1,0 +1,17 @@
+'use strict';
+// Reversible mutations of QA copies: a failed/stale/missing proof must prevent completion.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),cp=require('node:child_process'),vm=require('node:vm');
+const root=path.resolve(__dirname,'../..'),qa=root+'/forge-of-heroes/QA/N1',temp=fs.mkdtempSync(path.join(os.tmpdir(),'foh-finalization-')),output=temp+'/result.json',cases=[];
+const execute=()=>{fs.rmSync(output,{force:true});cp.spawnSync(process.execPath,[__dirname+'/n1_pure_finalization.cjs'],{cwd:root,env:{...process.env,FOH_FINALIZATION_OUTPUT:output},encoding:'utf8'});assert(fs.existsSync(output),'Even a missing required proof must write a non-complete report');return JSON.parse(fs.readFileSync(output));};
+const arq=r=>r.profiles.find(p=>p.name==='Arquebusier');
+const base=execute();assert(arq(base).completed,'The frozen complete witness must pass before testing exclusions');
+function mutation(name,file,fn){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);fn(j,p);const result=execute();assert.equal(arq(result).completed,false,name);assert(arq(result).percent<100,name);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+mutation('Failed official PDF blocks completion','arquebusier-official-template.json',(j,p)=>{j.status='FAIL';fs.writeFileSync(p,JSON.stringify(j));});
+mutation('Stale mobile index blocks completion','arquebusier-80-real-mobile-choices.json',(j,p)=>{j.indexSha256='stale';fs.writeFileSync(p,JSON.stringify(j));});
+mutation('Missing mobile case cannot be hidden behind passed=80','arquebusier-80-real-mobile-choices.json',(j,p)=>{j.cases.pop();fs.writeFileSync(p,JSON.stringify(j));});
+mutation('Missing age proof writes a partial report','arquebusier-pure-age-ranks.json',(_j,p)=>fs.unlinkSync(p));
+mutation('Changed runtime invalidates old certificates','pure-finalization-runtime.json',(j,p)=>{j.files['fiches-personnages/fiche/fiche.js']='stale';fs.writeFileSync(p,JSON.stringify(j));});
+mutation('Empty runtime snapshot cannot certify a profile','pure-finalization-runtime.json',(j,p)=>{j.files={};fs.writeFileSync(p,JSON.stringify(j));});
+const context={};vm.runInNewContext(fs.readFileSync(root+'/centre-synchronisation/forge-n1/pure-finalization-view.js','utf8'),context);assert(context.FOHPureFinalizationView.valid(base));const falseHundred=JSON.parse(JSON.stringify(base));falseHundred.profiles.find(p=>!p.completed).percent=100;assert.equal(context.FOHPureFinalizationView.valid(falseHundred),false);cases.push({name:'Renderer rejects a forged 100% label',status:'PASS'});
+assert(arq(execute()).completed,'All original proof bytes restored');
+fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));
