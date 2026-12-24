@@ -1,5 +1,5 @@
 /* COF2, Livre de base fourni, p.66–69. Dés physiques, adversaires gérés à la table. */
-(function(root){'use strict';
+(function(root){'use strict';const SC=root.FOHSpellCasting||(typeof module==='object'?require('./spell-casting'):null);
 const clone=x=>JSON.parse(JSON.stringify(x)),fail=s=>{throw Error(s);},fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),slug=s=>fold(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const paths={escrime:'voie-de-l-escrime',musicien:'voie-du-musicien',saltimbanque:'voie-du-saltimbanque',seduction:'voie-de-la-seduction',vagabond:'voie-du-vagabond'};
 const path=(c,k)=>(c.paths||[]).find(p=>p.pathId==='classpath:'+paths[k]+':class-barde:cof2-lb-2024');
@@ -45,8 +45,8 @@ function resolve(c,p,key,action,input={},context={}){
  const spellActions=['song','comfortStart','sonic','silence','dance','suggest','language','disguise'];
  if(spellActions.includes(action)){
   const expected={song:'musicien:1',comfortStart:'musicien:2',sonic:'musicien:3',silence:'musicien:4',dance:'musicien:5',suggest:'seduction:5',language:'vagabond:4',disguise:'vagabond:5'};
-  if(expected[action]!==key)fail('Ce sort ne correspond pas à cette capacité.');if(p.berserk||p.expertState?.rage)fail('La rage interdit de lancer un sort.');spend('pm',r);result.manaCost=r;
-  if(input.inSilence&&number(input.silenceIntTotal,-100,1000,'le total d’INT dans le silence')<10){result.message='Test d’INT raté dans le silence : sort sans effet, '+r+' PM dépensés.';result.fizzled=true;return finish();}
+  if(expected[action]!==key)fail('Ce sort ne correspond pas à cette capacité.');if(p.berserk||p.expertState?.rage)fail('La rage interdit de lancer un sort.');const cast=SC.plan({name:ability(c,k,r).name,rank:r,concentrate:!!input.concentrate});alive(cast.limited);spend('pm',cast.cost);result.manaCost=cast.cost;result.actionType=cast.action;
+  if(input.inSilence&&number(input.silenceIntTotal,-100,1000,'le total d’INT dans le silence')<10){result.message='Test d’INT raté dans le silence : sort sans effet, '+result.manaCost+' PM dépensés.';result.fizzled=true;return finish();}
  }
  if(action==='skill'){
   if(!input.contextConfirmed)fail('Confirme le contexte décrit par la capacité.');let stat=String(input.stat||'').toUpperCase(),specific=rank(c,k)+2;
@@ -110,5 +110,6 @@ function resolve(c,p,key,action,input={},context={}){
  else fail('Cette action ne correspond pas à la capacité.');
  return finish();
 }
-const api={version:1,paths,path,rank,owns,ability,code,active,die,state,songBonus,eclectic,light,weapons,damage,cleanConditions,elapse,reset,resolve};root.FOHBardeCombat=api;if(typeof module==='object')module.exports=api;
+const canConcentrate=(c,key)=>{const[k,r]=String(key).split(':');return !!SC?.canConcentrate(ability(c,k,Number(r))?.name);};
+const api={version:1,canConcentrate,paths,path,rank,owns,ability,code,active,die,state,songBonus,eclectic,light,weapons,damage,cleanConditions,elapse,reset,resolve};root.FOHBardeCombat=api;if(typeof module==='object')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);

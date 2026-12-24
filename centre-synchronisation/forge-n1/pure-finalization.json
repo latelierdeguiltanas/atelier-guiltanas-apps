@@ -1,7 +1,7 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-24T21:17:38.779Z",
-  "sourceCommit": "8a5ef81e46c6a8b73f44d3723336384f5bdc07fe",
+  "generatedAt": "2026-12-24T21:43:04.592Z",
+  "sourceCommit": null,
   "indexSha256": "c3cd05500044adbc599387ff1aa9492861bd6c7645f7be4fce23ff94ce857b8a",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
@@ -16,9 +16,9 @@
     "profiles": 14,
     "completed": 5,
     "completionPercent": 35.7,
-    "criteriaPassed": 143,
+    "criteriaPassed": 146,
     "criteriaTotal": 224,
-    "criteriaPercent": 63.8
+    "criteriaPercent": 65.2
   },
   "activeProfile": {
     "id": "class:ensorceleur:cof2-lb-2024",
@@ -696,8 +696,9 @@
         {
           "id": "r3",
           "name": "Acquisition des cinq rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités accessibles : les deux choix de bonus de mage et Tour de magie R3 contrôlés.",
+          "evidence": "QA/N1/ensorceleur-source-oracle.json"
         },
         {
           "id": "age",
@@ -716,8 +717,9 @@
         {
           "id": "derived",
           "name": "Calculs indépendants du livre",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "2 460 cas indépendants : 660 créations, 1 800 refus d’armure attendus ; PV/DEF/INIT/PC/PM/DR, magie, âges, voie du mage et reprise.",
+          "evidence": "QA/N1/ensorceleur-source-oracle.json"
         },
         {
           "id": "r1effects",
@@ -740,8 +742,9 @@
         {
           "id": "gear",
           "name": "Armes, armures et maîtrises",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "65 frontières : 41 armes supplémentaires au choix, exception de l’arbalète légère, 24 protections, sauvegarde/reprise et fiche native.",
+          "evidence": "QA/N1/ensorceleur-equipment-source.json"
         },
         {
           "id": "history",
@@ -769,9 +772,9 @@
           "detail": "Recette complète à rapprocher des preuves propres à ce profil."
         }
       ],
-      "passed": 7,
+      "passed": 10,
       "total": 16,
-      "percent": 43.8,
+      "percent": 62.5,
       "completed": false,
       "matrix": {
         "passed": 400,

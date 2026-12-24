@@ -1,5 +1,5 @@
 (function(root){'use strict';
-const VERSION='20261224-druide-n1-1';
+const VERSION='20261224-magic-concentration-1';
 const base=new URL('./',document.currentScript?.src||new URL('../fiches-personnages/',location.href));
 const watched=new WeakSet(),tracked=new WeakSet();
 function watch(reg){

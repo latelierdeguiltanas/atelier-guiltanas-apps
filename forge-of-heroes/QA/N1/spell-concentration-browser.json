@@ -1,0 +1,46 @@
+{
+  "schema": "FOH_N1_CONCENTRATION_BROWSER_V1",
+  "at": "2026-12-24T21:40:43.150Z",
+  "status": "PASS",
+  "scope": "Three legal native N1 R3 characters, mobile Chromium emulation, real checkbox/action, actual mana and save/reopen; no physical Android claim.",
+  "inputs": {
+    "forge-of-heroes/ENGINE/spell-casting.js": "1d73bb38aaf676a2a5d57b9add42ffca5f448f4663c21e9b0e4f784df21b2075",
+    "forge-of-heroes/ENGINE/barde-combat.js": "2d050feefa012f416e5d426127db7614e2a2ede380f68a2537a6e1f62c3964c0",
+    "forge-of-heroes/ENGINE/druide-combat.js": "51e44a94a3d8e2bff0bd6472a6879f789eb5423d18fe637caf07e6e959f7c204",
+    "fiches-personnages/fiche/profile-tools.js": "29151cbe4260e0c1979d8d43cad08ab09987f5e6aecd9789ebaf047a7820f746",
+    "fiches-personnages/fiche/index.html": "a4e501740f4503180d779eb5f5feda0ca2bfc61f4439816c580eab3bfcec8040",
+    "fiches-personnages/fiche/fiche.js": "65796ec96f3d307496245bfdfd3fc126cb4cf8a88792b25921c0ed246b34ad81"
+  },
+  "rows": [
+    {
+      "profile": "barde",
+      "path": "musicien",
+      "status": "PASS",
+      "steps": [
+        "real-concentration-control-and-cost1",
+        "real-cast-spends1-not3",
+        "saved-and-reopened"
+      ]
+    },
+    {
+      "profile": "druide",
+      "path": "animaux",
+      "status": "PASS",
+      "steps": [
+        "real-concentration-control-and-cost1",
+        "real-cast-spends1-not3",
+        "saved-and-reopened"
+      ]
+    },
+    {
+      "profile": "druide",
+      "path": "vegetaux",
+      "status": "PASS",
+      "steps": [
+        "real-concentration-control-and-cost1",
+        "real-cast-spends1-not3",
+        "saved-and-reopened"
+      ]
+    }
+  ]
+}

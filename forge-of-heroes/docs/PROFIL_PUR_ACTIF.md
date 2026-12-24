@@ -2,6 +2,21 @@
 
 Profils N1 terminés : **Arquebusier (Arbalétrier compris), Barbare, Barde, Chevalier et Druide**. Profil actif : **Ensorceleur**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
 
+## Suite du 24 décembre 2026 — Concentration commune et Ensorceleur à 10/16
+
+Les cinq profils clôturés restent à 16/16 après le correctif commun. La clôture porte sur la recette N1 documentée, pas sur une garantie définitive d’absence de bug. On ne recommence pas leur validation manuellement à chaque profil suivant : des contrôles de non-régression protègent les mécanismes partagés. Un défaut réel impose une correction et sa preuve ; il n’est pas ignoré sous prétexte d’un ancien 100 %.
+
+La relecture du chapitre Magie p.228 a révélé une omission dans les boutons dédiés : Concentration accrue n’était pas reliée aux sorts d’attaque du Barde et du Druide. Le nouveau mécanisme partagé détermine le type d’action depuis la capacité acquise : seuls les sorts (A) passent en action limitée (L), pour un coût réduit de2 PM, minimum0. Les sorts (M), (G) et (L) refusent cette option. Un personnage ralenti ne peut pas employer la concentration ; la dépense est atomique. L’interface montre le coût réellement appliqué et désactive la concentration lors d’un changement de capacité. Les anciennes incantations ordinaires conservent leurs effets et coûts. Le message d’échec dans la zone de silence affiche aussi la dépense réellement effectuée.
+
+Dix-sept contrôles communs couvrent les rangs1–5, les exclusions, les trois sorts N1 concernés (Attaque sonore, Nuée d’insectes, Flèche vivante), les coûts normaux/concentrés, les refus et les contrôles de la fiche. Trois parcours Chromium mobile émulé vérifient la case, la dépense réelle de1 PM et sa conservation après réouverture. Les preuves Barde/Druide sont reprises ; la clôture refuse désormais une preuve de concentration manquante, périmée ou en échec. La migration de version `20261224-magic-concentration-1`, cachev64, conserve personnages et états. Les URL du moteur Barde et du panneau partagé sont renouvelées, pour éviter de conserver les anciens scripts en cache.
+
+**Ensorceleur : 10 critères N1 sur16 (62,5 %), non clôturé.** Les calculs et l’équipement sont validés ; les effets complets de ses quinze capacités, les historiques, PDF et parcours au clic restent ouverts. Le Copilote compte cinq profils terminés sur14 et146 critères acquis sur224 (65,2 %).
+
+- Oracle indépendant de2460 cas : 660 créations légales et1800 refus d’armure attendus. Vingt paires ordonnées, cinq modalités d’âge/ressource, trois séries, quatre protections et les deux choix de rang2 offert aux mages. Les dépenses d’âge respectent le plafond : un mage mûr ne reçoit pas un rang3 simplement parce qu’il possède déjà un rang2 gratuit.
+- Soixante témoins supplémentaires de la voie du mage au rang3 vérifient +1DEF, +2PM en plus du PM du nouveau sort, maintien du rang1 de peuple et reprise. Les effets joués de Tour de magie ne sont pas assimilés à cette validation arithmétique.
+- Soixante-cinq frontières d’équipement : 41 armes supplémentaires au choix et24 protections ; limite1d6, exception de l’arbalète légère2d4, absence d’armure et de bouclier, sauvegarde/reprise et projection native. Les erreurs d’option interdite sont distinguées d’une absence de maîtrise.
+- Quarante contrôles négatifs du suivi refusent les faux100%, les preuves manquantes et les crédits d’Ensorceleur sans leurs témoins.
+
 ## Suite du 24 décembre 2026 — Druide clôturé à 16/16
 
 **Druide pur : recette de création N1 terminée à 16/16.** Le Copilote compte désormais cinq profils terminés sur quatorze (35,7 %), et 143 critères acquis sur 224 (63,8 %). Profil suivant : **Ensorceleur**. Ces nombres comptent les critères documentés ; ils ne sont pas une probabilité d’absence de bug. Cette recette ne clôt pas les peuples, extensions, hybrides, prestiges ou passages de niveau.

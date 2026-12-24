@@ -1,0 +1,51 @@
+name: Forge N1 - concentration commune et calculs Ensorceleur
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/forge-spell-concentration.yml'
+      - 'forge-of-heroes/ENGINE/spell-casting.js'
+      - 'forge-of-heroes/ENGINE/barde-combat.js'
+      - 'forge-of-heroes/ENGINE/druide-combat.js'
+      - 'fiches-personnages/fiche/profile-tools.js'
+      - 'fiches-personnages/fiche/index.html'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_spell_concentration*.cjs'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_*.cjs'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-magic --no-package-lock jsdom@26 playwright@1.55.0
+      - name: Calculs indépendants et refus
+        env:
+          NODE_PATH: /tmp/forge-magic/node_modules
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_source_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_equipment_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_spell_concentration.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barde_effects.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_druide_effects.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_druide_dom.cjs
+          node fiches-personnages/tests/barde.cjs
+      - name: Trois incantations réelles sur mobile émulé
+        env:
+          NODE_PATH: /tmp/forge-magic/node_modules
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_spell_concentration_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: concentration-and-ensorceleur-source
+          path: |
+            forge-of-heroes/QA/N1/spell-concentration*.json
+            forge-of-heroes/QA/N1/ensorceleur*source*.json
+            forge-of-heroes/QA/N1/barde-effects-n1.json
+            forge-of-heroes/QA/N1/druide-effects-n1.json
