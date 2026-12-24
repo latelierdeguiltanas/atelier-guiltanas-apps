@@ -1,0 +1,12 @@
+{
+  "schema": "FOH_N1_BARD_EXACT_SCOPE_V1",
+  "status": "PASS",
+  "beforeSha256": "a3ab3a3b007755f26ac0890d79e6638347689cec6fb8bb6b516f8806f1d3301e",
+  "afterSha256": "1a2c198436b8db8b79a2d08bc1397bcd7b13caa6c8e054362e3bc011f5d93abe",
+  "affected": [
+    "class:barde:cof2-lb-2024",
+    "class:psionique:addon-compagnon-2024"
+  ],
+  "negativeChecks": 4,
+  "scope": "Exact reconstruction of the prior production file, then the prior Barbare-only database patch. Only unaffected profile witnesses are retained; Barde requires new proofs and Psionique is not certified."
+}

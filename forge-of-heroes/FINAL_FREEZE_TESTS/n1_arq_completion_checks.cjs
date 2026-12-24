@@ -19,7 +19,8 @@ const hashlib=require('node:crypto');
 
 const indexHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
 // Exact independent Barbare-only database patch; no other previous product is admitted.
-const previousIndex=require('./n1_barbare_scope_continuity.cjs').boundary?.previous||null;
+const scoped=require('./n1_barde_scope_continuity.cjs');
+const previousIndex=scoped.boundary?.priorBarbare.previous||require('./n1_barbare_scope_continuity.cjs').boundary?.previous||null;
 const hash=data=>hashlib.createHash('sha256').update(data).digest('hex');
 const canonicalHash=hash(indexHtml);
 const productHash=p=>p==='index.html'?canonicalHash:hash(fs.readFileSync(path.join(root,p)));
@@ -27,7 +28,7 @@ const previousHash=previousIndex?hash(previousIndex):null;
 const druideScoped=canonicalHash==='da9a2897d72ee30e1fb35865710fc020996befd987dd8a83d919b203ca4b986d';
 const beforeDruide='250274e9d2879bc9acde9043b56bb670de6c697a4c9bb8920c371e1393951759';
 const beforeGrace='3358aa4fcbd516287f051f3707f8fdf59ac7544b8a69ebc1c072e9244c01e4cd';
-const unaffectedIndexEvidence=sha=>sha===canonicalHash||(previousHash!==null&&sha===previousHash)||
+const unaffectedIndexEvidence=sha=>scoped.acceptsUnchangedProfile('class:arquebusier:cof2-lb-2024',sha)||sha===canonicalHash||(previousHash!==null&&sha===previousHash)||
  (druideScoped&&(sha===beforeDruide||sha===beforeGrace));
 const unchangedProfileEvidence=sha=>sha===canonicalHash||(druideScoped&&sha===beforeDruide);
 
@@ -60,6 +61,7 @@ const historicalComponents=druideScoped?new Map([
  [beforeDruide,{engineSha256:'1ab516f8250394467e10599f665f2dc8bce4bf8e5f6eb25d02362a8074c9e5fd',dbSha256:'645f2c7f1f5aac50b8574310c638e7284e4eb90acc103f68ae431b17cf72c23e'}],
  [beforeGrace,{engineSha256:'1ab516f8250394467e10599f665f2dc8bce4bf8e5f6eb25d02362a8074c9e5fd',dbSha256:'d0955396d6df4ea3e28ead0f8338ffec02ab6c1336f3260ff370f326fe992d88'}]
 ]):new Map();
+for(const snapshot of scoped.snapshots){const extract=id=>snapshot.html.match(new RegExp('<script[^>]*id=\"'+id+'\"[^>]*>([\\s\\S]*?)<\\/script>'))?.[1];historicalComponents.set(snapshot.hash,{engineSha256:hash(extract('FOH_ENGINE_BUNDLE')),dbSha256:hash(extract('FOH_DB_JSON'))});}
 const componentsForHash=sha=>historicalComponents.get(sha)||components('index.html',sha===previousHash);
 const isCurrentProof=p=>{
  if(p?.file!=='index.html'||!fs.existsSync(path.resolve(root,p.file)))return false;
@@ -151,7 +153,7 @@ const sharedPdfHash=productHash('progression/official-pdf-engine.js');
 const realTemplateCurrent=!!templateProof&&templateProof.status==='PASS'&&templateProof.failures?.length===0&&templateProof.templateSha256==='cb97958e6cd2cf394a3910c5d48af1026a7280da72c4e5f331737e5b41ebddf4'&&templateProof.products?.some(p=>p.file==='index.html'&&unaffectedIndexEvidence(p.sha256))&&templateProof.sharedExporterSha256===sharedPdfHash&&templateProof.pdfLabelsSha256===productHash('progression/pdf-labels.json')&&templateProof.exports?.length===28&&new Set(templateProof.exports.map(p=>p.tag)).size===28&&templateProof.exports.every(p=>p.status==='PASS'&&p.fields===156&&p.pages>2)&&templateProof.widgetAudit?.files===28&&templateProof.widgetAudit?.widgets===4368&&templateProof.widgetAudit?.logicalValuesAndAppearances==='PASS'&&templateProof.visualInspection?.status==='PASS';
 const grantsPdfCurrent=!!grantedPdfProof&&grantedPdfProof.status==='PASS'&&grantedPdfProof.passed===60&&grantedPdfProof.failed===0&&unaffectedIndexEvidence(grantedPdfProof.indexSha256)&&grantedPdfProof.sharedExporterSha256===sharedPdfHash;
 const pdfClickFile=path.resolve(root,'QA/N1/official-template-real-click.json'),pdfClick=fs.existsSync(pdfClickFile)?JSON.parse(fs.readFileSync(pdfClickFile,'utf8')):null;
-const pdfClickCurrent=pdfClick?.status==='PASS'&&pdfClick.indexSha256===canonicalHash&&pdfClick.templateSha256===templateProof?.templateSha256&&pdfClick.downloads===8&&pdfClick.rows?.length===4&&[393,1280].every(width=>['Arquebusier','Arbalétrier'].every(variant=>pdfClick.rows.some(r=>r.width===width&&r.variant===variant&&r.status==='PASS'&&r.downloads===2&&r.fieldsPerPdf===156)));
+const pdfClickCurrent=pdfClick?.status==='PASS'&&unaffectedIndexEvidence(pdfClick.indexSha256)&&pdfClick.templateSha256===templateProof?.templateSha256&&pdfClick.downloads===8&&pdfClick.rows?.length===4&&[393,1280].every(width=>['Arquebusier','Arbalétrier'].every(variant=>pdfClick.rows.some(r=>r.width===width&&r.variant===variant&&r.status==='PASS'&&r.downloads===2&&r.fieldsPerPdf===156)));
 const pdfComplete=realTemplateCurrent&&grantsPdfCurrent&&pdfClickCurrent;
 const optionalProof=name=>{const f=path.resolve(root,'QA/N1/'+name);return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null;};
 const derivedProof=optionalProof('arquebusier-derived-source.json'),powderProof=optionalProof('arquebusier-powder-weapon-boundary.json'),preferencesProof=optionalProof('arquebusier-two-preferences.json');

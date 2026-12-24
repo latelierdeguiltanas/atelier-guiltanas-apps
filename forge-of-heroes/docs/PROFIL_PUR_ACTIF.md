@@ -1,6 +1,32 @@
 # Validation séquentielle des profils purs
 
-Profils N1 terminés : **Arquebusier (Arbalétrier compris) et Barbare**. Profil actif : **Barde**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
+Profils N1 terminés : **Arquebusier (Arbalétrier compris), Barbare et Barde**. Profil actif : **Chevalier**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
+
+## Suite du 24 décembre 2026 — Barde clôturé à 16/16
+
+**Barde pur : recette de création N1 terminée à 100 %. Arquebusier/Arbalétrier et Barbare conservent leurs 16/16. Profil actif suivant : Chevalier.** Le Copilote affiche 3 profils terminés sur 14 (21,4 %) et 125 critères acquis sur 224 (55,8 %). Ces pourcentages comptent la recette ; ils ne sont pas une probabilité de réussite universelle. Les passages de niveau et les prestiges restent suivis séparément.
+
+### Correction livrée
+
+La maîtrise limitée à une main était vérifiée avant l'autorisation des armes à distance ; cette dernière réactivait à tort un arc long ou un mousquet à deux mains. L'autorisation des armes à distance respecte maintenant le plafond de mains. Les armes à distance à une main restent autorisées au Barde, conformément au livre p.66. Le même contrat de maîtrise existe dans l'adaptation Psionique : le défaut y est également corrigé, sans lui attribuer une certification.
+
+La frontière de changement est stricte : `n1_barde_scope_continuity.cjs` reconstruit exactement le produit précédant cette unique modification et vérifie que seuls Barde et Psionique portent cette combinaison de règles. La continuité précédente du correctif Barbare est conservée. Les témoins des profils non affectés restent datés comme antérieurs ; les preuves Barde sont fraîches. Aucune sauvegarde de héros n'est réécrite. Les fiches utilisent la version `20261224-barde-onehand-1`, cache v61, et les copies universelles sont reconstruites depuis le calculateur canonique.
+
+### Preuves de clôture
+
+- 1 200 cas de calcul indépendant : 900 créations légales et 300 refus d'armure attendus. Vingt paires ordonnées, cinq variantes d'âge/ressource, trois séries et quatre frontières d'armure ; quinze capacités R1–R3 acquises et sauvegardées. PV, DEF, INIT, PC, PM, récupération, Précision, Grâce féline et Dentelles contrôlés indépendamment.
+- 400 créations des huit peuples, dix paires et cinq variantes d'âge avec sauvegarde/reprise et transfert. Complément de 1 008 configurations communes de caractéristiques ; ces témoins ne sont pas le produit cartésien de tous les choix raciaux.
+- Vingt scénarios des quinze capacités dans des personnages natifs N1, avant tout passage de niveau : coûts de PM/PC, cibles et portées, quotas de combat/round, conditions et repos, durée du chant, sauvegarde des effets, feinte, couteau et inventaire. Aucun son n'est généré : il s'agit des effets de jeu.
+- 68 frontières d'équipement : les 41 armes de base, les 24 situations d'armure/bouclier et trois conditions de main libre/protection ; sauvegarde, reprise et projection native.
+- 1 152 associations peuple/historiques : 1 120 acceptées et 32 refus officiels de l'Elfe sylvain. Origines : 45 créations/reprises, 36 capacités et 720 refus. Professions : 40 configurations, 184 situations positives/reprises, 600 refus, 40 annexes et quatre compagnons témoins. 360 situations contextuelles et 1 097 contrôles négatifs.
+- Choix d'historique : 125 témoins, dont 74 dons autorisés à Courtisan, et 221 refus. L'Argotien coûte un seul point au Barde : Érudit R5 peut donc choisir cinq langues en l'incluant. La limite du budget INT est vérifiée séparément, sans assimiler le Barde à l'Arquebusier.
+- Sept parcours d'historique réels au clic : Érudit R1/R5, Courtisan R5, Courtisan R3, Érudit R3, Expert R2 et Fortuné R5. Conservation des choix et bonus ; console native du Barde conservée même après un don de Courtisan.
+- Dix paires de voies et 32 créations mobiles des huit peuples avec les quatre catégories d'âge documentées. Acquisition, sauvegarde/réouverture et fiche interactive ; Chant des héros R1 lancé dans la fiche lorsqu'il est acquis. Les sélecteurs du test respectent l'accent de « séduction » ; un échec du sélecteur n'est pas présenté comme un défaut du produit.
+- 24 vrais PDF sur le modèle privé fourni : douze témoins de profil/armure et douze Érudit/Courtisan, deux exporteurs. 3 744 champs/widgets relus indépendamment et cinq pages rendues inspectées ; équipement et instrument imprimés, choix de langues et texte des dons présents. Quatre téléchargements réels bureau/mobile avec import du modèle et contrôle d'absence de valeurs non résolues. Les résumés fournis à l'exporteur partagé respectent son contrat normalisé ; le parcours natif est testé séparément au clic.
+- Régression des 25 capacités et de cinq carrières N1→N7 du Barde, mécanique et DOM : réussie. Le test attend désormais la fin des sauvegardes asynchrones avant de fermer la fenêtre simulée ; il ne masque aucune exception du produit. Ce contrôle ne clôt pas ici les niveaux suivants.
+- Mise à jour réelle d'anciennes fiches directe/imbriquée et 18 nouvelles créations d'identité inconnue : réussie, avec ressources, notes, inventaire et préparation de niveau conservés.
+
+Le calcul de clôture refuse les preuves absentes, périmées, tronquées ou en échec : 22 scénarios négatifs, plus les frontières exactes de changement. Les anciens registres globaux conservent leur portée et leurs états séparés. Les PDF privés et captures restent locaux ; seules les métadonnées et les scripts sont publiés.
 
 ## Suite du 24 décembre 2026 — Barbare clôturé à 16/16
 

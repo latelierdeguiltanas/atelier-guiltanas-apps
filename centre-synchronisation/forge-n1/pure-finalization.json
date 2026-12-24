@@ -1,28 +1,28 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-24T11:29:56.663Z",
-  "sourceCommit": "c87195597cdc8f3847475730d0860880ec43ebae",
-  "indexSha256": "a3ab3a3b007755f26ac0890d79e6638347689cec6fb8bb6b516f8806f1d3301e",
+  "generatedAt": "2026-12-24T15:59:39.014Z",
+  "sourceCommit": null,
+  "indexSha256": "1a2c198436b8db8b79a2d08bc1397bcd7b13caa6c8e054362e3bc011f5d93abe",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
-    "beforeSha256": "774af3ad58dfca8892cc7a24458f0f3abeccd5237de024a40dfddc2d826798ec",
-    "afterSha256": "a3ab3a3b007755f26ac0890d79e6638347689cec6fb8bb6b516f8806f1d3301e",
-    "changed": "profile_rules[class:barbare:cof2-lb-2024].masteries.weapons.forbiddenTechnology",
-    "preservedProfiles": "Tous sauf Barbare ; témoins antérieurs conservés par reconstruction exacte, pas réétiquetés comme nouvelles exécutions."
+    "beforeSha256": "a3ab3a3b007755f26ac0890d79e6638347689cec6fb8bb6b516f8806f1d3301e",
+    "afterSha256": "1a2c198436b8db8b79a2d08bc1397bcd7b13caa6c8e054362e3bc011f5d93abe",
+    "changed": "ranged mastery now respects maximum hands",
+    "preservedProfiles": "Profils non affectés par chaque étape exacte ; témoins antérieurs conservés, pas réétiquetés comme nouvelles exécutions."
   },
   "scope": "Recette de finalisation N1 des quatorze profils purs du Livre de base, seize critères par profil. La clôture d’un profil ne clôt pas les voies de peuple, les hybrides, extensions ou prestiges. Les passages de niveau sont suivis séparément.",
   "interpretation": "Le pourcentage indique les critères documentés acquis, jamais une probabilité d’absence de bug. Un profil n’est terminé que lorsque ses seize critères sont acquis sur le produit contrôlé.",
   "summary": {
     "profiles": 14,
-    "completed": 2,
-    "completionPercent": 14.3,
-    "criteriaPassed": 116,
+    "completed": 3,
+    "completionPercent": 21.4,
+    "criteriaPassed": 125,
     "criteriaTotal": 224,
-    "criteriaPercent": 51.8
+    "criteriaPercent": 55.8
   },
   "activeProfile": {
-    "id": "class:barde:cof2-lb-2024",
-    "name": "Barde"
+    "id": "class:chevalier:cof2-lb-2024",
+    "name": "Chevalier"
   },
   "profiles": [
     {
@@ -74,7 +74,7 @@
           "id": "methods",
           "name": "Méthodes de répartition des caractéristiques",
           "status": "ACQUIS",
-          "detail": "8 500/8 500 créations de profil pur testées sur le moteur courant : huit peuples, dix paires de voies, cinq options d’âge, trois séries distinctes et variantes raciales. Les autres méthodes conservent leurs preuves antérieures.",
+          "detail": "Séries, achat et tirages représentatifs avec toutes les races officielles ; règles raciales évaluées séparément.",
           "evidence": "QA/N1/official-methods-cross.json"
         },
         {
@@ -309,8 +309,9 @@
         {
           "id": "r3",
           "name": "Acquisition des cinq rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités accessibles : vingt paires ordonnées, cinq variantes d’âge, trois séries et quatre frontières d’armure.",
+          "evidence": "QA/N1/barde-source-oracle.json"
         },
         {
           "id": "age",
@@ -329,38 +330,44 @@
         {
           "id": "derived",
           "name": "Calculs indépendants du livre",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "900 créations et 300 refus attendus ; PV/DEF/INIT/PC/PM/DR et précision, dentelles, grâce féline, caractéristiques et reprise vérifiés indépendamment.",
+          "evidence": "QA/N1/barde-source-oracle.json"
         },
         {
           "id": "r1effects",
           "name": "Effets et conditions des rangs 1",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Vingt contrôles des quinze capacités dans de vraies créations natives N1, coûts, conditions, quotas, sauvegarde et reprise.",
+          "evidence": "QA/N1/barde-effects-n1.json"
         },
         {
           "id": "r2effects",
           "name": "Effets et conditions des rangs 2",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Vingt contrôles des quinze capacités dans de vraies créations natives N1, coûts, conditions, quotas, sauvegarde et reprise.",
+          "evidence": "QA/N1/barde-effects-n1.json"
         },
         {
           "id": "r3effects",
           "name": "Effets et conditions des rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Vingt contrôles des quinze capacités dans de vraies créations natives N1, coûts, conditions, quotas, sauvegarde et reprise.",
+          "evidence": "QA/N1/barde-effects-n1.json"
         },
         {
           "id": "gear",
           "name": "Armes, armures et maîtrises",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "68 frontières : toutes les armes, armures, boucliers et main libre ; sauvegarde, reprise et projection native.",
+          "evidence": "QA/N1/barde-equipment-source.json"
         },
         {
           "id": "history",
           "name": "Historiques, choix et effets",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "17 historiques aux huit peuples, origines/professions, 74 dons, langues du Barde et sept parcours réels au clic.",
+          "evidence": "QA/N1/barde-history-people-cross.json"
         },
         {
           "id": "save",
@@ -372,27 +379,29 @@
         {
           "id": "pdf",
           "name": "PDF officiel et annexes",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "24 vrais PDF, 3 744 champs/widgets relus indépendamment et pages rendues inspectées ; quatre téléchargements bureau/mobile.",
+          "evidence": "QA/N1/barde-pdf-widget-audit.json"
         },
         {
           "id": "click",
           "name": "Parcours réels au clic mobile",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Dix paires et 32 témoins des huit peuples/âges documentés ; sauvegarde, réouverture, fiche interactive et chant R1 quand acquis.",
+          "evidence": "QA/N1/barde-10-real-mobile-pairs.json"
         }
       ],
-      "passed": 7,
+      "passed": 16,
       "total": 16,
-      "percent": 43.8,
-      "completed": false,
+      "percent": 100,
+      "completed": true,
       "matrix": {
         "passed": 400,
         "saved": 400,
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-barde.json"
       },
-      "status": "EN_COURS"
+      "status": "TERMINE"
     },
     {
       "id": "class:chevalier:cof2-lb-2024",
@@ -512,7 +521,7 @@
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-chevalier.json"
       },
-      "status": "EN_ATTENTE"
+      "status": "EN_COURS"
     },
     {
       "id": "class:druide:cof2-lb-2024",

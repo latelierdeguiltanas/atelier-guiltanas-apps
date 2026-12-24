@@ -71,7 +71,7 @@ for(const file of ['index.html']){const{db,engine:E,html}=F.load(root+'/'+file);
  if(pro==='scholar'&&rank===5)assert.equal(r.sticky.caracs.int,4);
  if(pro==='nomad'&&rank===5)assert.equal(r.sticky.caracs.per,2);
  if(pro==='pauper'&&rank>=2)assert.equal(r.sticky.INIT,14);
- if(pro==='pauper'&&rank>=4)assert.equal(r.sticky.PV,H.selected?15:11);
+ if(pro==='pauper'&&rank>=4)assert.equal(r.sticky.PV,H.selected==='Barbare'?15:11);
  const professionalAnnex=pdf.annexPaths(s,r.sticky,{type:'standard'}).find(entry=>entry.pathId==='history:'+pro);
  assert(professionalAnnex&&professionalAnnex.kind==='Historique professionnel');
  assert.equal(professionalAnnex.rows.length,5);

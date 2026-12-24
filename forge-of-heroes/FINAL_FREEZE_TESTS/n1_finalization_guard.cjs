@@ -27,6 +27,14 @@ for(const [name,file,fn]of [
  ['Missing Barbare download removes completion','barbare-official-template-real-click.json',j=>{j.downloads=2;}],
  ['Missing native console after a history gift removes completion','barbare-history-choices-click.json',j=>{j.cases.find(c=>c.history==='courtier').steps=[];}]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);fn(j);fs.writeFileSync(p,JSON.stringify(j));const result=execute();assert(!barbarian(result).completed,name);assert(barbarian(result).percent<100,name);assert(arq(result).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+const bard=r=>r.profiles.find(p=>p.name==='Barde');assert(bard(base).completed,'The Barde complete witness must pass before testing exclusions');
+for(const [name,file,fn]of [
+ ['Barde failed longbow refusal blocks completion','barde-equipment-source.json',j=>{j.rows.find(r=>r.tag==='weapon:longbow').status='FAIL';}],
+ ['Barde missing native rank effect blocks completion','barde-effects-n1.json',j=>{j.covered.pop();}],
+ ['Barde missing age witness blocks completion','barde-ages-shard-3.json',j=>{j.cases.pop();}],
+ ['Barde missing language replay blocks completion','barde-history-choices-click.json',j=>{j.cases.find(c=>c.history==='scholar'&&c.rank===5).steps=[];}],
+ ['Barde stale PDF widget audit blocks completion','barde-pdf-widget-audit.json',j=>{j.indexSha256='stale';}]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);fn(j);fs.writeFileSync(p,JSON.stringify(j));const result=execute();assert(!bard(result).completed,name);assert(bard(result).percent<100,name);assert(arq(result).completed);assert(barbarian(result).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 const context={};vm.runInNewContext(fs.readFileSync(root+'/centre-synchronisation/forge-n1/pure-finalization-view.js','utf8'),context);assert(context.FOHPureFinalizationView.valid(base));const falseHundred=JSON.parse(JSON.stringify(base));falseHundred.profiles.find(p=>!p.completed).percent=100;assert.equal(context.FOHPureFinalizationView.valid(falseHundred),false);cases.push({name:'Renderer rejects a forged 100% label',status:'PASS'});
 assert(arq(execute()).completed,'All original proof bytes restored');
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));

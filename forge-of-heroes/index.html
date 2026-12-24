@@ -1352,7 +1352,7 @@ const errors=[];
       if(mw.allMelee&&w.mode==='melee') mastered=true;
       if(mw.maxHands&&Number(w.hands)>Number(mw.maxHands)) mastered=false;
       if(mw.maxMeleeHands&&w.mode==='melee'&&Number(w.hands)>Number(mw.maxMeleeHands)) mastered=false;
-      if(mw.allRanged&&w.mode==='ranged') mastered=true;
+      if(mw.allRanged&&w.mode==='ranged'&&(!mw.maxHands||Number(w.hands)<=Number(mw.maxHands))) mastered=true;
       if(mw.allRanged===false&&w.mode==='ranged') mastered=false;
       if((mw.forbiddenCategories||[]).includes(w.category)||(mw.forbiddenTechnology||[]).includes(w.technology)) mastered=false;
       if(profile&&profile.id==='class:pretre:cof2-lb-2024'&&String(state&&state.profileChoices&&state.profileChoices.priestMode||'')==='specialist'){const rel=Data.getReligion(String(state.profileChoices.deityId||''));if(rel&&rel.sacredWeaponId===w.id)mastered=true;}

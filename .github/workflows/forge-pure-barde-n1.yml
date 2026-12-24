@@ -1,0 +1,101 @@
+name: Forge N1 - Barde pur, calculs et parcours réels
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/forge-pure-barde-n1.yml'
+      - 'forge-of-heroes/index.html'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_barde_*'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_*.cjs'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs'
+      - 'forge-of-heroes/ENGINE/barde-combat.js'
+      - 'fiches-personnages/fiche/barde.js'
+permissions:
+  contents: read
+concurrency:
+  group: forge-pure-barde-n1
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-barde --no-package-lock jsdom@26
+      - run: node forge-of-heroes/scripts/build-universal-progression.cjs
+      - name: Oracle indépendant, capacités N1 et équipement
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barde_scope_continuity.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barde_source_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barde_effects.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barde_equipment_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pure_fast_batch.cjs --profile=Barde --representative --verify-transfer
+      - name: Historiques du Barde, langues et situations
+        env:
+          FOH_HISTORY_PROFILE: Barde
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_choices_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_conditions_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_origins_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs
+      - name: Régression des 25 capacités et du DOM
+        env:
+          NODE_PATH: /tmp/forge-barde/node_modules
+        run: node fiches-personnages/tests/barde.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: barde-pure-source
+          path: |
+            forge-of-heroes/QA/N1/barde*.json
+            forge-of-heroes/QA/N1/pure-profile-sample-barde.json
+            forge-of-heroes/QA/barde-n7.json
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-barde --no-package-lock playwright@1.55.0
+      - name: Dix paires, reprise, fiche et sept historiques
+        env:
+          NODE_PATH: /tmp/forge-barde/node_modules
+          FOH_HISTORY_PROFILE: Barde
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_barde_mobile.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_choices_click.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_conditions_click.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: barde-pure-mobile
+          path: forge-of-heroes/QA/N1/barde*.json
+  ages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-barde --no-package-lock playwright@1.55.0
+      - name: Huit peuples, quatre âges, acquisition et reprise
+        env:
+          NODE_PATH: /tmp/forge-barde/node_modules
+          BARDE_SHARD: ${{ matrix.shard }}
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_barde_mobile.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: barde-age-${{ matrix.shard }}
+          path: forge-of-heroes/QA/N1/barde-ages-shard-${{ matrix.shard }}.json
