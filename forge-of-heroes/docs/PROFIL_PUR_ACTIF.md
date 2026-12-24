@@ -1,6 +1,25 @@
 # Validation séquentielle des profils purs
 
-Profils N1 terminés : **Arquebusier (Arbalétrier compris), Barbare et Barde**. Profil actif : **Chevalier**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
+Profils N1 terminés : **Arquebusier (Arbalétrier compris), Barbare, Barde et Chevalier**. Profil actif : **Druide**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
+
+## Suite du 24 décembre 2026 — Chevalier clôturé à 16/16
+
+**Chevalier pur : recette de création N1 à 16/16.** Le Copilote compte désormais quatre profils terminés sur quatorze (28,6 %), et 134 critères acquis sur 224 (59,8 %). Profil suivant : **Druide**. Ce décompte décrit la recette documentée N1 ; il ne certifie pas les niveaux suivants, les hybrides, extensions ou prestiges.
+
+La fiche propose une console dédiée aux quinze capacités R1–R3 : monture, charge, armure, garde, frappe juste, douleur différée, protection à distance, défi au chef, immunité à la peur, interception, exemple, compétences de noblesse et écuyer. Les dégâts différés conservent les clés de sauvegarde existantes et sont appliqués une seule fois en fin de combat, même après réouverture et remise à zéro répétée. Compagnons : PV, riposte conditionnelle de la monture, repos, soins de l’écuyer et remplacement après décès au niveau suivant. Les dés et décisions de table restent manuels.
+
+Le PDF omettait la langue choisie via Éduqué : les deux exporteurs impriment maintenant le choix acquis. La frontière `n1_chevalier_scope.cjs` reconstruit exactement le créateur et l’exporteur antérieurs ; les calculs sont inchangés ; les choix R1 du Chevalier restent visibles avant adaptation de son équipement, notamment pour le halfelin. Cinq insertions de fiche sont conditionnées au Chevalier pur ; les trois profils déjà clos passent leurs contrôles de régression mécanique et DOM. Les témoins anciens restent datés, sans être renommés comme de nouvelles exécutions. Version de fiche `20261224-chevalier-n1-1`, cache v62 ; migration d’anciennes installations directe/imbriquée vérifiée et ressources, notes, inventaire et préparations conservés.
+
+Preuves rapprochées pour cette clôture :
+
+- Oracle indépendant de 1 200 cas : 912 créations légales et 288 refus attendus ; vingt paires ordonnées, cinq variantes d’âge/ressource, trois séries de caractéristiques et quatre valeurs d’armure. Quinze capacités R1–R3, PV/DEF/INIT/PC/PM/DR, critique, monture et écuyer, sauvegarde/reprise.
+- 400 créations des huit peuples, dix paires et cinq variantes d’âge avec sauvegarde/reprise et transfert. Méthodes de caractéristiques communes conservées sous frontière exacte.
+- 22 scénarios des quinze capacités natives N1 et six contrôles DOM : cinq consoles R3 et un parcours de dette de dégâts persistante. Synergies légales à deux voies, conditions, quotas et compagnons.
+- 130 frontières d’équipement : 41 armes avec/sans Autorité naturelle R3, 48 situations armure/bouclier ; armure complète +7 refusée sans Autorité, autorisée avec ; seuil propre des armes et amélioration par l’écuyer vérifiés.
+- 1 152 croisements peuple/historiques : 1 120 acceptés et 32 refus officiels de l’Elfe sylvain. 126 choix, dont 75 dons autorisés à Courtisan, et 222 refus ; 45 origines/reprises, 720 refus ; 40 professions, 184 situations, 600 refus, 40 annexes et quatre compagnons ; 360 contextes, 1 097 contrôles négatifs. Les dons étrangers soumis à restriction d’armure utilisent un échange approuvé vers le cuir simple ; aucune autorisation générale en cotte de mailles n’est déduite.
+- Sept parcours réels d’historique, dix paires de voies et 32 créations mobiles des huit peuples/âges documentés : acquisition, sauvegarde/réouverture, fiche interactive et monture lorsqu’acquise. Les choix raciaux sont représentatifs, pas un produit cartésien de toutes leurs permutations.
+- 24 vrais PDF sur le modèle privé fourni : douze profils/armures, douze historiques, deux exporteurs, 3 744 champs/widgets relus indépendamment et cinq pages rendues inspectées. Langue d’Éduqué présente dans les annexes. Import réel et quatre téléchargements bureau/mobile émulé. Aucune copie du livre, du modèle ou des PDF générés n’est publiée.
+- Protection contre les faux 100 % : preuves manquantes, périmées, tronquées ou en échec refusées par le générateur et les scénarios négatifs. Affichage du Copilote contrôlé aux largeurs 393 et 1 280 px.
 
 ## Suite du 24 décembre 2026 — Barde clôturé à 16/16
 

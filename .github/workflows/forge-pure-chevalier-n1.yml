@@ -1,0 +1,102 @@
+name: Forge N1 - Chevalier pur, calculs et parcours réels
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/forge-pure-chevalier-n1.yml'
+      - 'forge-of-heroes/index.html'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_chevalier_*'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_*.cjs'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs'
+      - 'forge-of-heroes/ENGINE/chevalier-combat.js'
+      - 'fiches-personnages/fiche/chevalier.js'
+      - 'fiches-personnages/fiche/fiche.js'
+permissions:
+  contents: read
+concurrency:
+  group: forge-pure-chevalier-n1
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-chevalier --no-package-lock jsdom@26
+      - run: node forge-of-heroes/scripts/build-universal-progression.cjs
+      - name: Oracle indépendant, capacités N1 et équipement
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_chevalier_scope.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_chevalier_source_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_chevalier_effects.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_chevalier_equipment_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pure_fast_batch.cjs --profile=Chevalier --representative --verify-transfer
+      - name: Historiques du Chevalier, langues et situations
+        env:
+          FOH_HISTORY_PROFILE: Chevalier
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_choices_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_conditions_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_origins_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs
+      - name: Console native N1, 15 capacités et dette persistante
+        env:
+          NODE_PATH: /tmp/forge-chevalier/node_modules
+        run: node forge-of-heroes/FINAL_FREEZE_TESTS/n1_chevalier_dom.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chevalier-pure-source
+          path: |
+            forge-of-heroes/QA/N1/chevalier*.json
+            forge-of-heroes/QA/N1/pure-profile-sample-chevalier.json
+            forge-of-heroes/QA/chevalier-n7.json
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-chevalier --no-package-lock playwright@1.55.0
+      - name: Dix paires, reprise, fiche et sept historiques
+        env:
+          NODE_PATH: /tmp/forge-chevalier/node_modules
+          FOH_HISTORY_PROFILE: Chevalier
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_chevalier_mobile.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_choices_click.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_conditions_click.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chevalier-pure-mobile
+          path: forge-of-heroes/QA/N1/chevalier*.json
+  ages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-chevalier --no-package-lock playwright@1.55.0
+      - name: Huit peuples, quatre âges, acquisition et reprise
+        env:
+          NODE_PATH: /tmp/forge-chevalier/node_modules
+          CHEVALIER_SHARD: ${{ matrix.shard }}
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_chevalier_mobile.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chevalier-age-${{ matrix.shard }}
+          path: forge-of-heroes/QA/N1/chevalier-ages-shard-${{ matrix.shard }}.json

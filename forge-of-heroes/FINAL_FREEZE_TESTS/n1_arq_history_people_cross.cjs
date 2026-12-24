@@ -20,7 +20,7 @@ for(const file of ['index.html']){
   const hs=result.histories[chosen.id]||(result.histories[chosen.id]={cases:0,passed:0,failed:0});hs.cases++;
   try{
    const s=standardState(db,PROFILE,paths[0].id,'people:'+race+':cof2-lb-2024');
-   s.voies.profilePathIds=[paths[0].id];
+   s.voies.profilePathIds=[paths[0].id];if(H.selected==='Chevalier')s.equip={...s.equip,gmApprovedSwap:true,armorId:'armor:cuir-simple:cof2-lb-2024'};
    if(H.selected&&race==='halfelin')s.equip={...s.equip,gmApprovedSwap:true,weaponIds:['weapon:short-sword','weapon:dagger'],shieldId:H.selected==='Barbare'?'shield:petit:cof2-lb-2024':''};
    s.peupleChoices={...bonuses[race]};
    s.voies.peoplePathId=T.paths_people.find(p=>p.id.split(':')[1]===heritage[race])?.id;

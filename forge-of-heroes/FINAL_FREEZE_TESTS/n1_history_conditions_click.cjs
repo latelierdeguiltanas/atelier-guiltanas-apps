@@ -39,7 +39,7 @@ try{
     }
     const layout=await page.evaluate(()=>({viewport:innerWidth,bodyWidth:document.documentElement.scrollWidth,choiceWidth:document.querySelector('#ability-choice-fields')?.getBoundingClientRect().width}));assert(layout.bodyWidth<=layout.viewport+2,'Persistent choices overflow the mobile viewport: '+JSON.stringify(layout));rec.steps.push('choices-fit-mobile-viewport');
     await next();rec.steps.push('one-profile-path-and-two-histories');
-    await next();await page.locator('#reveal-view').tap();
+    if(H.selected==='Chevalier'){await page.locator('#equipment-swap-approved').check();await page.locator('#equipment-swap-armor').selectOption('armor:cuir-simple:cof2-lb-2024');}await next();await page.locator('#reveal-view').tap();
     const before=await page.locator('#summary-content').innerText();
     assert(before.includes(job.variant)&&before.includes(name),'Summary missing name or variant');
     for(const field of ['PV','DEF','INIT'])assert(new RegExp('(?:^|\\n)'+field+'(?:\\n|\\s)').test(before),'Derived field '+field+' absent');

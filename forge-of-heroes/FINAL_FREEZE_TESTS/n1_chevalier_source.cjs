@@ -76,3 +76,4 @@ const report={status:checks.every(c=>c.status==='PASS')?'PASS':'PARTIEL',source:
 fs.writeFileSync(path.join(root,'QA/N1/chevalier-source-n1.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
 if(report.status!=='PASS')process.exitCode=1;
+

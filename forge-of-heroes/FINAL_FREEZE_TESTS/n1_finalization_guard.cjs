@@ -35,6 +35,14 @@ for(const [name,file,fn]of [
  ['Barde missing language replay blocks completion','barde-history-choices-click.json',j=>{j.cases.find(c=>c.history==='scholar'&&c.rank===5).steps=[];}],
  ['Barde stale PDF widget audit blocks completion','barde-pdf-widget-audit.json',j=>{j.indexSha256='stale';}]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);fn(j);fs.writeFileSync(p,JSON.stringify(j));const result=execute();assert(!bard(result).completed,name);assert(bard(result).percent<100,name);assert(arq(result).completed);assert(barbarian(result).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+const knight=r=>r.profiles.find(p=>p.name==='Chevalier');assert(knight(base).completed,'The Chevalier complete witness must pass before testing exclusions');
+for(const [name,file,fn]of [
+ ['Chevalier missing charge effect blocks completion','chevalier-effects-n1.json',j=>{j.covered.splice(j.covered.indexOf('cavalier:3'),1);}],
+ ['Chevalier missing deferred-damage UI check blocks completion','chevalier-native-dom.json',j=>{j.cases.pop();}],
+ ['Chevalier failed full-plate boundary blocks completion','chevalier-equipment-source.json',j=>{j.rows.find(r=>r.authority&&r.tag.includes('plaque-complete')).status='FAIL';}],
+ ['Chevalier missing mobile case blocks completion','chevalier-ages-shard-2.json',j=>{j.cases.pop();}],
+ ['Chevalier stale PDF exporter blocks completion','chevalier-history-choices-pdf.json',j=>{j.sharedExporterSha256='stale';}]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);fn(j);fs.writeFileSync(p,JSON.stringify(j));const result=execute();assert(!knight(result).completed,name);assert(knight(result).percent<100,name);assert(arq(result).completed);assert(barbarian(result).completed);assert(bard(result).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 const context={};vm.runInNewContext(fs.readFileSync(root+'/centre-synchronisation/forge-n1/pure-finalization-view.js','utf8'),context);assert(context.FOHPureFinalizationView.valid(base));const falseHundred=JSON.parse(JSON.stringify(base));falseHundred.profiles.find(p=>!p.completed).percent=100;assert.equal(context.FOHPureFinalizationView.valid(falseHundred),false);cases.push({name:'Renderer rejects a forged 100% label',status:'PASS'});
 assert(arq(execute()).completed,'All original proof bytes restored');
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));

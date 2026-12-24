@@ -1,28 +1,28 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-24T16:06:11.684Z",
-  "sourceCommit": "978b0c68e59d10c587052bc14eb3b0a1cafe97ba",
-  "indexSha256": "1a2c198436b8db8b79a2d08bc1397bcd7b13caa6c8e054362e3bc011f5d93abe",
+  "generatedAt": "2026-12-24T17:02:51.614Z",
+  "sourceCommit": null,
+  "indexSha256": "109f129edf68a3ba2eda86bc1fb80c341fd8605d77fe5708a3f5afc94c21f303",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
-    "beforeSha256": "a3ab3a3b007755f26ac0890d79e6638347689cec6fb8bb6b516f8806f1d3301e",
-    "afterSha256": "1a2c198436b8db8b79a2d08bc1397bcd7b13caa6c8e054362e3bc011f5d93abe",
-    "changed": "ranged mastery now respects maximum hands",
+    "beforeSha256": "1a2c198436b8db8b79a2d08bc1397bcd7b13caa6c8e054362e3bc011f5d93abe",
+    "afterSha256": "109f129edf68a3ba2eda86bc1fb80c341fd8605d77fe5708a3f5afc94c21f303",
+    "changed": "Acquired Éduqué PDF annotation; pure Chevalier selected R1 choices stay visible before equipment validation; arithmetic unchanged",
     "preservedProfiles": "Profils non affectés par chaque étape exacte ; témoins antérieurs conservés, pas réétiquetés comme nouvelles exécutions."
   },
   "scope": "Recette de finalisation N1 des quatorze profils purs du Livre de base, seize critères par profil. La clôture d’un profil ne clôt pas les voies de peuple, les hybrides, extensions ou prestiges. Les passages de niveau sont suivis séparément.",
   "interpretation": "Le pourcentage indique les critères documentés acquis, jamais une probabilité d’absence de bug. Un profil n’est terminé que lorsque ses seize critères sont acquis sur le produit contrôlé.",
   "summary": {
     "profiles": 14,
-    "completed": 3,
-    "completionPercent": 21.4,
-    "criteriaPassed": 125,
+    "completed": 4,
+    "completionPercent": 28.6,
+    "criteriaPassed": 134,
     "criteriaTotal": 224,
-    "criteriaPercent": 55.8
+    "criteriaPercent": 59.8
   },
   "activeProfile": {
-    "id": "class:chevalier:cof2-lb-2024",
-    "name": "Chevalier"
+    "id": "class:druide:cof2-lb-2024",
+    "name": "Druide"
   },
   "profiles": [
     {
@@ -74,7 +74,7 @@
           "id": "methods",
           "name": "Méthodes de répartition des caractéristiques",
           "status": "ACQUIS",
-          "detail": "8 500/8 500 créations de profil pur testées sur le moteur courant : huit peuples, dix paires de voies, cinq options d’âge, trois séries distinctes et variantes raciales. Les autres méthodes conservent leurs preuves antérieures.",
+          "detail": "Séries, achat et tirages représentatifs avec toutes les races officielles ; règles raciales évaluées séparément.",
           "evidence": "QA/N1/official-methods-cross.json"
         },
         {
@@ -438,8 +438,9 @@
         {
           "id": "r3",
           "name": "Acquisition des cinq rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités accessibles, vingt paires ordonnées et frontières d’armure.",
+          "evidence": "QA/N1/chevalier-source-oracle.json"
         },
         {
           "id": "age",
@@ -458,38 +459,44 @@
         {
           "id": "derived",
           "name": "Calculs indépendants du livre",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "912 créations et 288 refus attendus : PV, DEF, INIT, PC, DR, critique, monture et écuyer, sauvegarde et reprise.",
+          "evidence": "QA/N1/chevalier-source-oracle.json"
         },
         {
           "id": "r1effects",
           "name": "Effets et conditions des rangs 1",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités natives N1, 22 contrôles mécaniques, cinq consoles R3 et dégâts reportés appliqués une seule fois après reprise.",
+          "evidence": "QA/N1/chevalier-effects-n1.json"
         },
         {
           "id": "r2effects",
           "name": "Effets et conditions des rangs 2",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités natives N1, 22 contrôles mécaniques, cinq consoles R3 et dégâts reportés appliqués une seule fois après reprise.",
+          "evidence": "QA/N1/chevalier-effects-n1.json"
         },
         {
           "id": "r3effects",
           "name": "Effets et conditions des rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités natives N1, 22 contrôles mécaniques, cinq consoles R3 et dégâts reportés appliqués une seule fois après reprise.",
+          "evidence": "QA/N1/chevalier-effects-n1.json"
         },
         {
           "id": "gear",
           "name": "Armes, armures et maîtrises",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "130 frontières : 41 armes, armures et boucliers, critique de l’écuyer et armure complète autorisée par Autorité R3.",
+          "evidence": "QA/N1/chevalier-equipment-source.json"
         },
         {
           "id": "history",
           "name": "Historiques, choix et effets",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "17 historiques aux huit peuples, 75 dons, origines/professions, choix et sept parcours réels au clic.",
+          "evidence": "QA/N1/chevalier-history-people-cross.json"
         },
         {
           "id": "save",
@@ -501,27 +508,29 @@
         {
           "id": "pdf",
           "name": "PDF officiel et annexes",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "24 vrais PDF, 3744 widgets relus, pages inspectées et langue Éduqué imprimée ; quatre téléchargements bureau/mobile.",
+          "evidence": "QA/N1/chevalier-pdf-widget-audit.json"
         },
         {
           "id": "click",
           "name": "Parcours réels au clic mobile",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Dix paires et 32 témoins des huit peuples/âges documentés ; sauvegarde, reprise, fiche et monture quand acquise.",
+          "evidence": "QA/N1/chevalier-10-real-mobile-pairs.json"
         }
       ],
-      "passed": 7,
+      "passed": 16,
       "total": 16,
-      "percent": 43.8,
-      "completed": false,
+      "percent": 100,
+      "completed": true,
       "matrix": {
         "passed": 400,
         "saved": 400,
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-chevalier.json"
       },
-      "status": "EN_COURS"
+      "status": "TERMINE"
     },
     {
       "id": "class:druide:cof2-lb-2024",
@@ -641,7 +650,7 @@
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-druide.json"
       },
-      "status": "EN_ATTENTE"
+      "status": "EN_COURS"
     },
     {
       "id": "class:ensorceleur:cof2-lb-2024",

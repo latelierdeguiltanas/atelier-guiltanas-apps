@@ -13,7 +13,8 @@ function native(html){const box={window:{__FOH_PRODUCT__:{},__FOH_ENGINE__:{}},P
  const exports=[];
  const paths=db.tables.paths_class.filter(p=>p.classId===profile&&p.group==='Base');
  assert.equal(paths.length,5);
- for(const route of paths){
+ const cases=paths.flatMap(route=>route.id.includes('noblesse')?[{route,armorDef:5},{route,armorDef:7}]:[{route,armorDef:5}]);
+ for(const{route,armorDef}of cases){
   const state=withRank(db,standardState(db,profile,route.id),route.id,3);
   for(const ability of engine.previewAcquiredAbilities(state)){
    if(ability.label==='Éduqué'){
@@ -21,11 +22,12 @@ function native(html){const box={window:{__FOH_PRODUCT__:{},__FOH_ENGINE__:{}},P
     state.profileChoices.extraLanguage='celestien';
    }
   }
+  state.equip.gmApprovedSwap=true;state.equip.armorId=db.tables.armors.find(a=>a.defBonus===armorDef&&!a.specialProfileId).id;
   const r=engine.computeCharacterN1(state);
   assert.deepEqual(JSON.parse(JSON.stringify(r.errors)),[]);
-  r.sticky.equipment=[];
+  r.sticky.equipment=[...state.equip.weaponIds.map(id=>db.tables.weapons_n1.find(w=>w.id===id).name),db.tables.armors.find(a=>a.id===state.equip.armorId).name,'Grand bouclier'];
   for(const [key,api] of Object.entries(apis)){
-   const data=await api.buildOfficialPdf(template,{state,s:r.sticky,d:{level:1,name:'QA Chevalier'}});
+   const data=await api.buildOfficialPdf(template,{state,s:{...r.sticky,speedMeters:r.sticky.movement},d:{level:1,name:'QA Chevalier'}});
    const form=(await PDFLib.PDFDocument.load(data)).getForm();
    assert.equal(Number(form.getTextField('DEF').getText()),r.sticky.DEF);
    assert.equal(form.getTextField('PROFIL').getText(),'Chevalier');
@@ -42,15 +44,16 @@ function native(html){const box={window:{__FOH_PRODUCT__:{},__FOH_ENGINE__:{}},P
     const checkbox=[[19,22,25],[20,23,26],[21,24,27],[34,37,40],[35,38,41]][column-1][rank-1];
     assert(form.getCheckBox('undefined_'+checkbox).isChecked());
    }
-   const file=route.id.split(':')[1]+'-'+key+'.pdf';
+   const file=route.id.split(':')[1]+'-'+armorDef+'-'+key+'.pdf';
    fs.writeFileSync(path.join(out,file),data);
    const extraction=require('node:child_process').spawnSync('pdftotext',[path.join(out,file),'-'],{encoding:'utf8'});
-   assert.equal(extraction.status,0,extraction.stderr);
-   exports.push({path:route.label,defense:r.sticky.DEF,exporter:key,status:'PASS'});
+   assert.equal(extraction.status,0,extraction.stderr);assert(!/undefined|NaN/.test(extraction.stdout));if(route.id.includes('noblesse'))assert.match(extraction.stdout,/Langue supplémentaire choisie : celestien/);
+   exports.push({path:route.label,armorDef,defense:r.sticky.DEF,exporter:key,status:'PASS'});
   }
  }
- assert.equal(exports.length,10);
+ assert.equal(exports.length,12);
  const report={status:'PASS',indexSha256:sha(html),templateSha256:sha(template),exports};
  fs.writeFileSync(root+'/QA/N1/chevalier-official-pdf.json',JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify(report));
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
