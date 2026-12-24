@@ -7,6 +7,8 @@ on:
       - 'forge-of-heroes/index.html'
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_*.cjs'
       - 'forge-of-heroes/ENGINE/barbare-combat.js'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_*.cjs'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs'
       - 'fiches-personnages/fiche/barbare.js'
 permissions:
   contents: read
@@ -30,6 +32,16 @@ jobs:
         run: |
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_effects.cjs
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_choices_transfer.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_equipment_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_scope_continuity.cjs
+      - name: Historiques du Barbare, choix et situations à tous les rangs accessibles
+        env:
+          FOH_HISTORY_PROFILE: Barbare
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_choices_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_conditions_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_origins_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs
       - name: Huit peuples, toutes les paires et tous les âges, transfert de fiche
         run: node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pure_fast_batch.cjs --profile=Barbare --representative --verify-transfer
       - name: Capacités et sauvegarde dans la fiche interactive
@@ -41,6 +53,7 @@ jobs:
         with:
           name: barbare-pure-source
           path: |
+            forge-of-heroes/QA/N1/barbare*.json
             forge-of-heroes/QA/N1/barbare-effects-n1.json
             forge-of-heroes/QA/N1/barbare-tattoo-transfer.json
             forge-of-heroes/QA/N1/barbare-source-oracle.json
@@ -62,8 +75,10 @@ jobs:
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/forge-barbare-clicks.log 2>&1 &
           export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_ten_real_mobile_clicks.cjs
+          FOH_HISTORY_PROFILE=Barbare node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_choices_click.cjs
+          FOH_HISTORY_PROFILE=Barbare node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_conditions_click.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: barbare-pure-mobile
-          path: forge-of-heroes/QA/N1/barbare-10-real-mobile-pairs.json
+          path: forge-of-heroes/QA/N1/barbare*.json

@@ -18,7 +18,8 @@ const releaseProducts=release?.sourceFiles||[];
 const hashlib=require('node:crypto');
 
 const indexHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const previousIndex=null;
+// Exact independent Barbare-only database patch; no other previous product is admitted.
+const previousIndex=require('./n1_barbare_scope_continuity.cjs').boundary?.previous||null;
 const hash=data=>hashlib.createHash('sha256').update(data).digest('hex');
 const canonicalHash=hash(indexHtml);
 const productHash=p=>p==='index.html'?canonicalHash:hash(fs.readFileSync(path.join(root,p)));

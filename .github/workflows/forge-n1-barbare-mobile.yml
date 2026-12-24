@@ -6,6 +6,8 @@ on:
       - '.github/workflows/forge-n1-barbare-mobile.yml'
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_choices_click.cjs'
       - 'fiches-personnages/fiche/fiche.js'
+      - 'forge-of-heroes/index.html'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_coverage.cjs'
       - 'fiches-personnages/tests/barbare-combat.cjs'
 permissions:
   contents: read
@@ -57,3 +59,4 @@ jobs:
         with:
           name: barbare-choices-shard-${{ matrix.shard }}
           path: forge-of-heroes/QA/N1/barbare-choices-shard-${{ matrix.shard }}.json
+

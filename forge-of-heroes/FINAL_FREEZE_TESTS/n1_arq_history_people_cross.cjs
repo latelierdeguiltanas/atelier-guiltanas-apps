@@ -1,7 +1,9 @@
 'use strict';
+const H=require('./n1_history_profile_config.cjs');
+
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const {load,standardState}=require('./forge_product_runner');
-const ROOT=path.resolve(__dirname,'..'),PROFILE='class:arquebusier:cof2-lb-2024';
+const ROOT=path.resolve(__dirname,'..'),PROFILE=H.selected?'class:barbare:cof2-lb-2024':'class:arquebusier:cof2-lb-2024';
 const races=['humain','nain','demi-elfe','demi-orc','elfe-haut','elfe-sylvain','gnome','halfelin'];
 const bonuses={humain:{humainStat:'cha'},nain:{bonusStat:'con',malusStat:'agi'},'demi-elfe':{bonusStat:'per',malusStat:'for'},'demi-orc':{bonusStat:'for',malusStat:'cha'},'elfe-haut':{bonusStat:'int',malusStat:'for'},'elfe-sylvain':{bonusStat:'agi',malusStat:'for'},gnome:{bonusStat:'int',malusStat:'for'},halfelin:{bonusStat:'agi',malusStat:'for'}};
 const heritage={humain:'voie-de-l-humain',nain:'voie-du-nain','demi-elfe':'voie-de-l-humain','demi-orc':'voie-du-demi-orc','elfe-haut':'voie-de-l-elfe-haut','elfe-sylvain':'voie-de-l-elfe-sylvain',gnome:'voie-du-gnome',halfelin:'voie-du-halfelin'};
@@ -19,6 +21,7 @@ for(const file of ['index.html']){
   try{
    const s=standardState(db,PROFILE,paths[0].id,'people:'+race+':cof2-lb-2024');
    s.voies.profilePathIds=[paths[0].id];
+   if(H.selected&&race==='halfelin')s.equip={...s.equip,gmApprovedSwap:true,weaponIds:['weapon:short-sword','weapon:dagger'],shieldId:'shield:petit:cof2-lb-2024'};
    s.peupleChoices={...bonuses[race]};
    s.voies.peoplePathId=T.paths_people.find(p=>p.id.split(':')[1]===heritage[race])?.id;
    if(race==='gnome')s.peupleChoices.grantedAbilityId=T.abilities_class.find(a=>a.rank===1&&a.path_id.includes('voie-de-l-air')&&a.path_id.includes('ensorceleur'))?.id;
@@ -57,7 +60,7 @@ for(const file of ['index.html']){
   }catch(e){per.failed++;hs.failed++;result.counts.failed++;if(result.failures.length<70)result.failures.push({tag,error:String(e)})}
  }
 }
-result.status=result.counts.failed===0&&result.counts.passed+result.counts.legallyRejected===result.counts.cases?'PASS':'FAIL';
-fs.writeFileSync(path.join(ROOT,'QA/N1/arquebusier-history-people-cross.json'),JSON.stringify(result,null,2)+'\n');
+H.describe(result);result.status=result.counts.failed===0&&result.counts.passed+result.counts.legallyRejected===result.counts.cases?'PASS':'FAIL';
+fs.writeFileSync(path.join(ROOT,'QA/N1/'+H.report('people-cross')),JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify({status:result.status,counts:result.counts,people:result.perPeople,historyCount:Object.keys(result.histories).length,failures:result.failures.slice(0,9)}));
 if(result.status!=='PASS')process.exitCode=1;

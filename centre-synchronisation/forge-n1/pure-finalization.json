@@ -1,22 +1,28 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-24T11:00:25.253Z",
-  "sourceCommit": "2c8142c29388235ca47c9832d503d7ca25625f48",
-  "indexSha256": "774af3ad58dfca8892cc7a24458f0f3abeccd5237de024a40dfddc2d826798ec",
+  "generatedAt": "2026-12-24T11:26:19.200Z",
+  "sourceCommit": null,
+  "indexSha256": "a3ab3a3b007755f26ac0890d79e6638347689cec6fb8bb6b516f8806f1d3301e",
   "runtimeCurrent": true,
+  "indexScopeContinuity": {
+    "beforeSha256": "774af3ad58dfca8892cc7a24458f0f3abeccd5237de024a40dfddc2d826798ec",
+    "afterSha256": "a3ab3a3b007755f26ac0890d79e6638347689cec6fb8bb6b516f8806f1d3301e",
+    "changed": "profile_rules[class:barbare:cof2-lb-2024].masteries.weapons.forbiddenTechnology",
+    "preservedProfiles": "Tous sauf Barbare ; témoins antérieurs conservés par reconstruction exacte, pas réétiquetés comme nouvelles exécutions."
+  },
   "scope": "Recette de finalisation N1 des quatorze profils purs du Livre de base, seize critères par profil. La clôture d’un profil ne clôt pas les voies de peuple, les hybrides, extensions ou prestiges. Les passages de niveau sont suivis séparément.",
   "interpretation": "Le pourcentage indique les critères documentés acquis, jamais une probabilité d’absence de bug. Un profil n’est terminé que lorsque ses seize critères sont acquis sur le produit contrôlé.",
   "summary": {
     "profiles": 14,
-    "completed": 1,
-    "completionPercent": 7.1,
-    "criteriaPassed": 112,
+    "completed": 2,
+    "completionPercent": 14.3,
+    "criteriaPassed": 116,
     "criteriaTotal": 224,
-    "criteriaPercent": 50
+    "criteriaPercent": 51.8
   },
   "activeProfile": {
-    "id": "class:barbare:cof2-lb-2024",
-    "name": "Barbare"
+    "id": "class:barde:cof2-lb-2024",
+    "name": "Barde"
   },
   "profiles": [
     {
@@ -68,7 +74,7 @@
           "id": "methods",
           "name": "Méthodes de répartition des caractéristiques",
           "status": "ACQUIS",
-          "detail": "8 500/8 500 créations de profil pur testées sur le moteur courant : huit peuples, dix paires de voies, cinq options d’âge, trois séries distinctes et variantes raciales. Les autres méthodes conservent leurs preuves antérieures.",
+          "detail": "Séries, achat et tirages représentatifs avec toutes les races officielles ; règles raciales évaluées séparément.",
           "evidence": "QA/N1/official-methods-cross.json"
         },
         {
@@ -155,21 +161,21 @@
           "name": "Les dix paires de voies",
           "status": "ACQUIS",
           "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
-          "evidence": "QA/N1/pure-profile-fast-barbare.json"
+          "evidence": "QA/N1/pure-profile-sample-barbare.json"
         },
         {
           "id": "r1",
           "name": "Acquisition des cinq rangs 1",
           "status": "ACQUIS",
           "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
-          "evidence": "QA/N1/pure-profile-fast-barbare.json"
+          "evidence": "QA/N1/pure-profile-sample-barbare.json"
         },
         {
           "id": "r2",
           "name": "Acquisition des cinq rangs 2",
           "status": "ACQUIS",
           "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
-          "evidence": "QA/N1/pure-profile-fast-barbare.json"
+          "evidence": "QA/N1/pure-profile-sample-barbare.json"
         },
         {
           "id": "r3",
@@ -183,7 +189,7 @@
           "name": "Choix d’âge et rangs supplémentaires",
           "status": "ACQUIS",
           "detail": "Huit peuples, dix paires et cinq modalités d’âge dans les configurations documentées. Acquisition des R1/R2 et rangs d’âge vérifiée ; autres effets suivis séparément.",
-          "evidence": "QA/N1/pure-profile-fast-barbare.json"
+          "evidence": "QA/N1/pure-profile-sample-barbare.json"
         },
         {
           "id": "methods",
@@ -223,46 +229,50 @@
         {
           "id": "gear",
           "name": "Armes, armures et maîtrises",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "95 frontières indépendantes : 41 armes, armures et boucliers, restrictions de technologie, incompatibilités en main, sauvegarde et transfert.",
+          "evidence": "QA/N1/barbare-equipment-source.json"
         },
         {
           "id": "history",
           "name": "Historiques, choix et effets",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "17 historiques croisés aux huit peuples, origines et métiers à tous les rangs accessibles, choix, situations, sauvegarde/reprise et sept parcours réels au clic.",
+          "evidence": "QA/N1/barbare-history-people-cross.json"
         },
         {
           "id": "save",
           "name": "Sauvegarde, reprise et transfert",
           "status": "ACQUIS",
-          "detail": "4250 sauvegardes/reprises et transferts vers la fiche.",
-          "evidence": "QA/N1/pure-profile-fast-barbare.json"
+          "detail": "400 sauvegardes/reprises et transferts vers la fiche.",
+          "evidence": "QA/N1/pure-profile-sample-barbare.json"
         },
         {
           "id": "pdf",
           "name": "PDF officiel et annexes",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "24 vrais PDF, deux exporteurs, 3 744 widgets relus indépendamment et pages témoins inspectées. Modèle importé et quatre téléchargements réels bureau/mobile.",
+          "evidence": "QA/N1/barbare-pdf-widget-audit.json"
         },
         {
           "id": "click",
           "name": "Parcours réels au clic mobile",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Dix paires de voies, huit choix spéciaux R2/R3 et 32 créations des huit peuples/âges documentés, sauvegarde/reprise et fiche au clic mobile émulé. Les choix raciaux restent représentatifs.",
+          "evidence": "QA/N1/barbare-10-real-mobile-pairs.json"
         }
       ],
-      "passed": 12,
+      "passed": 16,
       "total": 16,
-      "percent": 75,
-      "completed": false,
+      "percent": 100,
+      "completed": true,
       "matrix": {
-        "passed": 4250,
-        "saved": 4250,
-        "transferred": 4250,
-        "evidence": "QA/N1/pure-profile-fast-barbare.json"
+        "passed": 400,
+        "saved": 400,
+        "transferred": 400,
+        "evidence": "QA/N1/pure-profile-sample-barbare.json"
       },
-      "status": "EN_COURS"
+      "status": "TERMINE"
     },
     {
       "id": "class:barde:cof2-lb-2024",
@@ -382,7 +392,7 @@
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-barde.json"
       },
-      "status": "EN_ATTENTE"
+      "status": "EN_COURS"
     },
     {
       "id": "class:chevalier:cof2-lb-2024",

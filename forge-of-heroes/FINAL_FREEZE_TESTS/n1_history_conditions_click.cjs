@@ -1,10 +1,12 @@
 'use strict';
+const H=require('./n1_history_profile_config.cjs');
+
 /* Real mobile taps: Scholar choices and Courtisan R5 grants in both pure profile variants.
  * One profile path + geographic/professional histories, canonical skill bonus,
  * save/reload/reopen. Read-only inspection of the UI-created state.
  */
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
-const jobs=['Arquebusier','Arbalétrier'].flatMap(variant=>[{variant,history:'Courtisan',key:'courtier',rank:3},{variant,history:'Érudit',key:'scholar',rank:3},{variant,history:'Expert',key:'expert',rank:2},{variant,history:'Fortuné',key:'wealthy',rank:5}]);
+const jobs=H.variants.flatMap(variant=>[{variant,history:'Courtisan',key:'courtier',rank:3},{variant,history:'Érudit',key:'scholar',rank:3},{variant,history:'Expert',key:'expert',rank:2},{variant,history:'Fortuné',key:'wealthy',rank:5}]);
 const crypto=require('node:crypto');
 const shaIndex=crypto.createHash('sha256').update(fs.readFileSync('forge-of-heroes/index.html')).digest('hex');
 const report={indexSha256:shaIndex,schema:'FOH_N1_ARQ_HISTORY_CONDITIONS_REAL_CLICK',at:new Date().toISOString(),scope:'Huit créations au clic : Courtisan R3, Érudit R3, Expert R2, Fortuné R5 sur deux variantes ; bonus communautaire, cinq règles contextuelles, situations favorables et défavorables, sauvegarde et reprise.',cases:[],status:'PENDING',passed:0,failed:0};
@@ -27,7 +29,7 @@ try{
       assert.ok(opt,'Characteristic '+key+' '+value+' not allowed');await el.selectOption(opt);
     }
     await choose('#human-stat-final','CON');await next();await choose('#history-geo','montagnes');await page.locator('#history-pro').selectOption('history:'+job.key);if(job.rank>1)await page.locator('#age-category').selectOption('venerable');
-    const profession=page.locator('#history-human-profession');if(await profession.isVisible())await profession.fill('Charpentier');await next();await choose('#path-one','artilleur');
+    const profession=page.locator('#history-human-profession');if(await profession.isVisible())await profession.fill('Charpentier');await next();await choose('#path-one',H.needle);
     for(let n=1;n<job.rank;n++)await page.locator('button[data-rank-add="history:'+job.key+'"]').tap();
     for(let n=0;n<5-job.rank;n++)await page.locator('button[data-rank-add="history:mountains"]').tap();
     if(job.key==='scholar'){
@@ -103,8 +105,8 @@ try{
    console.log(job.variant+' '+job.history+' R'+job.rank+': '+rec.status+(rec.message?' '+rec.message.slice(0,120):''));
   }
 }finally{await browser.close()}
-report.status=report.failed===0&&report.passed===8?'PASS':'FAIL';
-fs.writeFileSync('forge-of-heroes/QA/N1/arquebusier-history-conditions-click.json',JSON.stringify(report,null,2)+'\n');
+H.describe(report);report.status=report.failed===0&&report.passed===4*H.count?'PASS':'FAIL';
+fs.writeFileSync('forge-of-heroes/QA/N1/'+H.report('conditions-click'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({status:report.status,passed:report.passed,failed:report.failed,failures:report.cases.filter(x=>x.status!=='PASS').slice(0,8)}).slice(0,5700));
 if(report.status!=='PASS')process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -27,7 +27,7 @@ function native(html){const box={window:{__FOH_PRODUCT__:{},__FOH_ENGINE__:{}},P
   assert.deepEqual(JSON.parse(JSON.stringify(r.errors)),[]);
   r.sticky.equipment=[];
   for(const [key,api] of Object.entries(apis)){
-   const data=await api.buildOfficialPdf(template,{state,s:r.sticky,d:{level:1,name:'QA Barbare'}});
+   const data=await api.buildOfficialPdf(template,{state,s:{...r.sticky,speedMeters:r.sticky.movement},d:{level:1,name:'QA Barbare'}});
    const form=(await PDFLib.PDFDocument.load(data)).getForm();
    assert.equal(Number(form.getTextField('DEF').getText()),expected??r.sticky.DEF);
    assert.equal(form.getTextField('PROFIL').getText(),'Barbare');
@@ -47,7 +47,7 @@ function native(html){const box={window:{__FOH_PRODUCT__:{},__FOH_ENGINE__:{}},P
    const file=route.id.split(':')[1]+'-'+def+'-'+key+'.pdf';
    fs.writeFileSync(path.join(out,file),data);
    const extraction=require('node:child_process').spawnSync('pdftotext',[path.join(out,file),'-'],{encoding:'utf8'});
-   assert.equal(extraction.status,0,extraction.stderr);
+   assert.equal(extraction.status,0,extraction.stderr);assert(!/undefined|NaN/.test(extraction.stdout));
    if(tattoo)assert.match(extraction.stdout,new RegExp('Tatouage choisi : \\+3 aux tests de '+tattoo));
    exports.push({path:route.label,def,tattoo,defense:r.sticky.DEF,exporter:key,status:'PASS'});
   }

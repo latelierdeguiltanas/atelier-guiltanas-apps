@@ -1,6 +1,30 @@
 # Validation séquentielle des profils purs
 
-Profil N1 terminé : **Arquebusier (Arbalétrier compris)**. Profil actif : **Barbare**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
+Profils N1 terminés : **Arquebusier (Arbalétrier compris) et Barbare**. Profil actif : **Barde**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
+
+## Suite du 24 décembre 2026 — Barbare clôturé à 16/16
+
+**Barbare pur : recette N1 terminée à 100 %. Arquebusier/Arbalétrier conserve 100 %. Barde devient le profil actif.** Le Copilote affiche 2 profils terminés sur 14 (14,3 %) et 116 critères acquis sur 224 (51,8 %). Les pourcentages désignent cette grille de recette, pas une probabilité d'absence de défaut. Peuples spécifiques, hybrides, extensions, prestiges et niveaux suivants conservent leur suivi séparé.
+
+### Correction de règle livrée
+
+Le Barbare savait refuser les arbalètes, mais acceptait à tort pistolet et mousquet : la base déclarait uniquement la technologie `complex` interdite, alors que ces deux armes portent la technologie `powder`. La règle du livre p.79 exclut ces armes complexes. La restriction canonique du Barbare ajoute maintenant `powder`. Les maîtrises des autres profils restent identiques. Les copies universelles sont reconstruites depuis cette source par le déploiement. Version des fiches `20261224-barbare-equipment-1`, cache v60 ; aucune sauvegarde de héros n'est réécrite.
+
+### Preuves de clôture ajoutées
+
+- Équipement : 95 contrôles indépendants, 41 armes de base, huit situations d'armure (dont sans armure) croisées aux trois situations de bouclier, 30 incompatibilités d'arme à deux mains et bouclier déclarés actifs. Posséder une arme et un bouclier dans le paquetage n'est pas assimilé à les manier ensemble. Attaque, DEF, sauvegarde et transfert natif contrôlés.
+- Historiques : 1 152 associations des huit peuples et des 17 voies, 1 120 acceptées et 32 refus officiels de l'Elfe sylvain. Le Halfelin utilise un équipement léger légal convenu avec le MJ ; le test ne lui donne pas la maîtrise d'une arme interdite.
+- Origines : 45 créations/reprises, 36 capacités contextuelles, 720 refus. Professions : 40 configurations, 184 situations positives et reprises, 600 refus, 40 annexes et quatre compagnons témoins. Conditions : 360 situations, 1 097 contrôles négatifs. Choix : 126 témoins, dont 75 dons autorisés à Courtisan, et 222 refus.
+- Sept parcours d'historique au clic : Érudit R1/R5, Courtisan R5, Courtisan R3, Érudit R3, Expert R2 et Fortuné R5. Bonus, langues, difficultés, choix, sauvegarde/réouverture et maintien de la console native du Barbare vérifiés.
+- PDF : 12 exports profil/tatouages et 12 exports Érudit/Courtisan sur le modèle privé fourni. Deux exporteurs ; 3 744 champs/widgets relus indépendamment et six pages témoins inspectées. Les témoins de l'exporteur partagé respectent son contrat de résumé normalisé (vitesse et dons documentés) ; le vrai parcours natif est testé séparément par import et téléchargement. Quatre téléchargements Barbare réels, mobile et bureau, avec absence de valeurs `undefined`/`NaN`.
+- Mobile : dix paires, huit choix spéciaux R2/R3 et 32 créations des huit peuples avec les quatre catégories d'âge et variantes raciales documentées. Acquisition, sauvegarde/réouverture, fiche interactive et choix de tatouage joués. Ces témoins ne prétendent pas au produit cartésien de tous les choix raciaux.
+- Reprise après correction : 1 200 cas de calcul indépendant, 400 créations N1 avec sauvegarde/transfert, 1 008 configurations communes de caractéristiques. Régressions Arquebusier et Barbare (25 capacités et cinq carrières chacune), équipement Arquebusier et huit téléchargements PDF Arquebusier/Arbalétrier réexécutés.
+
+### Conservation contrôlée des preuves des autres profils
+
+`n1_barbare_scope_continuity.cjs` reconstruit exactement, octet pour octet, le produit précédent en retirant seulement la nouvelle interdiction `powder` du Barbare. La somme du fichier reconstruit doit correspondre au produit précédemment contrôlé. Tout autre changement, même ailleurs dans le fichier, refuse cette continuité. Les preuves antérieures des autres profils restent donc identifiées comme telles ; elles ne sont pas rebaptisées nouvelles exécutions. Le Barbare, concerné par la correction, ne bénéficie pas de cette exception et ses critères sont rapprochés de preuves fraîches.
+
+Le calcul de clôture reste protégé par 17 scénarios négatifs de preuves absentes, périmées, tronquées ou en échec, ainsi que quatre contrôles négatifs de la frontière de changement exacte. Les anciens registres globaux peuvent rester en échec sur leurs photographies anciennes ; cette clôture de deux profils N1 ne clôt pas ces registres plus larges.
 
 ## Passe du 24 décembre 2026 — clôture N1 et Copilote
 

@@ -1,4 +1,6 @@
 'use strict';
+const H=require('./n1_history_profile_config.cjs');
+
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const fs=require('node:fs');
@@ -51,9 +53,9 @@ for(const [origin,rankEffects] of Object.entries(expected))for(let index=0;index
  abilities[abilityId]={situations,verified:0};
 }
 const report={status:'PASS',source:'Voies d’historique COF2 pp.172–175',indexSha256:createHash('sha256').update(html).digest('hex'),runnerSha256:createHash('sha256').update(fs.readFileSync(__filename)).digest('hex'),firstRanks,contextSha256:createHash('sha256').update(fs.readFileSync(root+'/ENGINE/history_context_n1.js')).digest('hex'),abilities,cases:0,positive:0,additionalSituations:0,negative:0,reopened:0,matrix:{}};
-for(const variant of ['arquebusier','arbaletrier']){
+for(const variant of H.slugs){
  const cls=db.tables.classes.find(c=>c.id.includes('class:'+variant+':'));
- const profilePath=db.tables.paths_class.find(p=>p.classId===cls.id&&p.id.includes('artilleur'));
+ const profilePath=db.tables.paths_class.find(p=>p.classId===cls.id&&p.id.includes(H.needle));
  for(const [origin,rankEffects] of Object.entries(expected))for(let rank=1;rank<=5;rank++){
   const draft=F.standardState(db,cls.id,profilePath.id);
   draft.voies.profilePathIds=[profilePath.id];
@@ -110,16 +112,16 @@ for(const variant of ['arquebusier','arbaletrier']){
   report.reopened++;
  }
 }
-assert.equal(report.cases,90);
-assert.equal(report.additionalSituations,2*otherScenarios.reduce((sum,[,rank])=>sum+6-rank,0));
+assert.equal(report.cases,45*H.count);
+assert.equal(report.additionalSituations,H.count*otherScenarios.reduce((sum,[,rank])=>sum+6-rank,0));
 for(const first of Object.values(firstRanks)){
- assert.equal(first.verified,10);
+ assert.equal(first.verified,5*H.count);
  first.status='PASS';
 }
 for(const [key,entry] of Object.entries(abilities)){
  const rank=Number(key.slice(-1));
- assert.equal(entry.verified,2*(6-rank)*entry.situations.length,key);
+ assert.equal(entry.verified,H.count*(6-rank)*entry.situations.length,key);
  entry.status='PASS';
 }
-fs.writeFileSync(process.env.FOH_N1_HISTORY_ORIGINS_REPORT||root+'/QA/N1/arquebusier-history-origins.json',JSON.stringify(report,null,2)+'\n');
+H.describe(report);fs.writeFileSync(process.env.FOH_N1_HISTORY_ORIGINS_REPORT||root+'/QA/N1/'+H.report('origins'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({status:report.status,cases:report.cases,abilities:Object.keys(abilities).length,positive:report.positive,additionalSituations:report.additionalSituations,negative:report.negative}));
