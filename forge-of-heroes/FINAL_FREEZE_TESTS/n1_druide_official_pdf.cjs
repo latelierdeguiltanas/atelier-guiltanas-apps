@@ -14,10 +14,10 @@ function native(html){const box={window:{__FOH_PRODUCT__:{},__FOH_ENGINE__:{}},P
  const paths=db.tables.paths_class.filter(p=>p.classId===profile&&p.group==='Base');
  assert.equal(paths.length,5);
  for(const route of paths){
-  const state=withRank(db,standardState(db,profile,route.id),route.id,2);
+  const state=withRank(db,standardState(db,profile,route.id),route.id,3);
   const r=engine.computeCharacterN1(state);
   assert.deepEqual(JSON.parse(JSON.stringify(r.errors)),[]);
-  r.sticky.equipment=[];
+  r.sticky.speedMeters=r.sticky.movement;r.sticky.equipment=state.equip.weaponIds.map(id=>db.tables.weapons_n1.find(w=>w.id===id).name).concat('Cuir simple');
   for(const [key,api] of Object.entries(apis)){
    const data=await api.buildOfficialPdf(template,{state,s:r.sticky,d:{level:1,name:'QA Druide'}});
    const form=(await PDFLib.PDFDocument.load(data)).getForm();
@@ -29,7 +29,7 @@ function native(html){const box={window:{__FOH_PRODUCT__:{},__FOH_ENGINE__:{}},P
    const column=[1,2,3,4,5].find(i=>form.getTextField('VOIE'+i).getText()===route.label);
    assert(column);
    const annex=api.annexPaths(state,r.sticky,{type:'standard'}).find(p=>p.pathId===route.id);
-   for(let rank=1;rank<=2;rank++){
+   for(let rank=1;rank<=3;rank++){
     const source=db.tables.abilities_class.find(a=>a.path_id===route.id&&a.rank===rank);
     assert.equal(form.getTextField('Titre Rang '+rank+'_'+column).getText(),source.label.replace(/[‐‑—]/g,'-'));
     assert.equal(annex.rows.find(a=>a.rank===rank).desc,source.desc);
@@ -39,7 +39,7 @@ function native(html){const box={window:{__FOH_PRODUCT__:{},__FOH_ENGINE__:{}},P
    const file=route.id.split(':')[1]+'-'+key+'.pdf';
    fs.writeFileSync(path.join(out,file),data);
    const extraction=require('node:child_process').spawnSync('pdftotext',[path.join(out,file),'-'],{encoding:'utf8'});
-   assert.equal(extraction.status,0,extraction.stderr);
+   assert.equal(extraction.status,0,extraction.stderr);assert(extraction.stdout.includes('Arc court'));if(route.id.includes('voie-de-la-nature'))assert(extraction.stdout.replace(/\s+/g,' ').includes('+2 DEF pendant 1 round'),'Staff DEF bonus in concise summary');assert(!/undefined|NaN/.test(extraction.stdout));
    exports.push({path:route.label,defense:r.sticky.DEF,exporter:key,status:'PASS'});
   }
  }

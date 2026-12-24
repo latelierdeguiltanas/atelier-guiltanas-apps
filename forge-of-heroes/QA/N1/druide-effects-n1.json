@@ -1,0 +1,132 @@
+{
+  "schema": "FOH_N1_DRUID_EFFECTS_V1",
+  "at": "2026-12-24T21:15:07.066Z",
+  "status": "PASS",
+  "source": "Supplied COF2 pp113–117",
+  "scope": "Fifteen capacities in legal native human pure N1 creations, not a level-up/prestige certificate. Manual dice and table targets.",
+  "inputs": {
+    "forge-of-heroes/index.html": "c3cd05500044adbc599387ff1aa9492861bd6c7645f7be4fce23ff94ce857b8a",
+    "forge-of-heroes/native-progression.js": "a8ad18e2d46a66997001bce784118ca980f68ce6d8b7e553f9288e64c6f20ecf",
+    "forge-of-heroes/ENGINE/druide-combat.js": "d4ccea72c07afbbeef8c53d90fb89802a40f022a2aaff17ea110c1d5b8ea6bf7",
+    "fiches-personnages/library.js": "cba478c5eca03ec8e58fb1d1ce777b79ac36197badee8ade510e955532e09c53"
+  },
+  "covered": [
+    "animaux:1",
+    "animaux:2",
+    "animaux:3",
+    "fauve:1",
+    "fauve:2",
+    "fauve:3",
+    "nature:1",
+    "nature:2",
+    "nature:3",
+    "protecteur:1",
+    "protecteur:2",
+    "protecteur:3",
+    "vegetaux:1",
+    "vegetaux:2",
+    "vegetaux:3"
+  ],
+  "rows": [
+    {
+      "name": "Five legal native N1 R3 careers cover all fifteen capacities",
+      "status": "PASS"
+    },
+    {
+      "name": "R1 skills, contexts, mammal limit and independent rank scaling",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing ownership, hybrid and unsupported armor/shield refuse atomically",
+      "status": "PASS"
+    },
+    {
+      "name": "Familiar stats, senses, visibility and rapid rest healing",
+      "status": "PASS"
+    },
+    {
+      "name": "Familiar zero HP flees24h, death backlash and next-level replacement",
+      "status": "PASS"
+    },
+    {
+      "name": "Swarm range, magic roll, cost, duration, miss and no critical damage doubling",
+      "status": "PASS"
+    },
+    {
+      "name": "Swarm ticks, same-caster refresh and area damage only removal",
+      "status": "PASS"
+    },
+    {
+      "name": "Panther stats, melee attack and natural/blocked escape distinctions",
+      "status": "PASS"
+    },
+    {
+      "name": "Leaping druid, bonus die, range, no prior contact, limited restrictions",
+      "status": "PASS"
+    },
+    {
+      "name": "Leaping panther uses own magic attack and1d4+2, bonus die undoubled",
+      "status": "PASS"
+    },
+    {
+      "name": "Natural night recovery spends oneDR, capsHP, once/night and no PM",
+      "status": "PASS"
+    },
+    {
+      "name": "Difficult terrain toggles, retained across reopen, same legacy state key",
+      "status": "PASS"
+    },
+    {
+      "name": "Druid staff two attacks, FOR/AGI choices, damage, DEF and next turn",
+      "status": "PASS"
+    },
+    {
+      "name": "Berries repeated casting, living plant, limited action and PM accounting",
+      "status": "PASS"
+    },
+    {
+      "name": "Berries beneficiary normalization, meal, min1minute, healing and daily quota",
+      "status": "PASS"
+    },
+    {
+      "name": "Forest ritual30min, range in km, once/day and persistence through combat",
+      "status": "PASS"
+    },
+    {
+      "name": "Regeneration10min, touch/calm,3d4+PER and once per named target/day",
+      "status": "PASS"
+    },
+    {
+      "name": "Bark rank3 DEF+3, mana, duration and nonstacking real protection context",
+      "status": "PASS"
+    },
+    {
+      "name": "Prison20m10m, enemies only, FOR threshold and freed immunity across recast",
+      "status": "PASS"
+    },
+    {
+      "name": "Living arrow actual bow,3PM, ordinary damage and delayed dice once",
+      "status": "PASS"
+    },
+    {
+      "name": "Cast miss still pays3PM, no delayed hit; insufficient mana never changes state",
+      "status": "PASS"
+    },
+    {
+      "name": "Legacy keys and fresh play effects survive JSON save/reopen with notes intact",
+      "status": "PASS"
+    },
+    {
+      "name": "Staff may hit two distinct opponents with independent defenses",
+      "status": "PASS"
+    },
+    {
+      "name": "Panther does not inherit owner weakened/immobilized; own states are distinct",
+      "status": "PASS"
+    },
+    {
+      "name": "Companion initiative follows current terrain and explicit owner context",
+      "status": "PASS"
+    }
+  ]
+}

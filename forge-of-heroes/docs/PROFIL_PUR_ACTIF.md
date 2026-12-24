@@ -1,6 +1,27 @@
 # Validation séquentielle des profils purs
 
-Profils N1 terminés : **Arquebusier (Arbalétrier compris), Barbare, Barde et Chevalier**. Profil actif : **Druide**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
+Profils N1 terminés : **Arquebusier (Arbalétrier compris), Barbare, Barde, Chevalier et Druide**. Profil actif : **Ensorceleur**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
+
+## Suite du 24 décembre 2026 — Druide clôturé à 16/16
+
+**Druide pur : recette de création N1 terminée à 16/16.** Le Copilote compte désormais cinq profils terminés sur quatorze (35,7 %), et 143 critères acquis sur 224 (63,8 %). Profil suivant : **Ensorceleur**. Ces nombres comptent les critères documentés ; ils ne sont pas une probabilité d’absence de bug. Cette recette ne clôt pas les peuples, extensions, hybrides, prestiges ou passages de niveau.
+
+La nouvelle console N1 relie les quinze capacités R1–R3 à la fiche. Elle conserve les clés existantes de baies, bénéficiaires, forêt, terrain difficile, peau, prison et compagnon visible. Les compagnons ont des PV, des délais de fuite, un état de décès et un remplacement soumis au niveau suivant ; le familier ne peut pas attaquer. Les nuées infligent 1 DM/round et -2 aux tests, et une flèche vivante annonce ses 3d4° différés une seule fois. Le bâton permet deux attaques, FOR/AGI au choix, et +2 DEF jusqu’au prochain tour. Régénération vérifie le rituel, le contact, le calme et le quota par bénéficiaire/jour. Les dés et décisions de table restent manuels.
+
+La console est limitée aux personnages N1 purs. Les fiches existantes des niveaux supérieurs et les hybrides gardent leurs contrôles précédents ; leur recette complète sera traitée dans la progression. Ce maintien est contrôlé, avec conservation du carnet. Aucun personnage ni sauvegarde n’est réécrit.
+
+Le contrôle visuel des deux premières pages a révélé que le résumé long de Bâton de druide masquait ses DM et son bonus de DEF. Les cinq résumés R3 du Druide sont maintenant concis dans les deux exporteurs ; les textes intégraux restent en annexe. La frontière `n1_druide_scope.cjs` reconstruit exactement le créateur et l’exporteur antérieurs : seuls ces cinq résumés changent, les calculs, formulaires et descriptions sources restent identiques. Elle vérifie aussi les cinq insertions de fiche et la chaîne historique des profils déjà clos ; les preuves anciennes conservent leurs dates. La version d’installation est `20261224-druide-n1-1`, cache v63.
+
+Preuves de clôture :
+
+- Oracle indépendant de 1 200 cas : 600 créations légales et 600 refus d’armure attendus ; vingt paires ordonnées, cinq variantes d’âge/ressource, trois séries et quatre valeurs de protection. Quinze capacités R1–R3, caractéristiques, PV/DEF/INIT/PC/PM/DR, attaques, familier/panthère et sauvegarde/reprise.
+- 400 créations des huit peuples, dix paires et cinq variantes d’âge, sauvegardes/reprises et transferts ; méthodes communes rapprochées du produit sous frontière exacte. Cela ne représente pas toutes les permutations de choix raciaux.
+- 25 scénarios des quinze capacités natives N1, huit contrôles DOM et cinq personnages R3 légaux joués dans Chromium mobile émulé : PM, dé bonus, deux attaques sur des cibles distinctes, états indépendants du félin, DEF réelle, nuée, quotas de soins, flèche, réouverture et prochain tour sans double application. Les noms/identifiants des témoins ne sont pas prévus par le code.
+- 65 frontières d’équipement : 41 armes de base et 24 situations armure/bouclier. Seules dague, bâton noueux/ferré, épieu, javelot et arc court sont maîtrisés ; cuir simple +2 et petit bouclier +1 au maximum. La DEF du félin est incluse une seule fois. Les témoins halfelins utilisent l’échange légal vers dague/arc court, sans leur attribuer une épée courte non maîtrisée.
+- 1 152 croisements peuple/historiques : 1 120 acceptés et 32 refus officiels de l’Elfe sylvain. Choix : 126 témoins, dont 75 dons autorisés à Courtisan, et 222 refus ; origines : 45 reprises et 720 refus ; professions : 40 configurations, 184 situations, 600 refus, 40 annexes et quatre compagnons ; conditions : 360 contextes et 1 097 contrôles négatifs. Sept parcours d’historique réels au clic.
+- Dix paires et 32 témoins mobiles des huit peuples/quatre catégories d’âge documentées : acquisition, sauvegarde/réouverture et fiche interactive, avec terrain difficile lorsqu’acquis. Ils complètent les cinq capacités R3 réellement utilisées dans la fiche.
+- 22 vrais PDF sur le modèle privé fourni : dix voies R3, douze historiques, deux exporteurs, 3 432 champs/widgets relus indépendamment et cinq pages rendues inspectées. Équipement transmis et aucune valeur non résolue ; le résumé du bâton affiche ses DM et +2 DEF. Import réel et quatre téléchargements bureau/mobile émulé. Aucune copie du livre, du modèle ou des PDF générés n’est publiée.
+- Les 33 scénarios de preuves manquantes, périmées, tronquées ou en échec refusent les faux 100 %. Copilote : accueil et détail vérifiés en 393/1280 px. La migration des installations conserve personnages, ressources, carnet, inventaire et préparations de niveau.
 
 ## Suite du 24 décembre 2026 — Chevalier clôturé à 16/16
 

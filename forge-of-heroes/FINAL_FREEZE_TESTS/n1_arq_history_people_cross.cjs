@@ -21,7 +21,7 @@ for(const file of ['index.html']){
   try{
    const s=standardState(db,PROFILE,paths[0].id,'people:'+race+':cof2-lb-2024');
    s.voies.profilePathIds=[paths[0].id];if(H.selected==='Chevalier')s.equip={...s.equip,gmApprovedSwap:true,armorId:'armor:cuir-simple:cof2-lb-2024'};
-   if(H.selected&&race==='halfelin')s.equip={...s.equip,gmApprovedSwap:true,weaponIds:['weapon:short-sword','weapon:dagger'],shieldId:H.selected==='Barbare'?'shield:petit:cof2-lb-2024':''};
+   if(H.selected&&race==='halfelin')s.equip={...s.equip,gmApprovedSwap:true,weaponIds:H.selected==='Druide'?['weapon:dagger','weapon:shortbow']:['weapon:short-sword','weapon:dagger'],shieldId:H.selected==='Barbare'?'shield:petit:cof2-lb-2024':''};
    s.peupleChoices={...bonuses[race]};
    s.voies.peoplePathId=T.paths_people.find(p=>p.id.split(':')[1]===heritage[race])?.id;
    if(race==='gnome')s.peupleChoices.grantedAbilityId=T.abilities_class.find(a=>a.rank===1&&a.path_id.includes('voie-de-l-air')&&a.path_id.includes('ensorceleur'))?.id;

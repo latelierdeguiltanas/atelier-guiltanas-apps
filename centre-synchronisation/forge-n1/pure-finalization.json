@@ -1,28 +1,28 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-24T17:08:37.656Z",
-  "sourceCommit": "d83be8c02c4b9a6b68f0a6e114bc95baa4996bbe",
-  "indexSha256": "109f129edf68a3ba2eda86bc1fb80c341fd8605d77fe5708a3f5afc94c21f303",
+  "generatedAt": "2026-12-24T21:15:29.970Z",
+  "sourceCommit": null,
+  "indexSha256": "c3cd05500044adbc599387ff1aa9492861bd6c7645f7be4fce23ff94ce857b8a",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
-    "beforeSha256": "1a2c198436b8db8b79a2d08bc1397bcd7b13caa6c8e054362e3bc011f5d93abe",
-    "afterSha256": "109f129edf68a3ba2eda86bc1fb80c341fd8605d77fe5708a3f5afc94c21f303",
-    "changed": "Acquired Éduqué PDF annotation; pure Chevalier selected R1 choices stay visible before equipment validation; arithmetic unchanged",
+    "beforeSha256": "109f129edf68a3ba2eda86bc1fb80c341fd8605d77fe5708a3f5afc94c21f303",
+    "afterSha256": "c3cd05500044adbc599387ff1aa9492861bd6c7645f7be4fce23ff94ce857b8a",
+    "changed": "Five Druid R3 PDF summaries only; source descriptions, creator forms and arithmetic unchanged",
     "preservedProfiles": "Profils non affectés par chaque étape exacte ; témoins antérieurs conservés, pas réétiquetés comme nouvelles exécutions."
   },
   "scope": "Recette de finalisation N1 des quatorze profils purs du Livre de base, seize critères par profil. La clôture d’un profil ne clôt pas les voies de peuple, les hybrides, extensions ou prestiges. Les passages de niveau sont suivis séparément.",
   "interpretation": "Le pourcentage indique les critères documentés acquis, jamais une probabilité d’absence de bug. Un profil n’est terminé que lorsque ses seize critères sont acquis sur le produit contrôlé.",
   "summary": {
     "profiles": 14,
-    "completed": 4,
-    "completionPercent": 28.6,
-    "criteriaPassed": 134,
+    "completed": 5,
+    "completionPercent": 35.7,
+    "criteriaPassed": 143,
     "criteriaTotal": 224,
-    "criteriaPercent": 59.8
+    "criteriaPercent": 63.8
   },
   "activeProfile": {
-    "id": "class:druide:cof2-lb-2024",
-    "name": "Druide"
+    "id": "class:ensorceleur:cof2-lb-2024",
+    "name": "Ensorceleur"
   },
   "profiles": [
     {
@@ -567,8 +567,9 @@
         {
           "id": "r3",
           "name": "Acquisition des cinq rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités accessibles, vingt paires ordonnées et frontières d’armure.",
+          "evidence": "QA/N1/druide-source-oracle.json"
         },
         {
           "id": "age",
@@ -587,38 +588,44 @@
         {
           "id": "derived",
           "name": "Calculs indépendants du livre",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "600 créations et 600 refus attendus : PV, DEF, INIT, PC, DR, attaques, familier et panthère, sauvegarde et reprise.",
+          "evidence": "QA/N1/druide-source-oracle.json"
         },
         {
           "id": "r1effects",
           "name": "Effets et conditions des rangs 1",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités natives N1, 25 contrôles mécaniques, cinq consoles R3 et bâton sauvegardé puis expiré au tour suivant ; cinq capacités R3 jouées dans Chromium.",
+          "evidence": "QA/N1/druide-effects-n1.json"
         },
         {
           "id": "r2effects",
           "name": "Effets et conditions des rangs 2",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités natives N1, 25 contrôles mécaniques, cinq consoles R3 et bâton sauvegardé puis expiré au tour suivant ; cinq capacités R3 jouées dans Chromium.",
+          "evidence": "QA/N1/druide-effects-n1.json"
         },
         {
           "id": "r3effects",
           "name": "Effets et conditions des rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités natives N1, 25 contrôles mécaniques, cinq consoles R3 et bâton sauvegardé puis expiré au tour suivant ; cinq capacités R3 jouées dans Chromium.",
+          "evidence": "QA/N1/druide-effects-n1.json"
         },
         {
           "id": "gear",
           "name": "Armes, armures et maîtrises",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "65 frontières : 41 armes et 24 situations de protection ; cinq armes officielles, cuir simple et petit bouclier.",
+          "evidence": "QA/N1/druide-equipment-source.json"
         },
         {
           "id": "history",
           "name": "Historiques, choix et effets",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "17 historiques aux huit peuples, 75 dons, origines/professions, choix et sept parcours réels au clic.",
+          "evidence": "QA/N1/druide-history-people-cross.json"
         },
         {
           "id": "save",
@@ -630,27 +637,29 @@
         {
           "id": "pdf",
           "name": "PDF officiel et annexes",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "22 vrais PDF, 3432 widgets relus, pages rendues et annexes inspectées ; quatre téléchargements bureau/mobile.",
+          "evidence": "QA/N1/druide-pdf-widget-audit.json"
         },
         {
           "id": "click",
           "name": "Parcours réels au clic mobile",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Dix paires et 32 témoins des huit peuples/âges documentés ; sauvegarde, reprise, fiche et terrain difficile quand acquis.",
+          "evidence": "QA/N1/druide-10-real-mobile-pairs.json"
         }
       ],
-      "passed": 7,
+      "passed": 16,
       "total": 16,
-      "percent": 43.8,
-      "completed": false,
+      "percent": 100,
+      "completed": true,
       "matrix": {
         "passed": 400,
         "saved": 400,
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-druide.json"
       },
-      "status": "EN_COURS"
+      "status": "TERMINE"
     },
     {
       "id": "class:ensorceleur:cof2-lb-2024",
@@ -770,7 +779,7 @@
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-ensorceleur.json"
       },
-      "status": "EN_ATTENTE"
+      "status": "EN_COURS"
     },
     {
       "id": "class:forgesort:cof2-lb-2024",
