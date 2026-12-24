@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --prefix /tmp/forge-magic --no-package-lock jsdom@26 playwright@1.55.0
+      - name: Préparer les copies de progression depuis le créateur canonique
+        run: node forge-of-heroes/scripts/build-universal-progression.cjs
       - name: Calculs indépendants et refus
         env:
           NODE_PATH: /tmp/forge-magic/node_modules
