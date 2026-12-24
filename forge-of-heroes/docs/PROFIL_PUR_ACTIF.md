@@ -8,7 +8,7 @@ Profil N1 terminé : **Arquebusier (Arbalétrier compris)**. Profil actif : **Ba
 
 Le calcul par profil ne passe plus par la redirection vers le registre global, qui conserve sa portée beaucoup plus large (peuples, extensions, hybrides et obligations par règle). Les deux suivis sont conservés séparément. La progression N1→N7 reste accessible dans une section repliable ; elle ne remplace plus l’indicateur de finalisation N1 sur l’accueil.
 
-Le Copilote affiche le nombre de profils N1 terminés sur quatorze, leurs noms, le profil en cours, un pourcentage par profil et le détail acquis/restant des seize critères. Les pourcentages sont calculés depuis les rapports à empreintes correspondantes. Un changement du moteur, de la fiche ou des composants de transfert invalide la photographie de runtime et interdit les anciens 100 %. Sept contrôles négatifs vérifient notamment qu’un PDF en échec, un rapport périmé, un cas mobile manquant ou une preuve absente ne ferment pas un profil.
+Le Copilote affiche le nombre de profils N1 terminés sur quatorze, leurs noms, le profil en cours, un pourcentage par profil et le détail acquis/restant des seize critères. Les pourcentages sont calculés depuis les rapports à empreintes correspondantes. Un changement du moteur, de la fiche ou des composants de transfert invalide la photographie de runtime et interdit les anciens 100 %. Onze contrôles négatifs vérifient notamment qu’un PDF en échec, un rapport périmé, un cas mobile manquant ou une preuve absente ne ferment pas un profil.
 
 Compléments exécutés sur le produit `774af3ad58dfca8892cc7a24458f0f3abeccd5237de024a40dfddc2d826798ec` :
 
@@ -22,6 +22,18 @@ Compléments exécutés sur le produit `774af3ad58dfca8892cc7a24458f0f3abeccd523
 - Barbare : douze exports du modèle officiel (cinq voies, Peau de pierre AGI/CON et Tatouages), en complément des 4 250 créations et de l’oracle N1 de 1 200 cas de la passe précédente. Sa recette complète reste à terminer.
 
 Sources de suivi : `centre-synchronisation/forge-n1/pure-finalization.json`, `FINAL_FREEZE_TESTS/n1_pure_finalization.cjs`, `FINAL_FREEZE_TESTS/n1_arq_completion_checks.cjs`. Les rapports privés PDF restent locaux ; seules leurs métadonnées et les scripts sont publiés.
+
+### Barbare — correctif natif et progression à 12/16 critères (75 %)
+
+Le contrôle d'une vraie fiche N1 fraîchement créée a révélé que Tatouages relisait uniquement `universalInput.abilityChoices`, absent avant le premier passage de niveau. Un choix CON ou PER pouvait donc devenir FOR. Le moteur lit maintenant les choix natifs de la capacité, l'instantané historique et les formats universels, avec priorité au dernier choix universel explicite ; un objet vide ne supprime pas le choix natif. Aucun personnage ni état de jeu n'est réécrit.
+
+- Sept tatouages N1 légaux : résolution +3 dans la bonne caractéristique, sauvegarde/reprise, PV, notes et inventaire conservés. Douze cas incluant les anciens formats, les priorités et le refus d'une capacité non acquise.
+- Quinze capacités R1–R3 dans des témoins natifs N1 légaux : dix-sept contrôles mécaniques et refus de conditions. Oracle indépendant de 1 200 cas réexécuté.
+- Huit créations mobiles réelles : trois tatouages joués sur la fiche après réouverture (FOR, CON, PER) et cinq choix de rang2 liés à l'âge.
+- Régressions Barbare et Arquebusier : 25 capacités et cinq carrières légales chacune, mécanique et DOM.
+- Version des fiches `20261224-barbare-n1-choice-1`, cache v59. Migration réelle réussie d'anciennes fiches directe/imbriquée ; trois héros, ressources, notes, inventaire et préparation de niveau conservés. Dix-huit nouvelles créations d'identité inconnue restent accessibles via le pont Forge et le passage de niveau.
+
+Le Copilote crédite les calculs indépendants et les effets R1/R2/R3 uniquement avec ces preuves courantes. Restent ouverts pour le Barbare : recette complète d'équipement, historiques en situation, clôture PDF/annexes et couverture mobile complète. Les douze exports réussis et les huit créations mobiles sont des preuves partielles, pas une clôture automatique. Les onze contrôles négatifs du suivi protègent aussi les nouveaux critères contre une preuve manquante, périmée ou en échec.
 
 ## Passe du 23 décembre 2026
 

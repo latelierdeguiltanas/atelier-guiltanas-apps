@@ -19,7 +19,7 @@ const rageMax=c=>1+Object.keys(paths).filter(k=>owns(c,k,4)).length;
 const rageActive=(c,p)=>!!p.berserk&&Number(p.hp)>0&&!(p.conditions||[]).includes('Inconscient')&&p.berserk.id===ability(c,'rage',3)?.id;
 const rageDice=(c,p)=>rageActive(c,p)?p.berserk.mode==='fury'?2:1:0;
 const ragePenalty=(c,p)=>rageDice(c,p)*2;
-const choices=(c,k,r)=>c.universalInput?.abilityChoices?.[ability(c,k,r)?.id]||{};
+const choices=(c,k,r)=>{const a=ability(c,k,r),bags=c.universalInput?.abilityChoices||{},saved=c.forgeSnapshot?.persistentChoices||{};return{...(saved[a?.abilityId||a?.id]||{}),...(a?.choices||{}),...(bags[a?.id]||{}),...(bags[a?.abilityId||a?.id]||{})};};
 const tattooStat=c=>choices(c,'pagne',3).tattooStat||'FOR';
 function condition(c,p,name,armor=0){return(p.conditions||[]).includes(name)&&!(name==='Étourdi'&&owns(c,'pagne',3)&&armor<=maxArmor(c));}
 function testRoll(c,p,input,{bonus=false,malus=false}={}){const mode=bonus===malus?'normal':bonus?'bonus':'malus',a=integer(input.roll,1,20,'le d20'),b=mode==='normal'?a:integer(input.roll2,1,20,'le second d20');return{roll:mode==='bonus'?Math.max(a,b):mode==='malus'?Math.min(a,b):a,diceMode:mode};}

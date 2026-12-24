@@ -1,6 +1,6 @@
 {
   "schema": "FOH_N1_FINALIZATION_GUARD_V1",
-  "at": "2026-12-24T10:39:29.318Z",
+  "at": "2026-12-24T10:58:34.350Z",
   "status": "PASS",
   "cases": [
     {
@@ -25,6 +25,22 @@
     },
     {
       "name": "Empty runtime snapshot cannot certify a profile",
+      "status": "PASS"
+    },
+    {
+      "name": "A failed Barbare effect witness removes effect credit",
+      "status": "PASS"
+    },
+    {
+      "name": "A stale tattoo engine removes effect credit",
+      "status": "PASS"
+    },
+    {
+      "name": "A missing native tattoo removes effect credit",
+      "status": "PASS"
+    },
+    {
+      "name": "A missing interactive tattoo removes effect credit",
       "status": "PASS"
     },
     {

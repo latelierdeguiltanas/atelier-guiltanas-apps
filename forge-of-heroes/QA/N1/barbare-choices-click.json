@@ -1,4 +1,5 @@
 {
+  "shard": null,
   "status": "PASS",
   "cases": [
     {
@@ -15,6 +16,10 @@
       ],
       "tattoo": "FOR",
       "status": "PASS",
+      "interactiveTattoo": {
+        "stat": "FOR",
+        "result": "Test de FOR : 12 + 2 + 3 = 17 (normal). Le tatouage et un objet magique ne se cumulent pas."
+      },
       "result": {
         "defense": 13,
         "skill": "FOR",
@@ -35,6 +40,10 @@
       ],
       "tattoo": "CON",
       "status": "PASS",
+      "interactiveTattoo": {
+        "stat": "CON",
+        "result": "Test de CON : 12 + 2 + 3 = 17 (normal). Le tatouage et un objet magique ne se cumulent pas."
+      },
       "result": {
         "defense": 14,
         "skill": "CON",
@@ -55,6 +64,10 @@
       ],
       "tattoo": "PER",
       "status": "PASS",
+      "interactiveTattoo": {
+        "stat": "PER",
+        "result": "Test de PER : 12 + 1 + 3 = 16 (normal). Le tatouage et un objet magique ne se cumulent pas."
+      },
       "result": {
         "defense": 15,
         "skill": "PER",
@@ -172,6 +185,6 @@
       }
     }
   ],
-  "indexSha256": "3358aa4fcbd516287f051f3707f8fdf59ac7544b8a69ebc1c072e9244c01e4cd",
+  "indexSha256": "774af3ad58dfca8892cc7a24458f0f3abeccd5237de024a40dfddc2d826798ec",
   "passed": 8
 }

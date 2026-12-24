@@ -12,6 +12,13 @@ mutation('Missing mobile case cannot be hidden behind passed=80','arquebusier-80
 mutation('Missing age proof writes a partial report','arquebusier-pure-age-ranks.json',(_j,p)=>fs.unlinkSync(p));
 mutation('Changed runtime invalidates old certificates','pure-finalization-runtime.json',(j,p)=>{j.files['fiches-personnages/fiche/fiche.js']='stale';fs.writeFileSync(p,JSON.stringify(j));});
 mutation('Empty runtime snapshot cannot certify a profile','pure-finalization-runtime.json',(j,p)=>{j.files={};fs.writeFileSync(p,JSON.stringify(j));});
+const barbarian=r=>r.profiles.find(p=>p.name==='Barbare');
+for(const [name,file,fn]of [
+ ['A failed Barbare effect witness removes effect credit','barbare-effects-n1.json',j=>{j.rows[0].status='FAIL';}],
+ ['A stale tattoo engine removes effect credit','barbare-tattoo-transfer.json',j=>{j.inputs['forge-of-heroes/ENGINE/barbare-combat.js']='stale';}],
+ ['A missing native tattoo removes effect credit','barbare-tattoo-transfer.json',j=>{j.rows.splice(j.rows.findIndex(r=>r.tattoo==='CON'),1);}],
+ ['A missing interactive tattoo removes effect credit','barbare-choices-click.json',j=>{j.cases.find(c=>c.interactiveTattoo?.stat==='CON').interactiveTattoo=null;}]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);fn(j);fs.writeFileSync(p,JSON.stringify(j));const result=execute();assert(barbarian(result).checks.filter(c=>['r1effects','r2effects','r3effects'].includes(c.id)).every(c=>c.status!=='ACQUIS'),name);assert(arq(result).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 const context={};vm.runInNewContext(fs.readFileSync(root+'/centre-synchronisation/forge-n1/pure-finalization-view.js','utf8'),context);assert(context.FOHPureFinalizationView.valid(base));const falseHundred=JSON.parse(JSON.stringify(base));falseHundred.profiles.find(p=>!p.completed).percent=100;assert.equal(context.FOHPureFinalizationView.valid(falseHundred),false);cases.push({name:'Renderer rejects a forged 100% label',status:'PASS'});
 assert(arq(execute()).completed,'All original proof bytes restored');
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));

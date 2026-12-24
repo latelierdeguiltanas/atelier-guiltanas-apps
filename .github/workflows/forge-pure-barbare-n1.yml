@@ -26,6 +26,10 @@ jobs:
       - run: node forge-of-heroes/scripts/build-universal-progression.cjs
       - name: Calculs indépendants du livre, âges et frontières d’armure
         run: node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_source_oracle.cjs
+      - name: Quinze capacités N1 et sept tatouages natifs sauvegardés
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_effects.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_barbare_choices_transfer.cjs
       - name: Huit peuples, toutes les paires et tous les âges, transfert de fiche
         run: node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pure_fast_batch.cjs --profile=Barbare --representative --verify-transfer
       - name: Capacités et sauvegarde dans la fiche interactive
@@ -37,6 +41,8 @@ jobs:
         with:
           name: barbare-pure-source
           path: |
+            forge-of-heroes/QA/N1/barbare-effects-n1.json
+            forge-of-heroes/QA/N1/barbare-tattoo-transfer.json
             forge-of-heroes/QA/N1/barbare-source-oracle.json
             forge-of-heroes/QA/N1/pure-profile-sample-barbare.json
             forge-of-heroes/QA/barbare-n7.json

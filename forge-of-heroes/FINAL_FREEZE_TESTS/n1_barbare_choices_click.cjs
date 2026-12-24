@@ -129,6 +129,9 @@ async function runCase(browser,job){
   await verifySummary();
   const reopened=await snapshot();
   assert.deepEqual(reopened,before);
+  if(!job.age&&!target){
+   await page.locator('#native-play-sheet').tap();const frame=page.frameLocator('#sheet');await frame.locator('#barbare-tools').waitFor({timeout:15000});await frame.locator('[data-bar-ability]').selectOption('pagne:3');await frame.locator('[data-bar-value="roll"]').fill('12');await frame.locator('[data-bar-value="contextConfirmed"]').check();await frame.locator('[data-bar-action="skill"]').tap();const result=await frame.locator('[data-bar-result]').innerText();assert(result.includes('Test de '+job.tattoo),'Selected N1 tattoo must be used on the actual interactive sheet: '+result);row.interactiveTattoo={stat:job.tattoo,result};
+  }
   assert.deepEqual(errors,[]);
   row.status='PASS';
   row.result=job.age?{defense:before.def,pv:before.pv,initiative:before.init}:target?{ability:target.label,rank:2,defense:before.def,pv:before.pv,initiative:before.init}:{defense:before.def,skill:job.tattoo,bonus:3};

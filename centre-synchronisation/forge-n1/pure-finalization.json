@@ -1,7 +1,7 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-24T10:42:31.881Z",
-  "sourceCommit": "edc7d208ceb4340aba6bc2c783b777776f30e9c6",
+  "generatedAt": "2026-12-24T10:58:01.876Z",
+  "sourceCommit": null,
   "indexSha256": "774af3ad58dfca8892cc7a24458f0f3abeccd5237de024a40dfddc2d826798ec",
   "runtimeCurrent": true,
   "scope": "Recette de finalisation N1 des quatorze profils purs du Livre de base, seize critères par profil. La clôture d’un profil ne clôt pas les voies de peuple, les hybrides, extensions ou prestiges. Les passages de niveau sont suivis séparément.",
@@ -10,9 +10,9 @@
     "profiles": 14,
     "completed": 1,
     "completionPercent": 7.1,
-    "criteriaPassed": 108,
+    "criteriaPassed": 112,
     "criteriaTotal": 224,
-    "criteriaPercent": 48.2
+    "criteriaPercent": 50
   },
   "activeProfile": {
     "id": "class:barbare:cof2-lb-2024",
@@ -68,7 +68,7 @@
           "id": "methods",
           "name": "Méthodes de répartition des caractéristiques",
           "status": "ACQUIS",
-          "detail": "8 500/8 500 créations de profil pur testées sur le moteur courant : huit peuples, dix paires de voies, cinq options d’âge, trois séries distinctes et variantes raciales. Les autres méthodes conservent leurs preuves antérieures.",
+          "detail": "Séries, achat et tirages représentatifs avec toutes les races officielles ; règles raciales évaluées séparément.",
           "evidence": "QA/N1/official-methods-cross.json"
         },
         {
@@ -195,26 +195,30 @@
         {
           "id": "derived",
           "name": "Calculs indépendants du livre",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Oracle indépendant : 948 cas légaux et 252 refus attendus ; PV, DEF, INIT, PC, DR et caractéristiques, frontières d’armure et choix AGI/CON.",
+          "evidence": "QA/N1/barbare-source-oracle.json"
         },
         {
           "id": "r1effects",
           "name": "Effets et conditions des rangs 1",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités dans des créations natives N1 légales ; conditions et refus, sept tatouages sauvegardés/repris et trois choix joués dans la fiche au clic. Témoins humains et contrôles de peuple séparés.",
+          "evidence": "QA/N1/barbare-effects-n1.json"
         },
         {
           "id": "r2effects",
           "name": "Effets et conditions des rangs 2",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités dans des créations natives N1 légales ; conditions et refus, sept tatouages sauvegardés/repris et trois choix joués dans la fiche au clic. Témoins humains et contrôles de peuple séparés.",
+          "evidence": "QA/N1/barbare-effects-n1.json"
         },
         {
           "id": "r3effects",
           "name": "Effets et conditions des rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités dans des créations natives N1 légales ; conditions et refus, sept tatouages sauvegardés/repris et trois choix joués dans la fiche au clic. Témoins humains et contrôles de peuple séparés.",
+          "evidence": "QA/N1/barbare-effects-n1.json"
         },
         {
           "id": "gear",
@@ -248,9 +252,9 @@
           "detail": "Recette complète à rapprocher des preuves propres à ce profil."
         }
       ],
-      "passed": 8,
+      "passed": 12,
       "total": 16,
-      "percent": 50,
+      "percent": 75,
       "completed": false,
       "matrix": {
         "passed": 4250,
