@@ -1,7 +1,7 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-24T21:45:42.964Z",
-  "sourceCommit": "c158b91ebe3cae85d393cc151f1bbb1118ba0fb5",
+  "generatedAt": "2026-12-24T22:34:06.893Z",
+  "sourceCommit": null,
   "indexSha256": "c3cd05500044adbc599387ff1aa9492861bd6c7645f7be4fce23ff94ce857b8a",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
@@ -16,9 +16,9 @@
     "profiles": 14,
     "completed": 5,
     "completionPercent": 35.7,
-    "criteriaPassed": 146,
+    "criteriaPassed": 149,
     "criteriaTotal": 224,
-    "criteriaPercent": 65.2
+    "criteriaPercent": 66.5
   },
   "activeProfile": {
     "id": "class:ensorceleur:cof2-lb-2024",
@@ -724,20 +724,23 @@
         {
           "id": "r1effects",
           "name": "Effets et conditions des rangs 1",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités natives N1, 22 contrôles mécaniques, huit contrôles de fiche et cinq capacités R3 jouées dans Chromium mobile : PM, concentration, durées, immunités et reprise.",
+          "evidence": "QA/N1/ensorceleur-effects-n1.json"
         },
         {
           "id": "r2effects",
           "name": "Effets et conditions des rangs 2",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités natives N1, 22 contrôles mécaniques, huit contrôles de fiche et cinq capacités R3 jouées dans Chromium mobile : PM, concentration, durées, immunités et reprise.",
+          "evidence": "QA/N1/ensorceleur-effects-n1.json"
         },
         {
           "id": "r3effects",
           "name": "Effets et conditions des rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités natives N1, 22 contrôles mécaniques, huit contrôles de fiche et cinq capacités R3 jouées dans Chromium mobile : PM, concentration, durées, immunités et reprise.",
+          "evidence": "QA/N1/ensorceleur-effects-n1.json"
         },
         {
           "id": "gear",
@@ -772,9 +775,9 @@
           "detail": "Recette complète à rapprocher des preuves propres à ce profil."
         }
       ],
-      "passed": 10,
+      "passed": 13,
       "total": 16,
-      "percent": 62.5,
+      "percent": 81.3,
       "completed": false,
       "matrix": {
         "passed": 400,

@@ -1,0 +1,48 @@
+name: Forge - Ensorceleur pur N1 capacités et reprise
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/forge-pure-ensorceleur-effects.yml'
+      - 'forge-of-heroes/ENGINE/ensorceleur-combat.js'
+      - 'forge-of-heroes/ENGINE/spell-casting.js'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur*.cjs'
+      - 'fiches-personnages/fiche/ensorceleur.js'
+      - 'fiches-personnages/fiche/fiche.js'
+      - 'fiches-personnages/fiche/profile-tools.js'
+      - 'fiches-personnages/fiche/index.html'
+permissions:
+  contents: read
+jobs:
+  effects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-ensor --no-package-lock jsdom@26 playwright@1.55.0
+      - name: Périmètre exact, capacités et fiches existantes
+        env:
+          NODE_PATH: /tmp/forge-ensor/node_modules
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_scope.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_effects.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_dom.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_chevalier_dom.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_druide_dom.cjs
+      - name: Cinq créations natives N1 et maintien des anciens contrôles
+        env:
+          NODE_PATH: /tmp/forge-ensor/node_modules
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_native_browser.cjs fiches-personnages/tests/ensorceleur-combat.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ensorceleur-n1-effects-and-sheets
+          path: |
+            forge-of-heroes/QA/N1/ensorceleur-effects-n1.json
+            forge-of-heroes/QA/N1/ensorceleur-native-*.json
+            forge-of-heroes/QA/N1/ensorceleur-change-scope.json

@@ -2,6 +2,25 @@
 
 Profils N1 terminés : **Arquebusier (Arbalétrier compris), Barbare, Barde, Chevalier et Druide**. Profil actif : **Ensorceleur**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
 
+
+## Suite du 24 décembre 2026 — Ensorceleur : capacités et fiche, 13/16
+
+**Ensorceleur pur N1 : 13 critères acquis sur16 (81,3 %).** Profil actif maintenu : Ensorceleur. Les historiques, le PDF officiel et le parcours complet de création mobile restent ouverts. Le Copilote compte toujours cinq profils terminés sur14, et149 critères acquis sur224 (66,5 %). Ces nombres mesurent les critères documentés, pas une probabilité d’absence de bug.
+
+La nouvelle console relie les quinze capacités des cinq voies aux fiches natives N1 pures. Les dés, les caractéristiques adverses et les décisions du MJ restent manuels. Les PM sont dépensés une seule fois après validation ; la concentration accrue est proposée pour les sorts en action d’attaque, convertis en action limitée avec coût réduit de2 PM, minimum0. Les effets suivent leurs durées, les immunités de résistance de24 heures et les quotas par combat ou round. Les compteurs existants de Sous tension, Image décalée et Sommeil sont conservés ; notes, inventaire et ressources restent présents après réouverture.
+
+Télékinésie refuse les objets tenus par un adversaire et autorise une créature volontaire ; poids, portée, déplacement de5m par mouvement et cible surprise pour les DM sont contrôlés. Le texte donne1d6 par50kg sans préciser le traitement d’une tranche incomplète : la fiche ne fabrique pas cette règle et renvoie ce cas à la table. Le sort illusoire exige les cibles en vue et une portée convenue avec le MJ, car sa portée n’est pas donnée dans le texte fourni. Les textes intégraux restent accessibles.
+
+Preuves ajoutées :
+
+- 22 contrôles mécaniques couvrent les15 capacités : coûts, refus atomiques, concentration, NC strict, tests opposés, durées, sommeil/réveil, immunités et quotas. L’oracle indépendant de2460 cas et les65 frontières d’équipement repassent.
+- Huit contrôles DOM : cinq consoles R3 issues de créations légales, arme de mana utilisable une fois par round après réouverture, anciens compteurs de Sommeil et maintien des commandes des niveaux supérieurs.
+- Cinq personnages R3 avec identifiants/noms nouveaux, joués dans Chromium mobile393px : Télékinésie150kg/déplacement/chute3d6, Clairvoyance/maintien, Confusion/tour/VOL/immunité24h, sort illusoire multicible/PER/créature sans esprit, Arme de mana/attaque gratuite/quota/tour suivant. Tous sont sauvegardés puis rouverts.
+- La frontière exacte reconstruit les quatre insertions conditionnelles dans la fiche. Le créateur et les deux exporteurs PDF restent inchangés. Les témoins historiques des cinq profils déjà clos gardent leurs dates ; Chevalier/Druide DOM, les cinq actions Druide Chromium, la concentration commune et la régression Barde N7 sont rejoués.
+- Version de fiche `20261224-ensorceleur-n1-1`, cachev65. Les deux nouveaux modules sont préchargés hors connexion. Mise à jour directe/installation individuelle et conservation des ressources, carnet, inventaire et préparations contrôlées ; ce contrôle de migration ne certifie pas les règles de tous les profils qu’il transporte.
+
+La console est réservée au N1 pur ; les profils hybrides et niveaux supérieurs gardent leurs commandes précédentes. Cela ne vaut pas validation de leurs niveaux suivants, des prestiges ou de tous les choix raciaux. La recette Ensorceleur reste ouverte jusqu’à ses16 critères.
+
 ## Suite du 24 décembre 2026 — Concentration commune et Ensorceleur à 10/16
 
 Les cinq profils clôturés restent à 16/16 après le correctif commun. La clôture porte sur la recette N1 documentée, pas sur une garantie définitive d’absence de bug. On ne recommence pas leur validation manuellement à chaque profil suivant : des contrôles de non-régression protègent les mécanismes partagés. Un défaut réel impose une correction et sa preuve ; il n’est pas ignoré sous prétexte d’un ancien 100 %.

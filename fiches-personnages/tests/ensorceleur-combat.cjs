@@ -1,4 +1,5 @@
 'use strict';
+// Legacy higher-level controls only. Legal native N1 careers are tested in n1_ensorceleur_native_browser.cjs.
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {createHash}=require('node:crypto');
@@ -18,7 +19,7 @@ const {load}=require('../../forge-of-heroes/FINAL_FREEZE_TESTS/forge_product_run
   await page.addInitScript(paths=>{
    parent.saveSoloSheet=()=>{};
    sessionStorage.setItem('guiltanas-player-open',JSON.stringify({character:{
-    id:'ensorceleur-combat-qa',name:'Ensorceleur QA',level:1,profile:'Ensorceleur',
+    id:'ensorceleur-combat-qa',name:'Ensorceleur legacy QA',level:2,profile:'Ensorceleur',
     stats:{CHA:3,AGI:1,FOR:1,CON:1,VOL:2,INT:0,PER:1},
     combat:{def:12,init:13,contact:2,distance:3,magic:4,pvMax:9,pmMax:8,pcMax:2,recoveryMax:3,speedMeters:10},
     attacks:[{name:'Sous tension (M)*',type:'magique',attack:4,damage:'1d4+3',range:'10 m'},{name:'Choc (A)*',type:'magique',attack:4,damage:'1d4+3',range:'20 m'}],
@@ -114,7 +115,7 @@ const {load}=require('../../forge-of-heroes/FINAL_FREEZE_TESTS/forge_product_run
   assert.equal((await state()).ensorceleurSleep,undefined);
   assert.deepEqual(errors,[]);
   const sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-  console.log(JSON.stringify({status:'PASS',environment:'chromium',sheetSha256:sha('fiches-personnages/fiche/fiche.js'),
+  console.log(JSON.stringify({status:'PASS',scope:'Synthetic N2 legacy controls regression; not a legal character or N1 certificate',environment:'chromium',sheetSha256:sha('fiches-personnages/fiche/fiche.js'),
    testSha256:sha(__filename),checks:['Sous tension : coût, contact, décharge et round','Image décalée : durée et seuil du d6','Sommeil : quota, capacité, NC et réveil','Choc : portée, NC, FOR et concentration','Affichage du dé évolutif et sauvegarde']}));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
