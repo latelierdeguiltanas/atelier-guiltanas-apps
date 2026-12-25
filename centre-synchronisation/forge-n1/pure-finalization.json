@@ -1,13 +1,13 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-25T23:16:19.717Z",
-  "sourceCommit": "c77425337cb7a60b01b03f77592824196a9f6f7b",
-  "indexSha256": "1d0c22e1ea646d4234bb30e609d2012016a9d3654df4058559322c6116d60bdf",
+  "generatedAt": "2026-12-25T23:30:17.920Z",
+  "sourceCommit": null,
+  "indexSha256": "1d5d425e033b2f6b7d3eabac4bdb08afb526989c31f60b2f29f9c39e3d05c320",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
     "beforeSha256": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
-    "afterSha256": "1d0c22e1ea646d4234bb30e609d2012016a9d3654df4058559322c6116d60bdf",
-    "changed": "Warrior powder mastery excluded (COF2 p187). Its Specialisation uses the same canonical preferred-category and thrown-dagger test as attack and critical; fixes lance-pierre/couteaux-de-lancer substring matches and missing thrown dagger damage. Applies to any owner of that Warrior ability, including grants. Other class rules and PDF exporter unchanged. Native sheet repairs canonical legacy Warrior preference/powder records at load, preserving actor identity and all play data. Old common Warrior matrices use swords/dagger/shield with swords preference; fresh equipment witnesses cover changed cases.",
+    "afterSha256": "1d5d425e033b2f6b7d3eabac4bdb08afb526989c31f60b2f29f9c39e3d05c320",
+    "changed": "Resilient now emits its rank bonus against stunned/weakened in canonical creation and exports. Warrior powder mastery excluded (COF2 p187). Its Specialisation uses the same canonical preferred-category and thrown-dagger test as attack and critical; fixes lance-pierre/couteaux-de-lancer substring matches and missing thrown dagger damage. Applies to any owner of that Warrior ability, including grants. Other class rules and PDF exporter unchanged. Native sheet repairs canonical legacy Warrior preference/powder records at load, preserving actor identity and all play data. Old common Warrior matrices use swords/dagger/shield with swords preference; fresh equipment witnesses cover changed cases.",
     "preservedProfiles": "Profils non affectés par chaque étape exacte ; témoins antérieurs conservés, pas réétiquetés comme nouvelles exécutions."
   },
   "scope": "Recette de finalisation N1 des quatorze profils purs du Livre de base, seize critères par profil. La clôture d’un profil ne clôt pas les voies de peuple, les hybrides, extensions ou prestiges. Les passages de niveau sont suivis séparément.",
@@ -16,9 +16,9 @@
     "profiles": 14,
     "completed": 7,
     "completionPercent": 50,
-    "criteriaPassed": 164,
+    "criteriaPassed": 167,
     "criteriaTotal": 224,
-    "criteriaPercent": 73.2
+    "criteriaPercent": 74.6
   },
   "activeProfile": {
     "id": "class:guerrier:cof2-lb-2024",
@@ -982,20 +982,23 @@
         {
           "id": "r1effects",
           "name": "Effets et conditions des rangs 1",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités N1 : 26 contrôles mécaniques et douze fiches mobiles anciennes/nouvelles. Choix de prédilection, critique, spécialisation, plaques, Résilient, parades, manœuvres, attaques, quotas et ressources conservés après reprise.",
+          "evidence": "QA/N1/guerrier-effects-n1.json"
         },
         {
           "id": "r2effects",
           "name": "Effets et conditions des rangs 2",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités N1 : 26 contrôles mécaniques et douze fiches mobiles anciennes/nouvelles. Choix de prédilection, critique, spécialisation, plaques, Résilient, parades, manœuvres, attaques, quotas et ressources conservés après reprise.",
+          "evidence": "QA/N1/guerrier-effects-n1.json"
         },
         {
           "id": "r3effects",
           "name": "Effets et conditions des rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités N1 : 26 contrôles mécaniques et douze fiches mobiles anciennes/nouvelles. Choix de prédilection, critique, spécialisation, plaques, Résilient, parades, manœuvres, attaques, quotas et ressources conservés après reprise.",
+          "evidence": "QA/N1/guerrier-effects-n1.json"
         },
         {
           "id": "gear",
@@ -1030,9 +1033,9 @@
           "detail": "Recette complète à rapprocher des preuves propres à ce profil."
         }
       ],
-      "passed": 10,
+      "passed": 13,
       "total": 16,
-      "percent": 62.5,
+      "percent": 81.3,
       "completed": false,
       "matrix": {
         "passed": 400,

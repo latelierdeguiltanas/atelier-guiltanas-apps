@@ -1,6 +1,6 @@
 {
   "schema": "FOH_N1_FINALIZATION_GUARD_V1",
-  "at": "2026-12-25T23:09:50.523Z",
+  "at": "2026-12-25T23:31:47.638Z",
   "status": "PASS",
   "cases": [
     {
@@ -305,6 +305,26 @@
     },
     {
       "name": "Forgesort stale common Mage path proof removes completion",
+      "status": "PASS"
+    },
+    {
+      "name": "Warrior failed effects remove all effect gates",
+      "status": "PASS"
+    },
+    {
+      "name": "Warrior missing Resilient source case removes effects",
+      "status": "PASS"
+    },
+    {
+      "name": "Warrior stale combat metadata removes effects",
+      "status": "PASS"
+    },
+    {
+      "name": "Warrior missing actual legacy plate case removes effects",
+      "status": "PASS"
+    },
+    {
+      "name": "Warrior failed actual combat action removes effects",
       "status": "PASS"
     },
     {

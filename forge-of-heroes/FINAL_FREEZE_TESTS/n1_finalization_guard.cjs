@@ -106,8 +106,13 @@ for(const[name,file,change]of [
  ['Forgesort missing people/age witness removes completion','forgesort-ages-shard-2.json',j=>{j.cases.pop();}],
  ['Forgesort stale common Mage path proof removes completion','mage-path-reopen.json',j=>{j.indexSha256='stale';}]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(!smith(r).completed,name);assert(smith(r).percent<100,name);assert(arq(r).completed);assert(barbarian(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
-const warrior=r=>r.profiles.find(p=>p.name==='Guerrier');assert.equal(warrior(base).passed,10,'Warrior checkpoint has ten criteria and remains open');assert(!warrior(base).completed);
+const warrior=r=>r.profiles.find(p=>p.name==='Guerrier');assert.equal(warrior(base).passed,13,'Warrior checkpoint has thirteen criteria and remains open');assert(!warrior(base).completed);
 for(const[name,file,change,ids]of [
+ ['Warrior failed effects remove all effect gates','guerrier-effects-n1.json',j=>{j.status='FAIL';},['r1effects','r2effects','r3effects']],
+ ['Warrior missing Resilient source case removes effects','guerrier-effects-n1.json',j=>{j.covered.splice(j.covered.indexOf('resistance:2'),1);},['r1effects','r2effects','r3effects']],
+ ['Warrior stale combat metadata removes effects','guerrier-effects-n1.json',j=>{j.inputs['forge-of-heroes/ENGINE/guerrier-source-repair.js']='stale';},['r1effects','r2effects','r3effects']],
+ ['Warrior missing actual legacy plate case removes effects','guerrier-native-browser.json',j=>{j.rows.splice(j.rows.findIndex(r=>r.path==='plate'&&r.legacy),1);},['r1effects','r2effects','r3effects']],
+ ['Warrior failed actual combat action removes effects','guerrier-native-browser.json',j=>{j.rows.find(r=>r.path==='combat').status='FAIL';},['r1effects','r2effects','r3effects']],
  ['Warrior failed arithmetic removes R3/derived','guerrier-source-oracle.json',j=>{j.status='FAIL';},['r3','derived']],
  ['Warrior missing rank acquisition removes R3/derived','guerrier-source-oracle.json',j=>{j.covered.pop();},['r3','derived']],
  ['Warrior stale arithmetic removes R3/derived','guerrier-source-oracle.json',j=>{j.indexSha256='stale';},['r3','derived']],

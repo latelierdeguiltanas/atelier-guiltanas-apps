@@ -29,6 +29,7 @@ jobs:
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_guerrier_source_oracle.cjs
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_guerrier_equipment_oracle.cjs
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_guerrier_repair.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_guerrier_effects.cjs
       - name: Anciennes et nouvelles fiches au clic mobile
         env:
           NODE_PATH: /tmp/forge-warrior/node_modules
@@ -46,3 +47,5 @@ jobs:
             forge-of-heroes/QA/N1/guerrier-change-scope.json
             forge-of-heroes/QA/N1/guerrier-legacy-source-repair.json
             forge-of-heroes/QA/N1/guerrier-repair-browser.json
+            forge-of-heroes/QA/N1/guerrier-effects-n1.json
+            forge-of-heroes/QA/N1/guerrier-native-browser.json

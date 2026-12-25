@@ -92,6 +92,7 @@ const profiles=T.classes.filter(c=>c.id.endsWith(':cof2-lb-2024')).sort((a,b)=>o
  if(slug==='guerrier'){
  const proof=require('./n1_guerrier_progress.cjs');
  if(proof.arithmetic){mark('r3','Quinze capacités accessibles : vingt paires ordonnées, âges et deux choix d’Armure lourde au rang 3.','QA/N1/guerrier-source-oracle.json');mark('derived','1248 situations indépendantes : 636 créations, 612 refus d’armure attendus ; PV/DEF/INIT/PC/PM/DR, prédilection, critique, spécialisation et sauvegarde/reprise.','QA/N1/guerrier-source-oracle.json');}
+ if(proof.effects)for(const id of ['r1effects','r2effects','r3effects'])mark(id,'Quinze capacités N1 : 26 contrôles mécaniques et douze fiches mobiles anciennes/nouvelles. Choix de prédilection, critique, spécialisation, plaques, Résilient, parades, manœuvres, attaques, quotas et ressources conservés après reprise.','QA/N1/guerrier-effects-n1.json');
  if(proof.gear)mark('gear','348 frontières : six catégories de prédilection, 41 armes, protections et mains occupées ; exceptions de poudre, spécialisation, sauvegarde/transfert, 14 contrôles de reprise et cinq anciennes/nouvelles fiches au clic mobile.','QA/N1/guerrier-equipment-source.json');
  }
  if(slug==='arquebusier'){try{const specific=require('./n1_arq_completion_checks.cjs');for(const check of specific.checks)Object.assign(checks.find(c=>c.id===check.id),check);}catch(e){console.error('Recette Arquebusier incomplète:',e.message);process.exitCode=1;}}
