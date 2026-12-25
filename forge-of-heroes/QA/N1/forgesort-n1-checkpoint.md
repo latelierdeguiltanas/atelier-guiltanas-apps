@@ -2,9 +2,9 @@
 
 ## État vérifié
 
-**14 critères acquis sur 16 (87,5 %). Profil encore ouvert : PDF et parcours complets de création à clôturer.**
+**16 critères acquis sur 16 (100 %). Recette du Forgesort pur N1 clôturée.**
 
-Ce pourcentage mesure les critères documentés, pas une probabilité d'absence de bug. Les six profils clos N1 restent Arquebusier/Arbalétrier, Barbare, Barde, Chevalier, Druide et Ensorceleur. La clôture N1 ne certifie ni la progression, ni les prestiges.
+Ce pourcentage mesure les critères documentés, pas une probabilité d'absence de bug. Les sept profils clos N1 sont Arquebusier/Arbalétrier, Barbare, Barde, Chevalier, Druide, Ensorceleur et Forgesort. La clôture N1 ne certifie ni la progression, ni les prestiges.
 
 ## Calculs et équipement
 
@@ -26,9 +26,16 @@ Ce pourcentage mesure les critères documentés, pas une probabilité d'absence 
 - 45 témoins d'origine, 36 capacités d'origine, 720 refus ; 126 choix, dont 75 dons autorisés du Courtisan ; 40 carrières professionnelles, 360 contextes, 184 situations de profession, sauvegarde/reprise, 40 annexes et quatre compagnons.
 - Sept créations au clic : Érudit R1/R5, Courtisan R5 et R3, Érudit R3, Expert R2 et Fortuné R5. Les dons ne masquent pas la console du Forgesort ; les choix et les effets contextuels restent présents après réouverture.
 
-## Suite sur ce seul profil
+## PDF et parcours complets
 
-1. PDF : utiliser le modèle privé fourni, les deux exporteurs, relire indépendamment les champs/widgets et les résumés R3, inspecter les pages rendues et télécharger depuis mobile/bureau. Ne publier aucun PDF privé dans le dépôt.
-2. Création réelle : dix paires et témoins des huit peuples/âges, rang 2 offert du mage, acquisitions, sauvegarde/reprise et fiche. Le don du Gnome n'ajoute une capacité dans la console Forgesort que s'il appartient à ce profil ; ne pas le supposer pour un sort d'Ensorceleur.
+- 22 PDF privés sur le modèle fourni : dix carrières R3 et douze choix Érudit/Courtisan, avec les deux exporteurs. Valeurs, cases acquises, titres, résumés R3 et source intégrale des annexes contrôlés.
+- Audit indépendant des 3 432 champs/widgets : accord des valeurs canoniques et des annotations, apparences des cases et champs, texte non vide. Six pages rendues inspectées : les deux premières pages officielles, voie du mage, runes et compléments Érudit/Courtisan. Aucun PDF ni image privé n'est publié dans le dépôt.
+- Quatre téléchargements réels après import du modèle, sur mobile et bureau, avec nom du personnage et champs officiels vérifiés.
+- Dix paires de voies et 32 témoins croisant les huit peuples et quatre âges, dont choix PC/DR très jeune, bonus R2 de mage, achats de rangs, choix du Gnome hors profil et équipement adapté au Halfelin. Sauvegarde/reprise puis fiche native vérifiées dans chaque cas ; action Grosse tête jouée lorsqu'acquise.
+- Le suivi refuse une preuve absente, périmée ou en échec, y compris les PDF, exporteurs, cas de création, âges et preuve commune de voie du mage.
 
-Ne pas passer au Guerrier avant les seize critères Forgesort. Le rapport du Copilote faisant foi est `centre-synchronisation/forge-n1/pure-finalization.json` ; les autres domaines du produit conservent leurs propres preuves et leur statut.
+## Prochaine recette
+
+Passer au **Guerrier pur N1**, en conservant les sept recettes closes. La certification des passages de niveau et des prestiges reste un travail distinct : aucun résultat N2–N10 n'est déduit de cette clôture N1.
+
+Le rapport du Copilote faisant foi est `centre-synchronisation/forge-n1/pure-finalization.json` ; les autres domaines du produit conservent leurs propres preuves et leur statut.

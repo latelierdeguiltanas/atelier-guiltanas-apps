@@ -72,7 +72,7 @@ for(const[name,file,change]of [
  ['Ensorceleur missing mobile age removes completion','ensorceleur-ages-shard-1.json',j=>{j.cases.pop();}],
  ['Ensorceleur failed common Mage path reprise removes completion','mage-path-reopen.json',j=>{j.rows[0].status='FAIL';}]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(!sorcerer(r).completed,name);assert(sorcerer(r).percent<100,name);assert(arq(r).completed);assert(bard(r).completed);assert(druid(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
-const smith=r=>r.profiles.find(p=>p.name==='Forgesort');assert.equal(smith(base).passed,14,'Forgesort checkpoint has fourteen acquired criteria, no PDF/click closure');assert(!smith(base).completed);
+const smith=r=>r.profiles.find(p=>p.name==='Forgesort');assert.equal(smith(base).passed,16,'Forgesort has all sixteen required criteria');assert(smith(base).completed);
 for(const[name,file,change,ids]of [
  ['Forgesort failed arithmetic removes R3 and derived credit','forgesort-source-oracle.json',j=>{j.status='FAIL';},['r3','derived']],
  ['Forgesort stale arithmetic removes credit','forgesort-source-oracle.json',j=>{j.indexSha256='stale';},['r3','derived']],
@@ -97,6 +97,15 @@ for(const[name,file,change]of [
  ['Forgesort missing native console after gift removes history credit','forgesort-history-choices-click.json',j=>{j.cases.find(r=>r.history==='courtier').steps=[];}],
  ['Forgesort missing context replay removes history credit','forgesort-history-conditions-click.json',j=>{j.cases.pop();}]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(smith(r).checks.find(c=>c.id==='history').status!=='ACQUIS',name);assert(!smith(r).completed,name);assert(sorcerer(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+for(const[name,file,change]of [
+ ['Forgesort missing PDF widget removes completion','forgesort-pdf-widget-audit.json',j=>{j.rows.pop();}],
+ ['Forgesort stale shared exporter removes completion','forgesort-history-choices-pdf.json',j=>{j.sharedExporterSha256='stale';}],
+ ['Forgesort missing visual page removes completion','forgesort-pdf-visual.json',j=>{j.pages=[];}],
+ ['Forgesort missing actual PDF download removes completion','forgesort-official-template-real-click.json',j=>{j.downloads=2;}],
+ ['Forgesort missing real pair removes completion','forgesort-10-real-mobile-pairs.json',j=>{j.cases.pop();}],
+ ['Forgesort missing people/age witness removes completion','forgesort-ages-shard-2.json',j=>{j.cases.pop();}],
+ ['Forgesort stale common Mage path proof removes completion','mage-path-reopen.json',j=>{j.indexSha256='stale';}]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(!smith(r).completed,name);assert(smith(r).percent<100,name);assert(arq(r).completed);assert(barbarian(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 const context={};vm.runInNewContext(fs.readFileSync(root+'/centre-synchronisation/forge-n1/pure-finalization-view.js','utf8'),context);assert(context.FOHPureFinalizationView.valid(base));const falseHundred=JSON.parse(JSON.stringify(base));falseHundred.profiles.find(p=>!p.completed).percent=100;assert.equal(context.FOHPureFinalizationView.valid(falseHundred),false);cases.push({name:'Renderer rejects a forged 100% label',status:'PASS'});
 assert(arq(execute()).completed,'All original proof bytes restored');
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));

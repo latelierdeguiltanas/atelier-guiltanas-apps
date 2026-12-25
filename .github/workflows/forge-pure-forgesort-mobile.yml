@@ -1,0 +1,49 @@
+name: Forge - Forgesort pur N1 parcours complets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/forge-pure-forgesort-mobile.yml'
+      - 'forge-of-heroes/index.html'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_mobile.cjs'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_coverage.cjs'
+      - 'forge-of-heroes/ENGINE/forgesort-combat.js'
+      - 'fiches-personnages/fiche/forgesort.js'
+      - 'fiches-personnages/fiche/fiche.js'
+      - 'fiches-personnages/fiche/profile-tools.js'
+      - 'fiches-personnages/fiche/index.html'
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [pairs, 0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-smith-mobile --no-package-lock playwright@1.55.0
+      - name: Création, sauvegarde, reprise et fiche native
+        env:
+          NODE_PATH: /tmp/forge-smith-mobile/node_modules
+          TEST_PART: ${{ matrix.part }}
+        run: |
+          if [ "$TEST_PART" = "pairs" ]; then
+            unset FORGESORT_SHARD
+          else
+            export FORGESORT_SHARD="$TEST_PART"
+          fi
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_mobile.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forgesort-complete-mobile-${{ matrix.part }}
+          path: |
+            forge-of-heroes/QA/N1/forgesort-10-real-mobile-pairs.json
+            forge-of-heroes/QA/N1/forgesort-ages-shard-*.json
