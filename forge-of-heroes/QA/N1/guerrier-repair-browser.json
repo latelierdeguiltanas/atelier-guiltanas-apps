@@ -1,0 +1,73 @@
+{
+  "schema": "FOH_N1_GUERRIER_REPAIR_BROWSER_V1",
+  "at": "2026-12-25T23:04:54.212Z",
+  "status": "PASS",
+  "scope": "Five actual mobile Chromium old/new native sheet scenarios plus one new invalid powder-choice witness. Random identities, correct damage/warning, saved HP/PM/PC/DR,notes,uses,inventory,ammo and reload. Full profile actions remain separate.",
+  "rows": [
+    {
+      "legacy": true,
+      "weapon": "weapon:slingshot",
+      "status": "PASS",
+      "steps": [
+        "native-sheet",
+        "correct-damage-or-powder-warning",
+        "play-resources-and-notes-retained",
+        "reload-idempotence"
+      ]
+    },
+    {
+      "legacy": true,
+      "weapon": "weapon:dagger",
+      "status": "PASS",
+      "steps": [
+        "native-sheet",
+        "correct-damage-or-powder-warning",
+        "play-resources-and-notes-retained",
+        "reload-idempotence"
+      ]
+    },
+    {
+      "legacy": true,
+      "weapon": "weapon:powder-pistol",
+      "status": "PASS",
+      "steps": [
+        "native-sheet",
+        "correct-damage-or-powder-warning",
+        "play-resources-and-notes-retained",
+        "reload-idempotence"
+      ]
+    },
+    {
+      "legacy": false,
+      "weapon": "weapon:slingshot",
+      "status": "PASS",
+      "steps": [
+        "native-sheet",
+        "correct-damage-or-powder-warning",
+        "play-resources-and-notes-retained",
+        "reload-idempotence"
+      ]
+    },
+    {
+      "legacy": false,
+      "weapon": "weapon:dagger",
+      "status": "PASS",
+      "steps": [
+        "native-sheet",
+        "correct-damage-or-powder-warning",
+        "play-resources-and-notes-retained",
+        "reload-idempotence"
+      ]
+    },
+    {
+      "kind": "new-powder-choice-refused",
+      "status": "PASS"
+    }
+  ],
+  "inputs": {
+    "forge-of-heroes/index.html": "1d0c22e1ea646d4234bb30e609d2012016a9d3654df4058559322c6116d60bdf",
+    "forge-of-heroes/ENGINE/guerrier-source-repair.js": "051273b156898d116902779c70c09c7432a5bafe39458d82aa2485f5b4ca3fc4",
+    "fiches-personnages/fiche/fiche.js": "182c37cfdf866a5fab5df6e9979b8d7b11391a4ce2d6135ae4fb0bbcd5a366ec",
+    "fiches-personnages/fiche/index.html": "0929964d7bf5c6adeca2ea76f53b54236fd635d50d1b20c54ed66573a5b9ac93"
+  }
+}

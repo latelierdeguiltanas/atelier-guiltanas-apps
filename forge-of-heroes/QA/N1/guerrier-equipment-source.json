@@ -1,0 +1,2105 @@
+{
+  "schema": "FOH_N1_GUERRIER_EQUIPMENT_SOURCE_V1",
+  "at": "2026-12-25T23:02:04.010Z",
+  "status": "PASS",
+  "indexSha256": "1d0c22e1ea646d4234bb30e609d2012016a9d3654df4058559322c6116d60bdf",
+  "inputs": {
+    "forge-of-heroes/index.html": "1d0c22e1ea646d4234bb30e609d2012016a9d3654df4058559322c6116d60bdf",
+    "forge-of-heroes/native-progression.js": "a8ad18e2d46a66997001bce784118ca980f68ce6d8b7e553f9288e64c6f20ecf"
+  },
+  "source": "Supplied COF2 warrior pp87–90 and weapon/armor tables pp183–188, powder exception p187; existing project unarmed correction category also regression-tested.",
+  "scope": "Six preference categories ×41 weapons,three armor permissions ×24 armor/shield configurations,explicit active two-handed/shield restrictions. Independent mastery,attack/critical/DM,AGI caps,DEF,save/reopen and native projection. Carried gear differs from simultaneous wielding; people size and actions require separate gates.",
+  "weapons": 41,
+  "preferences": 6,
+  "armorShieldCases": 72,
+  "rows": [
+    {
+      "tag": "weapon:unarmed",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:staff",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:iron-staff",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:dagger",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-sword",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:bastard-sword",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:short-sword",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:long-sword",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:spear",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:flail",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-flail",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:club",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:axe",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-axe",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:lance",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:cavalry-lance",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:hammer",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:mace",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pike",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:rapier",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:stiletto",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:vivelame",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:hand-crossbow",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:light-crossbow",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:heavy-crossbow",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:shortbow",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:longbow",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:throwing-knives",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:sling",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:throwing-hatchet",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:javelin",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:slingshot",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:powder-pistol",
+      "mode": "swords",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:musket",
+      "mode": "swords",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scimitar",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:warhammer",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scythe",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pickaxe",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:trident",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:rolling-pin",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:frying-pan",
+      "mode": "swords",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:unarmed",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:staff",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:iron-staff",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:dagger",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-sword",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:bastard-sword",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:short-sword",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:long-sword",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:spear",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:flail",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-flail",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:club",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:axe",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-axe",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:lance",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:cavalry-lance",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:hammer",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:mace",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pike",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:rapier",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:stiletto",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:vivelame",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:hand-crossbow",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:light-crossbow",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:heavy-crossbow",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:shortbow",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:longbow",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:throwing-knives",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:sling",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:throwing-hatchet",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:javelin",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:slingshot",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:powder-pistol",
+      "mode": "axes",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:musket",
+      "mode": "axes",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scimitar",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:warhammer",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scythe",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pickaxe",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:trident",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:rolling-pin",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:frying-pan",
+      "mode": "axes",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:unarmed",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:staff",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:iron-staff",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:dagger",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-sword",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:bastard-sword",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:short-sword",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:long-sword",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:spear",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:flail",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-flail",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:club",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:axe",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-axe",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:lance",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:cavalry-lance",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:hammer",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:mace",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pike",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:rapier",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:stiletto",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:vivelame",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:hand-crossbow",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:light-crossbow",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:heavy-crossbow",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:shortbow",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:longbow",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:throwing-knives",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:sling",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:throwing-hatchet",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:javelin",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:slingshot",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:powder-pistol",
+      "mode": "maces",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:musket",
+      "mode": "maces",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scimitar",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:warhammer",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scythe",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pickaxe",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:trident",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:rolling-pin",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:frying-pan",
+      "mode": "maces",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:unarmed",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:staff",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:iron-staff",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:dagger",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-sword",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:bastard-sword",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:short-sword",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:long-sword",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:spear",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:flail",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-flail",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:club",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:axe",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-axe",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:lance",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:cavalry-lance",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:hammer",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:mace",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pike",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:rapier",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:stiletto",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:vivelame",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:hand-crossbow",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:light-crossbow",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:heavy-crossbow",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:shortbow",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:longbow",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:throwing-knives",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:sling",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:throwing-hatchet",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:javelin",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:slingshot",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:powder-pistol",
+      "mode": "spears",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:musket",
+      "mode": "spears",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scimitar",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:warhammer",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scythe",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pickaxe",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:trident",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:rolling-pin",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:frying-pan",
+      "mode": "spears",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:unarmed",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:staff",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:iron-staff",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:dagger",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-sword",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:bastard-sword",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:short-sword",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:long-sword",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:spear",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:flail",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-flail",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:club",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:axe",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-axe",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:lance",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:cavalry-lance",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:hammer",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:mace",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pike",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:rapier",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:stiletto",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:vivelame",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:hand-crossbow",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:light-crossbow",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:heavy-crossbow",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:shortbow",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:longbow",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:throwing-knives",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:sling",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:throwing-hatchet",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:javelin",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:slingshot",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:powder-pistol",
+      "mode": "thrown",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:musket",
+      "mode": "thrown",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scimitar",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:warhammer",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scythe",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pickaxe",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:trident",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:rolling-pin",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:frying-pan",
+      "mode": "thrown",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:unarmed",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:staff",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:iron-staff",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:dagger",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-sword",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:bastard-sword",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:short-sword",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:long-sword",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:spear",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:flail",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-flail",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:club",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:axe",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-axe",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:lance",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:cavalry-lance",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:hammer",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:mace",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pike",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:rapier",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:stiletto",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:vivelame",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:hand-crossbow",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:light-crossbow",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:heavy-crossbow",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:shortbow",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:longbow",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:throwing-knives",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:sling",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:throwing-hatchet",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:javelin",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:slingshot",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:powder-pistol",
+      "mode": "unarmed",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:musket",
+      "mode": "unarmed",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scimitar",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:warhammer",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scythe",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pickaxe",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:trident",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:rolling-pin",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:frying-pan",
+      "mode": "unarmed",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "naked|none",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "naked|shield:petit:cof2-lb-2024",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "naked|shield:grand:cof2-lb-2024",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:tissu-matelasse:cof2-lb-2024|none",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:tissu-matelasse:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:tissu-matelasse:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-simple:cof2-lb-2024|none",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-simple:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-simple:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-renforce:cof2-lb-2024|none",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-renforce:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-renforce:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:chemise-de-mailles:cof2-lb-2024|none",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:chemise-de-mailles:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:chemise-de-mailles:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cotte-de-mailles:cof2-lb-2024|none",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cotte-de-mailles:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cotte-de-mailles:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "basic",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaques:cof2-lb-2024|none",
+      "mode": "basic",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaques:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "basic",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaques:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "basic",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaque-complete:cof2-lb-2024|none",
+      "mode": "basic",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaque-complete:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "basic",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaque-complete:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "basic",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "naked|none",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "naked|shield:petit:cof2-lb-2024",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "naked|shield:grand:cof2-lb-2024",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:tissu-matelasse:cof2-lb-2024|none",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:tissu-matelasse:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:tissu-matelasse:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-simple:cof2-lb-2024|none",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-simple:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-simple:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-renforce:cof2-lb-2024|none",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-renforce:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-renforce:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:chemise-de-mailles:cof2-lb-2024|none",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:chemise-de-mailles:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:chemise-de-mailles:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cotte-de-mailles:cof2-lb-2024|none",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cotte-de-mailles:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cotte-de-mailles:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "defense",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaques:cof2-lb-2024|none",
+      "mode": "defense",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaques:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "defense",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaques:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "defense",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaque-complete:cof2-lb-2024|none",
+      "mode": "defense",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaque-complete:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "defense",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaque-complete:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "defense",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "naked|none",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "naked|shield:petit:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "naked|shield:grand:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:tissu-matelasse:cof2-lb-2024|none",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:tissu-matelasse:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:tissu-matelasse:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-simple:cof2-lb-2024|none",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-simple:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-simple:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-renforce:cof2-lb-2024|none",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-renforce:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cuir-renforce:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:chemise-de-mailles:cof2-lb-2024|none",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:chemise-de-mailles:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:chemise-de-mailles:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cotte-de-mailles:cof2-lb-2024|none",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cotte-de-mailles:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:cotte-de-mailles:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaques:cof2-lb-2024|none",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaques:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaques:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "plate",
+      "legal": true,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaque-complete:cof2-lb-2024|none",
+      "mode": "plate",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaque-complete:cof2-lb-2024|shield:petit:cof2-lb-2024",
+      "mode": "plate",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "armor:plaque-complete:cof2-lb-2024|shield:grand:cof2-lb-2024",
+      "mode": "plate",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:staff|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:staff|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:iron-staff|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:iron-staff|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-sword|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-sword|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-flail|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-flail|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-axe|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:great-axe|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:cavalry-lance|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:cavalry-lance|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pike|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pike|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:vivelame|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:vivelame|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:light-crossbow|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:light-crossbow|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:heavy-crossbow|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:heavy-crossbow|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:shortbow|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:shortbow|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:longbow|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:longbow|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:musket|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:musket|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scythe|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:scythe|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pickaxe|shield:petit:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    },
+    {
+      "tag": "weapon:pickaxe|shield:grand:cof2-lb-2024",
+      "mode": "active-hands",
+      "legal": false,
+      "status": "PASS"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 const {expandedJobs}=require('./n1_forgesort_coverage.cjs');
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),F=require('./forge_product_runner');
 const root=path.resolve(__dirname,'../..'),qa=root+'/forge-of-heroes/QA/N1',hash=b=>crypto.createHash('sha256').update(b).digest('hex'),indexSha=hash(fs.readFileSync(root+'/forge-of-heroes/index.html'));
-const continuity=require('./n1_forgesort_scope.cjs'),indexMatches=sha=>sha===indexSha||continuity.acceptsUnchangedProfile('class:forgesort:cof2-lb-2024',sha);
+const continuity=require('./n1_guerrier_scope.cjs'),indexMatches=sha=>sha===indexSha||continuity.acceptsUnchangedProfile('class:forgesort:cof2-lb-2024',sha);
 const read=name=>{try{return JSON.parse(fs.readFileSync(qa+'/'+name+'.json'));}catch{return null;}},current=r=>r?.status==='PASS'&&indexMatches(r.indexSha256),rowsPass=rows=>Array.isArray(rows)&&rows.length>0&&rows.every(r=>r.status==='PASS'),inputCurrent=r=>r?.inputs&&Object.keys(r.inputs).length>=2&&Object.entries(r.inputs).every(([f,sha])=>fs.existsSync(root+'/'+f)&&(hash(fs.readFileSync(root+'/'+f))===sha||(f==='forge-of-heroes/index.html'&&indexMatches(sha)))),productCurrent=r=>r?.status==='PASS'&&r.products?.some(p=>p.file==='index.html'&&indexMatches(p.sha256));
 const gear=require('./n1_forgesort_progress.cjs').gear;
 const cross=read('forgesort-history-people-cross'),origins=read('forgesort-history-origins'),choices=read('forgesort-history-choices'),conditions=read('forgesort-history-conditions'),professions=read('forgesort-history-professions'),choiceUI=read('forgesort-history-choices-click'),conditionUI=read('forgesort-history-conditions-click'),contextSha=hash(fs.readFileSync(root+'/forge-of-heroes/ENGINE/history_context_n1.js'));

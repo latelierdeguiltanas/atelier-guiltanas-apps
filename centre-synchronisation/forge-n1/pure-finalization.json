@@ -1,13 +1,13 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-25T22:10:53.278Z",
-  "sourceCommit": "0b17420be42095d4587e08e24b1588bc69583cb0",
-  "indexSha256": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
+  "generatedAt": "2026-12-25T23:08:33.938Z",
+  "sourceCommit": null,
+  "indexSha256": "1d0c22e1ea646d4234bb30e609d2012016a9d3654df4058559322c6116d60bdf",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
-    "beforeSha256": "bb9ab504a4a3064ccc206eb91176e572b022c0035e55cf3fecc412c8256a1d80",
-    "afterSha256": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
-    "changed": "Forgesort wooden staff mastery, Bâton de mage damage override, and Morsure weapon eligibility only; all six completed pure-profile calculations and PDF exporters unchanged. Legacy matrix vectors use the original dagger/iron staff/hammer equipment; new wooden staff cases require fresh equipment proofs.",
+    "beforeSha256": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
+    "afterSha256": "1d0c22e1ea646d4234bb30e609d2012016a9d3654df4058559322c6116d60bdf",
+    "changed": "Warrior powder mastery excluded (COF2 p187). Its Specialisation uses the same canonical preferred-category and thrown-dagger test as attack and critical; fixes lance-pierre/couteaux-de-lancer substring matches and missing thrown dagger damage. Applies to any owner of that Warrior ability, including grants. Other class rules and PDF exporter unchanged. Native sheet repairs canonical legacy Warrior preference/powder records at load, preserving actor identity and all play data. Old common Warrior matrices use swords/dagger/shield with swords preference; fresh equipment witnesses cover changed cases.",
     "preservedProfiles": "Profils non affectés par chaque étape exacte ; témoins antérieurs conservés, pas réétiquetés comme nouvelles exécutions."
   },
   "scope": "Recette de finalisation N1 des quatorze profils purs du Livre de base, seize critères par profil. La clôture d’un profil ne clôt pas les voies de peuple, les hybrides, extensions ou prestiges. Les passages de niveau sont suivis séparément.",
@@ -16,9 +16,9 @@
     "profiles": 14,
     "completed": 7,
     "completionPercent": 50,
-    "criteriaPassed": 161,
+    "criteriaPassed": 164,
     "criteriaTotal": 224,
-    "criteriaPercent": 71.9
+    "criteriaPercent": 73.2
   },
   "activeProfile": {
     "id": "class:guerrier:cof2-lb-2024",
@@ -954,8 +954,9 @@
         {
           "id": "r3",
           "name": "Acquisition des cinq rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités accessibles : vingt paires ordonnées, âges et deux choix d’Armure lourde au rang 3.",
+          "evidence": "QA/N1/guerrier-source-oracle.json"
         },
         {
           "id": "age",
@@ -974,8 +975,9 @@
         {
           "id": "derived",
           "name": "Calculs indépendants du livre",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "1248 situations indépendantes : 636 créations, 612 refus d’armure attendus ; PV/DEF/INIT/PC/PM/DR, prédilection, critique, spécialisation et sauvegarde/reprise.",
+          "evidence": "QA/N1/guerrier-source-oracle.json"
         },
         {
           "id": "r1effects",
@@ -998,8 +1000,9 @@
         {
           "id": "gear",
           "name": "Armes, armures et maîtrises",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "348 frontières : six catégories de prédilection, 41 armes, protections et mains occupées ; exceptions de poudre, spécialisation, sauvegarde/transfert, 14 contrôles de reprise et cinq anciennes/nouvelles fiches au clic mobile.",
+          "evidence": "QA/N1/guerrier-equipment-source.json"
         },
         {
           "id": "history",
@@ -1027,9 +1030,9 @@
           "detail": "Recette complète à rapprocher des preuves propres à ce profil."
         }
       ],
-      "passed": 7,
+      "passed": 10,
       "total": 16,
-      "percent": 43.8,
+      "percent": 62.5,
       "completed": false,
       "matrix": {
         "passed": 400,

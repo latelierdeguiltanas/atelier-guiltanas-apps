@@ -106,6 +106,18 @@ for(const[name,file,change]of [
  ['Forgesort missing people/age witness removes completion','forgesort-ages-shard-2.json',j=>{j.cases.pop();}],
  ['Forgesort stale common Mage path proof removes completion','mage-path-reopen.json',j=>{j.indexSha256='stale';}]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(!smith(r).completed,name);assert(smith(r).percent<100,name);assert(arq(r).completed);assert(barbarian(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+const warrior=r=>r.profiles.find(p=>p.name==='Guerrier');assert.equal(warrior(base).passed,10,'Warrior checkpoint has ten criteria and remains open');assert(!warrior(base).completed);
+for(const[name,file,change,ids]of [
+ ['Warrior failed arithmetic removes R3/derived','guerrier-source-oracle.json',j=>{j.status='FAIL';},['r3','derived']],
+ ['Warrior missing rank acquisition removes R3/derived','guerrier-source-oracle.json',j=>{j.covered.pop();},['r3','derived']],
+ ['Warrior stale arithmetic removes R3/derived','guerrier-source-oracle.json',j=>{j.indexSha256='stale';},['r3','derived']],
+ ['Warrior falsely mastered powder removes gear credit','guerrier-equipment-source.json',j=>{j.rows.find(r=>r.tag==='weapon:powder-pistol').legal=true;},['gear']],
+ ['Warrior missing equipment row removes gear credit','guerrier-equipment-source.json',j=>{j.rows.pop();},['gear']],
+ ['Warrior missing legacy repair removes gear credit','guerrier-legacy-source-repair.json',j=>{j.rows.pop();},['gear']],
+ ['Warrior failed actual legacy powder sheet removes gear credit','guerrier-repair-browser.json',j=>{j.rows.find(r=>r.legacy&&r.weapon==='weapon:powder-pistol').status='FAIL';},['gear']],
+ ['Warrior stale repair module removes gear credit','guerrier-legacy-source-repair.json',j=>{j.inputs['forge-of-heroes/ENGINE/guerrier-source-repair.js']='stale';},['gear']]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(ids.every(id=>warrior(r).checks.find(c=>c.id===id).status!=='ACQUIS'),name);assert(!warrior(r).completed,name);assert(smith(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+mutation('Missing Warrior repair runtime component blocks a current product','pure-finalization-runtime.json',(j,p)=>{delete j.files['forge-of-heroes/ENGINE/guerrier-source-repair.js'];fs.writeFileSync(p,JSON.stringify(j));});
 const context={};vm.runInNewContext(fs.readFileSync(root+'/centre-synchronisation/forge-n1/pure-finalization-view.js','utf8'),context);assert(context.FOHPureFinalizationView.valid(base));const falseHundred=JSON.parse(JSON.stringify(base));falseHundred.profiles.find(p=>!p.completed).percent=100;assert.equal(context.FOHPureFinalizationView.valid(falseHundred),false);cases.push({name:'Renderer rejects a forged 100% label',status:'PASS'});
 assert(arq(execute()).completed,'All original proof bytes restored');
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));

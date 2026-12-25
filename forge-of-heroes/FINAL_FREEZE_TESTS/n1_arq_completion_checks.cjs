@@ -19,7 +19,7 @@ const hashlib=require('node:crypto');
 
 const indexHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
 // Exact independent Barbare-only database patch; no other previous product is admitted.
-const scoped=require('./n1_forgesort_scope.cjs');
+const scoped=require('./n1_guerrier_scope.cjs');
 const previousIndex=scoped.boundary?.priorBarbare.previous||require('./n1_barbare_scope_continuity.cjs').boundary?.previous||null;
 const hash=data=>hashlib.createHash('sha256').update(data).digest('hex');
 const canonicalHash=hash(indexHtml);
