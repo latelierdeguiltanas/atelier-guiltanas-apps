@@ -1,28 +1,28 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-24T22:36:16.363Z",
-  "sourceCommit": "138e3bcb797d1bef5000aea28f1e2830d3e4ba00",
-  "indexSha256": "c3cd05500044adbc599387ff1aa9492861bd6c7645f7be4fce23ff94ce857b8a",
+  "generatedAt": "2026-12-25T08:13:54.884Z",
+  "sourceCommit": null,
+  "indexSha256": "bb9ab504a4a3064ccc206eb91176e572b022c0035e55cf3fecc412c8256a1d80",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
-    "beforeSha256": "109f129edf68a3ba2eda86bc1fb80c341fd8605d77fe5708a3f5afc94c21f303",
-    "afterSha256": "c3cd05500044adbc599387ff1aa9492861bd6c7645f7be4fce23ff94ce857b8a",
-    "changed": "Five Druid R3 PDF summaries only; source descriptions, creator forms and arithmetic unchanged",
+    "beforeSha256": "c3cd05500044adbc599387ff1aa9492861bd6c7645f7be4fce23ff94ce857b8a",
+    "afterSha256": "bb9ab504a4a3064ccc206eb91176e572b022c0035e55cf3fecc412c8256a1d80",
+    "changed": "Five Ensorceleur R3 summaries, including the legacy Telekinesis summary override only; source descriptions, a shared render-time draft hydration guard; arithmetic and source descriptions unchanged",
     "preservedProfiles": "Profils non affectés par chaque étape exacte ; témoins antérieurs conservés, pas réétiquetés comme nouvelles exécutions."
   },
   "scope": "Recette de finalisation N1 des quatorze profils purs du Livre de base, seize critères par profil. La clôture d’un profil ne clôt pas les voies de peuple, les hybrides, extensions ou prestiges. Les passages de niveau sont suivis séparément.",
   "interpretation": "Le pourcentage indique les critères documentés acquis, jamais une probabilité d’absence de bug. Un profil n’est terminé que lorsque ses seize critères sont acquis sur le produit contrôlé.",
   "summary": {
     "profiles": 14,
-    "completed": 5,
-    "completionPercent": 35.7,
-    "criteriaPassed": 149,
+    "completed": 6,
+    "completionPercent": 42.9,
+    "criteriaPassed": 152,
     "criteriaTotal": 224,
-    "criteriaPercent": 66.5
+    "criteriaPercent": 67.9
   },
   "activeProfile": {
-    "id": "class:ensorceleur:cof2-lb-2024",
-    "name": "Ensorceleur"
+    "id": "class:forgesort:cof2-lb-2024",
+    "name": "Forgesort"
   },
   "profiles": [
     {
@@ -752,8 +752,9 @@
         {
           "id": "history",
           "name": "Historiques, choix et effets",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "17 historiques aux huit peuples, 75 dons autorisés, origines/professions, choix et sept parcours réels au clic.",
+          "evidence": "QA/N1/ensorceleur-history-people-cross.json"
         },
         {
           "id": "save",
@@ -765,27 +766,29 @@
         {
           "id": "pdf",
           "name": "PDF officiel et annexes",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "22 PDF sur le modèle privé fourni, deux exporteurs, 3432 champs/widgets relus et cinq pages inspectées ; quatre téléchargements bureau/mobile.",
+          "evidence": "QA/N1/ensorceleur-pdf-widget-audit.json"
         },
         {
           "id": "click",
           "name": "Parcours réels au clic mobile",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Dix paires et 32 témoins des huit peuples/âges documentés ; rang 2 offert du mage, acquisitions, sauvegarde/reprise et fiche interactive.",
+          "evidence": "QA/N1/ensorceleur-10-real-mobile-pairs.json"
         }
       ],
-      "passed": 13,
+      "passed": 16,
       "total": 16,
-      "percent": 81.3,
-      "completed": false,
+      "percent": 100,
+      "completed": true,
       "matrix": {
         "passed": 400,
         "saved": 400,
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-ensorceleur.json"
       },
-      "status": "EN_COURS"
+      "status": "TERMINE"
     },
     {
       "id": "class:forgesort:cof2-lb-2024",
@@ -905,7 +908,7 @@
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-forgesort.json"
       },
-      "status": "EN_ATTENTE"
+      "status": "EN_COURS"
     },
     {
       "id": "class:guerrier:cof2-lb-2024",

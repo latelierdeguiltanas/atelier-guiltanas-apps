@@ -1,0 +1,103 @@
+name: Forge N1 - Ensorceleur pur, calculs et parcours réels
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/forge-pure-ensorceleur-n1.yml'
+      - 'forge-of-heroes/index.html'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_*'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_mage_path_reopen.cjs'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_*.cjs'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs'
+      - 'forge-of-heroes/ENGINE/ensorceleur-combat.js'
+      - 'fiches-personnages/fiche/ensorceleur.js'
+      - 'fiches-personnages/fiche/fiche.js'
+permissions:
+  contents: read
+concurrency:
+  group: forge-pure-ensorceleur-n1
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-ensorceleur --no-package-lock jsdom@26
+      - run: node forge-of-heroes/scripts/build-universal-progression.cjs
+      - name: Oracle indépendant, capacités N1 et équipement
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_scope.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_source_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_effects.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_equipment_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pure_fast_batch.cjs --profile=Ensorceleur --representative --verify-transfer
+      - name: Historiques du Ensorceleur, langues et situations
+        env:
+          FOH_HISTORY_PROFILE: Ensorceleur
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_choices_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_conditions_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_origins_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs
+      - name: Console native N1, 15 capacités et bonus et effets persistants
+        env:
+          NODE_PATH: /tmp/forge-ensorceleur/node_modules
+        run: node forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_dom.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ensorceleur-pure-source
+          path: |
+            forge-of-heroes/QA/N1/ensorceleur*.json
+            forge-of-heroes/QA/N1/pure-profile-sample-ensorceleur.json
+            forge-of-heroes/QA/ensorceleur-n7.json
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-ensorceleur --no-package-lock playwright@1.55.0
+      - name: Dix paires, reprise, fiche et sept historiques
+        env:
+          NODE_PATH: /tmp/forge-ensorceleur/node_modules
+          FOH_HISTORY_PROFILE: Ensorceleur
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_mobile.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_choices_click.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_conditions_click.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_native_browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_mage_path_reopen.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ensorceleur-pure-mobile
+          path: forge-of-heroes/QA/N1/ensorceleur*.json
+  ages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-ensorceleur --no-package-lock playwright@1.55.0
+      - name: Huit peuples, quatre âges, acquisition et reprise
+        env:
+          NODE_PATH: /tmp/forge-ensorceleur/node_modules
+          ENSORCELEUR_SHARD: ${{ matrix.shard }}
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_ensorceleur_mobile.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ensorceleur-age-${{ matrix.shard }}
+          path: forge-of-heroes/QA/N1/ensorceleur-ages-shard-${{ matrix.shard }}.json

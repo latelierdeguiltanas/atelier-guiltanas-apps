@@ -1,7 +1,30 @@
 # Validation séquentielle des profils purs
 
-Profils N1 terminés : **Arquebusier (Arbalétrier compris), Barbare, Barde, Chevalier et Druide**. Profil actif : **Ensorceleur**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
+Profils N1 terminés : **Arquebusier (Arbalétrier compris), Barbare, Barde, Chevalier, Druide et Ensorceleur**. Profil actif : **Forgesort**. Les autres profils conservent leurs contrôles communs acquis et leurs critères spécifiques encore ouverts.
 
+
+
+## 25 décembre 2026 — Ensorceleur clôturé à 16/16
+
+**Ensorceleur pur : recette de création N1 à16/16.** Le Copilote compte six profils terminés sur14 (42,9 %) et152 critères acquis sur224 (67,9 %). Profil suivant : **Forgesort**. Ces pourcentages comptent les critères documentés, pas une probabilité d’absence de bug. Cette clôture ne certifie pas les niveaux suivants, les hybrides, extensions ou prestiges, ni toutes les permutations de choix raciaux.
+
+La création mobile a révélé une vraie perte de choix : après sauvegarde/réouverture, la Voie du mage et son rang2 offert pouvaient être remplacés par la première voie de profil. Au rendu, le calcul relisait des contrôles encore vides et écrasait le brouillon chargé. Un compteur de rendu empêche désormais cette relecture pendant l’hydratation des champs ; il est libéré même en cas d’exception. Le correctif ne dépend d’aucun nom, identifiant, peuple, profil ou niveau de personnage. Il conserve les choix explicites sans Voie du mage et les sauvegardes anciennes reprises depuis leur état canonique. Les règles numériques sont inchangées.
+
+Les cinq résumés R3 de l’Ensorceleur sont complets dans les deux exporteurs. Télékinésie rappelle la cible volontaire, l’objet non tenu par un adversaire,50kg/rang, le mouvement et la cible surprise. Son ancien résumé prioritaire est corrigé aussi. Clairvoyance affiche le maintien et la détection ; Confusion le d6 et le test de VOL ; le sort illusoire les DM, sauvegardes et immunités ; l’Arme de mana son attaque gratuite par round. Les textes intégraux restent en annexe. Le traitement d’une tranche de poids incomplète et la portée non précisée du sort illusoire restent des décisions de table explicites.
+
+La frontière exacte reconstruit le créateur et l’exporteur antérieurs, puis la chaîne des cinq profils déjà clos. Elle isole les résumés et les quatre insertions de protection de l’hydratation ; les descriptions sources et le moteur numérique n’ont pas changé. Les témoins conservés gardent leurs dates. Dix-sept reprises réelles vérifient le mécanisme commun : quatre profils Mages avec brouillon récent, ancien format sans indicateur et choix explicite sans Mage, puis les cinq profils déjà clos. L’ordre inversé des voies, le rang2 offert, le nom et l’identifiant sont conservés. Les fiches de jeu, ressources dépensées, inventaires et préparations de montée de niveau ne sont pas réécrits.
+
+Preuves de clôture :
+
+- Oracle indépendant de2460 cas :660 créations légales et1800 refus d’armure attendus, deux routes du rang2 offert et60 témoins de la voie du mage au rang3. Acquisition des15 capacités et calculs de caractéristiques/PV/DEF/INIT/PC/PM/DR/magie ; sauvegarde/reprise. Matrice de400 créations des huit peuples et méthodes communes conservées sous frontière exacte.
+- 65 frontières d’équipement :41 armes supplémentaires au choix et24 protections ; limite1d6, exception de l’arbalète légère2d4, absence d’armure et de bouclier.
+- 22 scénarios des15 capacités, huit contrôles DOM et cinq capacités R3 jouées dans Chromium mobile : PM, concentration, durées, immunités et quotas, sauvegarde puis réouverture.
+- Historiques :1152 croisements aux huit peuples,1120 acceptés et32 refus officiels de l’Elfe sylvain. Choix :126 cas,75 dons autorisés et222 refus. Origines :45 reprises,36 capacités et720 refus. Professions :40 configurations,184 situations,600 refus,40 annexes et quatre compagnons. Conditions :360 contextes et1097 contrôles négatifs. Sept parcours d’historique réels au clic.
+- Dix paires de voies et32 créations mobiles des huit peuples/quatre catégories d’âge documentées : Voie du mage, rang2 offert, achats de rangs, sauvegarde/réouverture et fiche interactive. Le Don étrange du gnome est choisi hors des capacités déjà acquises ; son option supplémentaire dans la console est comptée. Les choix raciaux restent représentatifs.
+- 22 PDF sur le modèle privé fourni :10 témoins R3 et12 historiques, deux exporteurs,3432 champs/widgets relus indépendamment et cinq pages rendues inspectées. Les choix, bonus, équipements et annexes sont lisibles. Import réel et quatre téléchargements bureau/mobile vérifiés. Aucun livre, modèle, PDF généré ou capture privée n’est publié.
+- Le suivi refuse les preuves manquantes, périmées, tronquées ou en échec, y compris les nouvelles preuves d’historiques, PDF, âges et reprise du Mage. Accueil et détail du Copilote vérifiés en393/1280px.
+
+Les anciens contrôles globaux du registre, de comparaison de rapports et d’une ancienne présentation de l’accueil restent à réconcilier séparément. Ils ne sont pas utilisés pour déclarer le N1 global terminé. La recette séquentielle conserve son dénominateur de16 critères par profil et224 au total.
 
 ## Suite du 24 décembre 2026 — Ensorceleur : capacités et fiche, 13/16
 
