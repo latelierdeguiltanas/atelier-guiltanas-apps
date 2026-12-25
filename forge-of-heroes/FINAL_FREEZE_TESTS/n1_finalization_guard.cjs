@@ -71,6 +71,15 @@ for(const[name,file,change]of [
  ['Ensorceleur missing mobile age removes completion','ensorceleur-ages-shard-1.json',j=>{j.cases.pop();}],
  ['Ensorceleur failed common Mage path reprise removes completion','mage-path-reopen.json',j=>{j.rows[0].status='FAIL';}]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(!sorcerer(r).completed,name);assert(sorcerer(r).percent<100,name);assert(arq(r).completed);assert(bard(r).completed);assert(druid(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+const smith=r=>r.profiles.find(p=>p.name==='Forgesort');assert.equal(smith(base).passed,10,'Forgesort checkpoint has ten acquired criteria, no effect/PDF/click closure');assert(!smith(base).completed);
+for(const[name,file,change,ids]of [
+ ['Forgesort failed arithmetic removes R3 and derived credit','forgesort-source-oracle.json',j=>{j.status='FAIL';},['r3','derived']],
+ ['Forgesort stale arithmetic removes credit','forgesort-source-oracle.json',j=>{j.indexSha256='stale';},['r3','derived']],
+ ['Forgesort missing rank3 acquisition removes credit','forgesort-source-oracle.json',j=>{j.covered.pop();},['r3','derived']],
+ ['Forgesort failed wooden staff boundary removes gear credit','forgesort-equipment-source.json',j=>{j.rows.find(r=>r.tag==='weapon:staff').status='FAIL';},['gear']],
+ ['Forgesort missing career equipment row removes credit','forgesort-equipment-source.json',j=>{j.rows.pop();},['gear']],
+ ['Forgesort stale native equipment dependency removes credit','forgesort-equipment-source.json',j=>{j.inputs['forge-of-heroes/native-progression.js']='stale';},['gear']]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(ids.every(id=>smith(r).checks.find(c=>c.id===id).status!=='ACQUIS'),name);assert(!smith(r).completed,name);assert(sorcerer(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 const context={};vm.runInNewContext(fs.readFileSync(root+'/centre-synchronisation/forge-n1/pure-finalization-view.js','utf8'),context);assert(context.FOHPureFinalizationView.valid(base));const falseHundred=JSON.parse(JSON.stringify(base));falseHundred.profiles.find(p=>!p.completed).percent=100;assert.equal(context.FOHPureFinalizationView.valid(falseHundred),false);cases.push({name:'Renderer rejects a forged 100% label',status:'PASS'});
 assert(arq(execute()).completed,'All original proof bytes restored');
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));

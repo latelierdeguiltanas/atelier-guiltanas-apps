@@ -1,0 +1,47 @@
+name: Forge - Forgesort pur N1 calculs équipement et rune
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/forge-pure-forgesort-n1.yml'
+      - 'forge-of-heroes/index.html'
+      - 'forge-of-heroes/native-progression.js'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort*.cjs'
+      - 'fiches-personnages/fiche/fiche.js'
+      - 'fiches-personnages/fiche/index.html'
+permissions:
+  contents: read
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-smith --no-package-lock jsdom@26 playwright@1.55.0
+      - name: Oracle indépendant, équipement et anciennes fiches
+        env:
+          NODE_PATH: /tmp/forge-smith/node_modules
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_source_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_equipment_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_progress.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_scope.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_rune_dom.cjs
+      - name: Rune consommée et sauvegarde sur Chromium mobile
+        env:
+          NODE_PATH: /tmp/forge-smith/node_modules
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_rune_browser.cjs fiches-personnages/tests/forgesort-combat.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forgesort-n1-partial-source-equipment-rune
+          path: |
+            forge-of-heroes/QA/N1/forgesort-source-oracle.json
+            forge-of-heroes/QA/N1/forgesort-equipment-source.json
+            forge-of-heroes/QA/N1/forgesort-change-scope.json
+            forge-of-heroes/QA/N1/forgesort-rune-*.json

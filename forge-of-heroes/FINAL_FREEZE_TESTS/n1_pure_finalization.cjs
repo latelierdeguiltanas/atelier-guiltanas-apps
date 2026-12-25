@@ -2,7 +2,7 @@
 // Profile closure is distinct from the global per-rule register and the N1→N7 journeys.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),F=require('./forge_product_runner');
 const root=path.resolve(__dirname,'../..'),qa=root+'/forge-of-heroes/QA/N1',hash=b=>crypto.createHash('sha256').update(b).digest('hex'),read=name=>{try{return JSON.parse(fs.readFileSync(qa+'/'+name,'utf8'));}catch{return null;}};
-const boundary=require('./n1_ensorceleur_scope.cjs');
+const boundary=require('./n1_forgesort_scope.cjs');
 const {db,html}=F.load(),T=db.tables,indexSha256=hash(html),nativeSha=hash(fs.readFileSync(root+'/forge-of-heroes/native-progression.js')),librarySha=hash(fs.readFileSync(root+'/fiches-personnages/library.js'));
 const seal=read('pure-finalization-runtime.json');
 const runtimeFiles=["forge-of-heroes/index.html", "forge-of-heroes/native-progression.js", "fiches-personnages/library.js", "fiches-personnages/fiche/index.html", "fiches-personnages/fiche/fiche.js", "fiches-personnages/fiche/arquebusier.js", "fiches-personnages/fiche/barbare.js", "fiches-personnages/fiche/profile-tools.js", "forge-of-heroes/ENGINE/arquebusier-combat.js", "forge-of-heroes/ENGINE/barbare-combat.js", "forge-of-heroes/ENGINE/history_context_n1.js", "forge-of-heroes/ENGINE/history_context_ui_n1.js", "forge-of-heroes/progression/official-pdf-engine.js", "forge-of-heroes/progression/pdf-labels.json", "fiches-personnages/app.js", "fiches-personnages/index.html", "fiches-personnages/forge-link.js", "fiches-personnages/updates.js", "fiches-personnages/install-sw.js", "forge-of-heroes/ENGINE/barde-combat.js", "fiches-personnages/fiche/barde.js"];
@@ -66,7 +66,7 @@ const profiles=T.classes.filter(c=>c.id.endsWith(':cof2-lb-2024')).sort((a,b)=>o
  }
  if(slug==='ensorceleur'){
  const proof=require('./n1_ensorceleur_progress.cjs'),effects=read('ensorceleur-effects-n1.json'),dom=read('ensorceleur-native-dom.json'),browser=read('ensorceleur-native-browser.json');
- const fresh=d=>d?.status==='PASS'&&Object.keys(d.inputs||{}).length>=5&&Object.entries(d.inputs).every(([f,sha])=>fs.existsSync(root+'/'+f)&&hash(fs.readFileSync(root+'/'+f))===sha);
+ const fresh=d=>d?.status==='PASS'&&Object.keys(d.inputs||{}).length>=5&&Object.entries(d.inputs).every(([f,sha])=>fs.existsSync(root+'/'+f)&&(hash(fs.readFileSync(root+'/'+f))===sha||(f==='forge-of-heroes/index.html'&&boundary.acceptsUnchangedProfile(cls.id,sha))));
  if(concentrationCurrent&&fresh(effects)&&effects.covered?.length===15&&['air','divination','envouteur','illusions','invocation'].every(k=>[1,2,3].every(r=>effects.covered.includes(k+':'+r)))&&effects.rows?.length===22&&effects.rows.every(r=>r.status==='PASS')&&fresh(dom)&&dom.cases?.length===8&&dom.cases.every(r=>r.status==='PASS')&&fresh(browser)&&browser.cases?.length===5&&browser.cases.every(r=>r.status==='PASS')&&['air','divination','envouteur','illusions','invocation'].every(k=>browser.cases.some(r=>r.path===k))&&boundary.inspectEnsorceleurUI(fs.readFileSync(root+'/fiches-personnages/fiche/fiche.js','utf8')))for(const id of ['r1effects','r2effects','r3effects'])mark(id,'Quinze capacités natives N1, 22 contrôles mécaniques, huit contrôles de fiche et cinq capacités R3 jouées dans Chromium mobile : PM, concentration, durées, immunités et reprise.','QA/N1/ensorceleur-effects-n1.json');
  if(proof.arithmetic){mark('r3','Quinze capacités accessibles : les deux choix de bonus de mage et Tour de magie R3 contrôlés.','QA/N1/ensorceleur-source-oracle.json');mark('derived','2 460 cas indépendants : 660 créations, 1 800 refus d’armure attendus ; PV/DEF/INIT/PC/PM/DR, magie, âges, voie du mage et reprise.','QA/N1/ensorceleur-source-oracle.json');}
  if(proof.gear)mark('gear','65 frontières : 41 armes supplémentaires au choix, exception de l’arbalète légère, 24 protections, sauvegarde/reprise et fiche native.','QA/N1/ensorceleur-equipment-source.json');
@@ -74,6 +74,11 @@ const profiles=T.classes.filter(c=>c.id.endsWith(':cof2-lb-2024')).sort((a,b)=>o
  if(extra.history)mark('history','17 historiques aux huit peuples, 75 dons autorisés, origines/professions, choix et sept parcours réels au clic.','QA/N1/ensorceleur-history-people-cross.json');
  if(extra.pdf)mark('pdf','22 PDF sur le modèle privé fourni, deux exporteurs, 3432 champs/widgets relus et cinq pages inspectées ; quatre téléchargements bureau/mobile.','QA/N1/ensorceleur-pdf-widget-audit.json');
  if(extra.click)mark('click','Dix paires et 32 témoins des huit peuples/âges documentés ; rang 2 offert du mage, acquisitions, sauvegarde/reprise et fiche interactive.','QA/N1/ensorceleur-10-real-mobile-pairs.json');
+ }
+ if(slug==='forgesort'){
+ const proof=require('./n1_forgesort_progress.cjs');
+ if(proof.arithmetic){mark('r3','Quinze capacités accessibles : vingt paires ordonnées, deux choix du bonus de mage et Tour de magie R3 contrôlés.','QA/N1/forgesort-source-oracle.json');mark('derived','4 920 cas indépendants : 1 848 créations et 3 072 refus attendus ; PV/DEF/INIT/PC/PM/DR, magie, âges, Grosse tête, bâton et golem, sauvegarde et reprise.','QA/N1/forgesort-source-oracle.json');}
+ if(proof.gear)mark('gear','325 frontières dans cinq carrières N1 : 41 armes et 24 protections chacune, bâtons en bois et ferré, Bâton de mage, armures et boucliers, sauvegarde/reprise et fiche native.','QA/N1/forgesort-equipment-source.json');
  }
  if(slug==='arquebusier'){try{const specific=require('./n1_arq_completion_checks.cjs');for(const check of specific.checks)Object.assign(checks.find(c=>c.id===check.id),check);}catch(e){console.error('Recette Arquebusier incomplète:',e.message);process.exitCode=1;}}
  if(!runtimeCurrent)for(const check of checks)if(check.status==='ACQUIS'){check.status='A_REVALIDER';check.detail='Le produit a changé depuis la recette : ce contrôle doit être revalidé.';}

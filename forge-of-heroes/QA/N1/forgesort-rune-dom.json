@@ -1,0 +1,47 @@
+{
+  "schema": "FOH_N1_FORGESORT_RUNE_DOM_V1",
+  "at": "2026-12-25T08:35:12.271Z",
+  "status": "PASS",
+  "source": "Supplied COF2 p101",
+  "scope": "Legal pure N1 Rune R2 creation, native sheet handlers, consumption, combat quota, new inscription, save/reopen, retained inventory/notes/mana, legacy spent/unspent records and unchanged higher-level record shape. Not a complete effects certificate.",
+  "rows": [
+    {
+      "name": "Inscription costs exactly2 PM",
+      "status": "PASS"
+    },
+    {
+      "name": "Trigger consumes rune and combat quota without another mana cost",
+      "status": "PASS"
+    },
+    {
+      "name": "Reopening keeps depleted PM, notes and inventory, with no free rune",
+      "status": "PASS"
+    },
+    {
+      "name": "Recasting cannot grant a second activation in the same combat",
+      "status": "PASS"
+    },
+    {
+      "name": "Next combat enables an unspent newly inscribed rune",
+      "status": "PASS"
+    },
+    {
+      "name": "Legacy spent rune at level1 stays spent on reopen and reset",
+      "status": "PASS"
+    },
+    {
+      "name": "Legacy spent rune at level5 stays spent on reopen and reset",
+      "status": "PASS"
+    },
+    {
+      "name": "An existing unspent rune is retained without paying again",
+      "status": "PASS"
+    }
+  ],
+  "inputs": {
+    "forge-of-heroes/index.html": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
+    "forge-of-heroes/native-progression.js": "a8ad18e2d46a66997001bce784118ca980f68ce6d8b7e553f9288e64c6f20ecf",
+    "fiches-personnages/fiche/fiche.js": "3f1efd416b2289c0045509956eba13e63865ae2a60b524d7066171b6cc68f84f",
+    "fiches-personnages/fiche/index.html": "c7e32bb5103a8ca8c36a1c9e1c3e0b953abbaf66c7d6441b13341ae4999687a5"
+  }
+}

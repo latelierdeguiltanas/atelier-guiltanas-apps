@@ -1,13 +1,13 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-25T08:19:27.716Z",
-  "sourceCommit": "22d4e053d03b6ba840e118d0734f9de39ffdbf72",
-  "indexSha256": "bb9ab504a4a3064ccc206eb91176e572b022c0035e55cf3fecc412c8256a1d80",
+  "generatedAt": "2026-12-25T08:52:49.956Z",
+  "sourceCommit": null,
+  "indexSha256": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
-    "beforeSha256": "c3cd05500044adbc599387ff1aa9492861bd6c7645f7be4fce23ff94ce857b8a",
-    "afterSha256": "bb9ab504a4a3064ccc206eb91176e572b022c0035e55cf3fecc412c8256a1d80",
-    "changed": "Five Ensorceleur R3 summaries, including the legacy Telekinesis summary override only; source descriptions, a shared render-time draft hydration guard; arithmetic and source descriptions unchanged",
+    "beforeSha256": "bb9ab504a4a3064ccc206eb91176e572b022c0035e55cf3fecc412c8256a1d80",
+    "afterSha256": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
+    "changed": "Forgesort wooden staff mastery, Bâton de mage damage override, and Morsure weapon eligibility only; all six completed pure-profile calculations and PDF exporters unchanged. Legacy matrix vectors use the original dagger/iron staff/hammer equipment; new wooden staff cases require fresh equipment proofs.",
     "preservedProfiles": "Profils non affectés par chaque étape exacte ; témoins antérieurs conservés, pas réétiquetés comme nouvelles exécutions."
   },
   "scope": "Recette de finalisation N1 des quatorze profils purs du Livre de base, seize critères par profil. La clôture d’un profil ne clôt pas les voies de peuple, les hybrides, extensions ou prestiges. Les passages de niveau sont suivis séparément.",
@@ -16,9 +16,9 @@
     "profiles": 14,
     "completed": 6,
     "completionPercent": 42.9,
-    "criteriaPassed": 152,
+    "criteriaPassed": 155,
     "criteriaTotal": 224,
-    "criteriaPercent": 67.9
+    "criteriaPercent": 69.2
   },
   "activeProfile": {
     "id": "class:forgesort:cof2-lb-2024",
@@ -825,8 +825,9 @@
         {
           "id": "r3",
           "name": "Acquisition des cinq rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités accessibles : vingt paires ordonnées, deux choix du bonus de mage et Tour de magie R3 contrôlés.",
+          "evidence": "QA/N1/forgesort-source-oracle.json"
         },
         {
           "id": "age",
@@ -845,8 +846,9 @@
         {
           "id": "derived",
           "name": "Calculs indépendants du livre",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "4 920 cas indépendants : 1 848 créations et 3 072 refus attendus ; PV/DEF/INIT/PC/PM/DR, magie, âges, Grosse tête, bâton et golem, sauvegarde et reprise.",
+          "evidence": "QA/N1/forgesort-source-oracle.json"
         },
         {
           "id": "r1effects",
@@ -869,8 +871,9 @@
         {
           "id": "gear",
           "name": "Armes, armures et maîtrises",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "325 frontières dans cinq carrières N1 : 41 armes et 24 protections chacune, bâtons en bois et ferré, Bâton de mage, armures et boucliers, sauvegarde/reprise et fiche native.",
+          "evidence": "QA/N1/forgesort-equipment-source.json"
         },
         {
           "id": "history",
@@ -898,9 +901,9 @@
           "detail": "Recette complète à rapprocher des preuves propres à ce profil."
         }
       ],
-      "passed": 7,
+      "passed": 10,
       "total": 16,
-      "percent": 43.8,
+      "percent": 62.5,
       "completed": false,
       "matrix": {
         "passed": 400,

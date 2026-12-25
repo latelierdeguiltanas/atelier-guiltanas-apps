@@ -85,19 +85,19 @@ const {load}=require('../../forge-of-heroes/FINAL_FREEZE_TESTS/forge_product_run
   await click('cast');
   assert.equal((await state()).pm,3);
   await click('trigger');
-  assert.equal(await btn('trigger').isDisabled(),true);
+  assert.equal(await btn('trigger').count(),0);assert.equal((await state()).forgeRune,undefined);
   assert.equal((await state()).pm,3);
   await page.reload();
   await open(/Rune de puissance/);
-  assert.equal(await btn('trigger').isDisabled(),true);
+  assert.equal(await btn('trigger').count(),0);assert.equal((await state()).forgeRune,undefined);
   await close();
   await page.locator('[data-page="rest"]').tap();
   await page.getByRole('button',{name:'Réinitialiser le combat'}).tap();
-  assert.deepEqual((await state()).forgeRune,{weapon:'Marteau',used:false});
+  assert.equal((await state()).forgeRune,undefined);
   assert.equal((await state()).forgeHeat,undefined);
   assert.deepEqual(errors,[]);
   const sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
   console.log(JSON.stringify({status:'PASS',environment:'chromium',sheetSha256:sha('fiches-personnages/fiche/fiche.js'),
-   testSha256:sha(__filename),checks:['Fortifiant : soin et trois tests','Feu grégeois : portée et AGI','Morsure : arme et dégâts','Métal brûlant : durée et dégâts','Rune : coût, quota, réouverture et nouveau combat']}));
+   scope:'Synthetic legacy R1/R2 control regression, not a legal pure N1 creation certificate',testSha256:sha(__filename),checks:['Fortifiant : soin et trois tests','Feu grégeois : portée et AGI','Morsure : arme et dégâts','Métal brûlant : durée et dégâts','Rune : coût, quota, réouverture et nouveau combat']}));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,34 @@
+{
+  "schema": "FOH_N1_FORGESORT_RUNE_BROWSER_V1",
+  "at": "2026-12-25T08:36:14.492Z",
+  "status": "PASS",
+  "scope": "Two legal native pure N1 characters in Chromium mobile emulation: new casts, mana, rune consumption, next-combat recast, old consumed record and preserved state. Other capacities require their own gates.",
+  "rows": [
+    {
+      "legacy": false,
+      "status": "PASS",
+      "steps": [
+        "native-legal-N1",
+        "cost-and-quota",
+        "consumed-not-rearmed-after-reload-combat",
+        "notes-inventory-and-PM-preserved"
+      ]
+    },
+    {
+      "legacy": true,
+      "status": "PASS",
+      "steps": [
+        "native-legal-N1",
+        "cost-and-quota",
+        "consumed-not-rearmed-after-reload-combat",
+        "notes-inventory-and-PM-preserved"
+      ]
+    }
+  ],
+  "inputs": {
+    "forge-of-heroes/index.html": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
+    "forge-of-heroes/native-progression.js": "a8ad18e2d46a66997001bce784118ca980f68ce6d8b7e553f9288e64c6f20ecf",
+    "fiches-personnages/fiche/fiche.js": "3f1efd416b2289c0045509956eba13e63865ae2a60b524d7066171b6cc68f84f",
+    "fiches-personnages/fiche/index.html": "c7e32bb5103a8ca8c36a1c9e1c3e0b953abbaf66c7d6441b13341ae4999687a5"
+  }
+}
