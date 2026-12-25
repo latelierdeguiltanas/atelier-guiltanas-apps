@@ -1,7 +1,7 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-25T08:55:54.987Z",
-  "sourceCommit": "545920f344a58046a5b3346f4b4b81d9945908a7",
+  "generatedAt": "2026-12-25T21:56:30.056Z",
+  "sourceCommit": null,
   "indexSha256": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
@@ -16,9 +16,9 @@
     "profiles": 14,
     "completed": 6,
     "completionPercent": 42.9,
-    "criteriaPassed": 155,
+    "criteriaPassed": 159,
     "criteriaTotal": 224,
-    "criteriaPercent": 69.2
+    "criteriaPercent": 71
   },
   "activeProfile": {
     "id": "class:forgesort:cof2-lb-2024",
@@ -853,20 +853,23 @@
         {
           "id": "r1effects",
           "name": "Effets et conditions des rangs 1",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités natives N1, 26 contrôles mécaniques, neuf scénarios de fiche et cinq voies R3 jouées dans Chromium mobile ; stocks, PM, durées, sac, soin différé, golem et runes sauvegardés/repris, anciennes runes conservées consommées.",
+          "evidence": "QA/N1/forgesort-effects-n1.json"
         },
         {
           "id": "r2effects",
           "name": "Effets et conditions des rangs 2",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités natives N1, 26 contrôles mécaniques, neuf scénarios de fiche et cinq voies R3 jouées dans Chromium mobile ; stocks, PM, durées, sac, soin différé, golem et runes sauvegardés/repris, anciennes runes conservées consommées.",
+          "evidence": "QA/N1/forgesort-effects-n1.json"
         },
         {
           "id": "r3effects",
           "name": "Effets et conditions des rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités natives N1, 26 contrôles mécaniques, neuf scénarios de fiche et cinq voies R3 jouées dans Chromium mobile ; stocks, PM, durées, sac, soin différé, golem et runes sauvegardés/repris, anciennes runes conservées consommées.",
+          "evidence": "QA/N1/forgesort-effects-n1.json"
         },
         {
           "id": "gear",
@@ -878,8 +881,9 @@
         {
           "id": "history",
           "name": "Historiques, choix et effets",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "17 historiques aux huit peuples, 75 dons autorisés, origines/professions, situations et sept créations réelles au clic, sauvegarde/reprise et accès aux capacités du Forgesort après un don.",
+          "evidence": "QA/N1/forgesort-history-people-cross.json"
         },
         {
           "id": "save",
@@ -901,9 +905,9 @@
           "detail": "Recette complète à rapprocher des preuves propres à ce profil."
         }
       ],
-      "passed": 10,
+      "passed": 14,
       "total": 16,
-      "percent": 62.5,
+      "percent": 87.5,
       "completed": false,
       "matrix": {
         "passed": 400,

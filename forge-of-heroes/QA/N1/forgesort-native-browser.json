@@ -1,0 +1,67 @@
+{
+  "schema": "FOH_N1_FORGESORT_NATIVE_BROWSER_V1",
+  "at": "2026-12-25T21:52:20.942Z",
+  "status": "PASS",
+  "scope": "Five legal pure N1 R3 characters with random IDs and names. Mobile Chromium actual actions, PM, stocks, bag limits, healing delay, conditional DEF, golem/rune quotas, durations and save/reopen. Not physical Android or level-up certification.",
+  "cases": [
+    {
+      "path": "artefacts",
+      "name": "Forgesort 7bbeb2fb-0172-43a1-8439-fa89c70aeddb",
+      "status": "PASS",
+      "steps": [
+        "bag-limits-and-hourly-quota",
+        "save-reopen-notes-and-inventory-preserved",
+        "temporary-object-expired-after-reopen"
+      ]
+    },
+    {
+      "path": "elixirs",
+      "name": "Forgesort 7c2e8792-e342-4534-8c76-f66b26d8e9ed",
+      "status": "PASS",
+      "steps": [
+        "stock-no-PM-and-delayed-heal",
+        "save-reopen-notes-and-inventory-preserved",
+        "minute-healing-applied-once-after-reopen"
+      ]
+    },
+    {
+      "path": "metal",
+      "name": "Forgesort 522f17b2-8070-4a6e-9d83-17970cf1ec8e",
+      "status": "PASS",
+      "steps": [
+        "concentration-and-conditional-defense",
+        "save-reopen-notes-and-inventory-preserved",
+        "magnetism-expiry-after-reopen"
+      ]
+    },
+    {
+      "path": "golem",
+      "name": "Forgesort f8ba5b4e-8602-4d5e-864d-55ba7a74dbec",
+      "status": "PASS",
+      "steps": [
+        "golem-interception-and-round-quota",
+        "save-reopen-notes-and-inventory-preserved",
+        "quota-survives-reopen-and-next-round"
+      ]
+    },
+    {
+      "path": "runes",
+      "name": "Forgesort 20e11806-bba9-4181-8ce6-16daa7d0df7a",
+      "status": "PASS",
+      "steps": [
+        "ward-consumption-and-daily-quota",
+        "save-reopen-notes-and-inventory-preserved",
+        "daily-quota-survives-recast-after-reopen"
+      ]
+    }
+  ],
+  "inputs": {
+    "forge-of-heroes/index.html": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
+    "forge-of-heroes/ENGINE/forgesort-combat.js": "8d81ae5d391a6e1ff19e7bd34fc2bf02acb5291c2158291a930f6f148f464c50",
+    "forge-of-heroes/ENGINE/spell-casting.js": "1d73bb38aaf676a2a5d57b9add42ffca5f448f4663c21e9b0e4f784df21b2075",
+    "fiches-personnages/fiche/profile-tools.js": "a67c50cbf9007b7181d82b289fcc12dae438240ac326ba922f8b0880f72d45cc",
+    "fiches-personnages/fiche/forgesort.js": "22d3777d4a2c745f091f8a9d89908dab9c02932128d81ea79f7a2e1873e25ace",
+    "fiches-personnages/fiche/fiche.js": "088a777c0e33a166ace6bb23a95ea1b1b746422f999cfd0d71a6204a34583af6",
+    "fiches-personnages/fiche/index.html": "d708c62df11240260e0ffa0e6c404f762ee4c559bfd887be440f4d9100c16453"
+  }
+}

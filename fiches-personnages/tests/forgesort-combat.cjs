@@ -18,7 +18,7 @@ const {load}=require('../../forge-of-heroes/FINAL_FREEZE_TESTS/forge_product_run
   await page.addInitScript(paths=>{
    parent.saveSoloSheet=()=>{};
    sessionStorage.setItem('guiltanas-player-open',JSON.stringify({character:{
-    id:'forgesort-combat-qa',name:'Forgesort QA',level:1,profile:'Forgesort',
+    id:'forgesort-combat-qa',name:'Forgesort QA',level:2,profile:'Forgesort',
     stats:{INT:3,AGI:1,FOR:1,CON:1,VOL:2,CHA:0,PER:1},
     combat:{def:12,init:13,contact:2,distance:3,magic:4,pvMax:9,pmMax:8,pcMax:2,recoveryMax:3,speedMeters:10},
     attacks:[{name:'Bâton ferré',type:'contact',attack:4,damage:'1d4°+3'},{name:'Marteau',type:'contact',attack:4,damage:'1d6+1'}],
@@ -98,6 +98,6 @@ const {load}=require('../../forge-of-heroes/FINAL_FREEZE_TESTS/forge_product_run
   assert.deepEqual(errors,[]);
   const sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
   console.log(JSON.stringify({status:'PASS',environment:'chromium',sheetSha256:sha('fiches-personnages/fiche/fiche.js'),
-   scope:'Synthetic legacy R1/R2 control regression, not a legal pure N1 creation certificate',testSha256:sha(__filename),checks:['Fortifiant : soin et trois tests','Feu grégeois : portée et AGI','Morsure : arme et dégâts','Métal brûlant : durée et dégâts','Rune : coût, quota, réouverture et nouveau combat']}));
+   scope:'Synthetic N2 legacy R1/R2 control regression, not a legal creation or level-up certificate',testSha256:sha(__filename),checks:['Fortifiant : soin et trois tests','Feu grégeois : portée et AGI','Morsure : arme et dégâts','Métal brûlant : durée et dégâts','Rune : coût, quota, réouverture et nouveau combat']}));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

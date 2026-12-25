@@ -1,0 +1,655 @@
+{
+  "status": "PASS",
+  "source": "Voies d’historique COF2 pp.172–175",
+  "indexSha256": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
+  "runnerSha256": "a9ed6ff569f968cb4a7a1170783a0be65cd79216d7700ee8f03753288db7d7c8",
+  "firstRanks": {
+    "ability:history:campaigns:r1": {
+      "tests": [
+        "météo",
+        "animaux domestiques"
+      ],
+      "value": 3,
+      "verified": 5,
+      "status": "PASS"
+    },
+    "ability:history:cities:r1": {
+      "tests": [
+        "discrétion urbaine",
+        "commerce"
+      ],
+      "value": 3,
+      "verified": 5,
+      "status": "PASS"
+    },
+    "ability:history:deserts:r1": {
+      "tests": [
+        "discrétion désert",
+        "survie désert"
+      ],
+      "value": 3,
+      "verified": 5,
+      "status": "PASS"
+    },
+    "ability:history:forests:r1": {
+      "tests": [
+        "discrétion forêt",
+        "survie forêt"
+      ],
+      "value": 3,
+      "verified": 5,
+      "status": "PASS"
+    },
+    "ability:history:caves:r1": {
+      "tests": [
+        "discrétion souterrain",
+        "survie souterrain"
+      ],
+      "value": 3,
+      "verified": 5,
+      "status": "PASS"
+    },
+    "ability:history:marshes:r1": {
+      "tests": [
+        "discrétion marais",
+        "survie marais"
+      ],
+      "value": 3,
+      "verified": 5,
+      "status": "PASS"
+    },
+    "ability:history:mountains:r1": {
+      "tests": [
+        "discrétion montagne",
+        "survie montagne"
+      ],
+      "value": 3,
+      "verified": 5,
+      "status": "PASS"
+    },
+    "ability:history:plains:r1": {
+      "tests": [
+        "équitation",
+        "survie plaines"
+      ],
+      "value": 3,
+      "verified": 5,
+      "status": "PASS"
+    },
+    "ability:history:shores:r1": {
+      "tests": [
+        "natation",
+        "navigation"
+      ],
+      "value": 3,
+      "verified": 5,
+      "status": "PASS"
+    }
+  },
+  "contextSha256": "3cfa17fd97df3f25595b5d9c5fab9122d0ebfb00320b3b4f3678a4b75c339c50",
+  "abilities": {
+    "ability:history:campaigns:r2": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "skillBonus": 5
+          }
+        }
+      ],
+      "verified": 4,
+      "status": "PASS"
+    },
+    "ability:history:campaigns:r3": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "attackBonus": 1
+          }
+        }
+      ],
+      "verified": 3,
+      "status": "PASS"
+    },
+    "ability:history:campaigns:r4": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "extraTravelKm": 2,
+            "armorPenaltyDivisor": 2
+          }
+        }
+      ],
+      "verified": 2,
+      "status": "PASS"
+    },
+    "ability:history:campaigns:r5": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "extraDamage": "1d4°"
+          }
+        }
+      ],
+      "verified": 1,
+      "status": "PASS"
+    },
+    "ability:history:cities:r2": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "skillBonus": 3
+          }
+        },
+        {
+          "situation": 1,
+          "modifiers": {
+            "skillBonus": 3
+          }
+        }
+      ],
+      "verified": 8,
+      "status": "PASS"
+    },
+    "ability:history:cities:r3": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "ignoreCrowdSlowdown": true
+          }
+        },
+        {
+          "situation": 1,
+          "modifiers": {
+            "attackBonus": 2,
+            "defenseBonus": 2
+          }
+        }
+      ],
+      "verified": 6,
+      "status": "PASS"
+    },
+    "ability:history:cities:r4": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "skillBonus": 5
+          }
+        },
+        {
+          "situation": 1,
+          "modifiers": {
+            "skillBonus": 5
+          }
+        }
+      ],
+      "verified": 4,
+      "status": "PASS"
+    },
+    "ability:history:cities:r5": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "extraTemporaryDamage": "1d4°"
+          }
+        }
+      ],
+      "verified": 1,
+      "status": "PASS"
+    },
+    "ability:history:deserts:r2": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "perceptionDifficulty": 10
+          }
+        },
+        {
+          "situation": 1,
+          "modifiers": {
+            "perceptionDifficulty": 15
+          }
+        },
+        {
+          "situation": 2,
+          "modifiers": {
+            "perceptionDifficulty": 20
+          }
+        }
+      ],
+      "verified": 12,
+      "status": "PASS"
+    },
+    "ability:history:deserts:r3": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "damageReduction": 3
+          }
+        }
+      ],
+      "verified": 3,
+      "status": "PASS"
+    },
+    "ability:history:deserts:r4": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "automaticShelter": true
+          }
+        }
+      ],
+      "verified": 2,
+      "status": "PASS"
+    },
+    "ability:history:deserts:r5": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "extraDamage": "1d4°"
+          }
+        }
+      ],
+      "verified": 1,
+      "status": "PASS"
+    },
+    "ability:history:forests:r2": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "selfForage": true,
+            "forageThreshold": 10,
+            "forageInterval": 5
+          }
+        }
+      ],
+      "verified": 4,
+      "status": "PASS"
+    },
+    "ability:history:forests:r3": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "extraDamage": "1d4°"
+          }
+        }
+      ],
+      "verified": 3,
+      "status": "PASS"
+    },
+    "ability:history:forests:r4": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "normalTravelSpeed": true
+          }
+        },
+        {
+          "situation": 1,
+          "modifiers": {
+            "defenseBonus": 2
+          }
+        }
+      ],
+      "verified": 4,
+      "status": "PASS"
+    },
+    "ability:history:forests:r5": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "movementMultiplier": 0.5,
+            "ignoreClimbAndBalanceTests": true
+          }
+        }
+      ],
+      "verified": 1,
+      "status": "PASS"
+    },
+    "ability:history:caves:r2": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "directWayToSurface": true
+          }
+        },
+        {
+          "situation": 2,
+          "modifiers": {
+            "darkvisionMultiplier": 2
+          }
+        },
+        {
+          "situation": 1,
+          "modifiers": {
+            "dimLightAsDay": true
+          }
+        }
+      ],
+      "verified": 12,
+      "status": "PASS"
+    },
+    "ability:history:caves:r3": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "attackBonus": 2
+          }
+        }
+      ],
+      "verified": 3,
+      "status": "PASS"
+    },
+    "ability:history:caves:r4": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "ignoreUnseenMeleePenalty": true
+          }
+        },
+        {
+          "situation": 1,
+          "modifiers": {
+            "torchDamage": "1d6 + AGI"
+          }
+        },
+        {
+          "situation": 2,
+          "modifiers": {
+            "enemyMeleePenalty": -1
+          }
+        },
+        {
+          "situation": 3,
+          "modifiers": {
+            "enemyMeleePenalty": -2
+          }
+        }
+      ],
+      "verified": 8,
+      "status": "PASS"
+    },
+    "ability:history:caves:r5": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "extraDamage": "1d4°"
+          }
+        }
+      ],
+      "verified": 1,
+      "status": "PASS"
+    },
+    "ability:history:marshes:r2": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "skillBonus": 3
+          }
+        }
+      ],
+      "verified": 4,
+      "status": "PASS"
+    },
+    "ability:history:marshes:r3": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "effectiveFog": "Aucun brouillard"
+          }
+        },
+        {
+          "situation": 1,
+          "modifiers": {
+            "effectiveFog": "Brouillard léger"
+          }
+        },
+        {
+          "situation": 2,
+          "modifiers": {
+            "automaticEscape": true
+          }
+        }
+      ],
+      "verified": 9,
+      "status": "PASS"
+    },
+    "ability:history:marshes:r4": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "damageReduction": 3
+          }
+        }
+      ],
+      "verified": 2,
+      "status": "PASS"
+    },
+    "ability:history:marshes:r5": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "extraDamage": "1d4°"
+          }
+        }
+      ],
+      "verified": 1,
+      "status": "PASS"
+    },
+    "ability:history:mountains:r2": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "skillBonus": 3
+          }
+        },
+        {
+          "situation": 1,
+          "modifiers": {
+            "damageDivisor": 2
+          }
+        }
+      ],
+      "verified": 8,
+      "status": "PASS"
+    },
+    "ability:history:mountains:r3": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "damageReduction": 3
+          }
+        }
+      ],
+      "verified": 3,
+      "status": "PASS"
+    },
+    "ability:history:mountains:r4": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "attackBonus": 2,
+            "defenseBonus": 2
+          }
+        }
+      ],
+      "verified": 2,
+      "status": "PASS"
+    },
+    "ability:history:mountains:r5": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "defenseBonus": 2,
+            "extraDamage": "1d4°"
+          }
+        }
+      ],
+      "verified": 1,
+      "status": "PASS"
+    },
+    "ability:history:plains:r2": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "attackBonus": 1
+          }
+        },
+        {
+          "situation": 1,
+          "modifiers": {
+            "freeAction": true
+          }
+        }
+      ],
+      "verified": 8,
+      "status": "PASS"
+    },
+    "ability:history:plains:r3": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "skillBonus": 5
+          }
+        },
+        {
+          "situation": 1,
+          "modifiers": {
+            "rangeBonusMeters": 10
+          }
+        }
+      ],
+      "verified": 6,
+      "status": "PASS"
+    },
+    "ability:history:plains:r4": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "freeRangedAttack": true
+          }
+        }
+      ],
+      "verified": 2,
+      "status": "PASS"
+    },
+    "ability:history:plains:r5": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "extraDamage": "1d4°"
+          }
+        }
+      ],
+      "verified": 1,
+      "status": "PASS"
+    },
+    "ability:history:shores:r2": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "selfForage": true,
+            "forageThreshold": 10,
+            "forageInterval": 5
+          }
+        }
+      ],
+      "verified": 4,
+      "status": "PASS"
+    },
+    "ability:history:shores:r3": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "ignoreWaterCombatPenalty": true
+          }
+        }
+      ],
+      "verified": 3,
+      "status": "PASS"
+    },
+    "ability:history:shores:r4": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "direction": "Terre la plus proche"
+          }
+        },
+        {
+          "situation": 1,
+          "modifiers": {
+            "direction": "Étendue d’eau la plus proche"
+          }
+        }
+      ],
+      "verified": 4,
+      "status": "PASS"
+    },
+    "ability:history:shores:r5": {
+      "situations": [
+        {
+          "situation": 0,
+          "modifiers": {
+            "extraDamage": "1d4°"
+          }
+        }
+      ],
+      "verified": 1,
+      "status": "PASS"
+    }
+  },
+  "cases": 45,
+  "positive": 90,
+  "additionalSituations": 52,
+  "negative": 720,
+  "reopened": 45,
+  "matrix": {
+    "forgesort": {
+      "campaigns": 5,
+      "cities": 5,
+      "deserts": 5,
+      "forests": 5,
+      "caves": 5,
+      "marshes": 5,
+      "mountains": 5,
+      "plains": 5,
+      "shores": 5
+    }
+  },
+  "profile": "Forgesort",
+  "scope": "Forgesort pur N1, historiques et âge dans les configurations documentées ; choix, acquisition, situations et sauvegarde/reprise. Les matrices de peuples et les parcours au clic ont leurs preuves séparées."
+}

@@ -12,6 +12,7 @@ mutation('Missing mobile case cannot be hidden behind passed=80','arquebusier-80
 mutation('Missing age proof writes a partial report','arquebusier-pure-age-ranks.json',(_j,p)=>fs.unlinkSync(p));
 mutation('Changed runtime invalidates old certificates','pure-finalization-runtime.json',(j,p)=>{j.files['fiches-personnages/fiche/fiche.js']='stale';fs.writeFileSync(p,JSON.stringify(j));});
 mutation('Empty runtime snapshot cannot certify a profile','pure-finalization-runtime.json',(j,p)=>{j.files={};fs.writeFileSync(p,JSON.stringify(j));});
+mutation('Missing Forgesort runtime component cannot certify a current product','pure-finalization-runtime.json',(j,p)=>{delete j.files['fiches-personnages/fiche/forgesort.js'];fs.writeFileSync(p,JSON.stringify(j));});
 const barbarian=r=>r.profiles.find(p=>p.name==='Barbare');
 for(const [name,file,fn]of [
  ['A failed Barbare effect witness removes effect credit','barbare-effects-n1.json',j=>{j.rows[0].status='FAIL';}],
@@ -71,7 +72,7 @@ for(const[name,file,change]of [
  ['Ensorceleur missing mobile age removes completion','ensorceleur-ages-shard-1.json',j=>{j.cases.pop();}],
  ['Ensorceleur failed common Mage path reprise removes completion','mage-path-reopen.json',j=>{j.rows[0].status='FAIL';}]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(!sorcerer(r).completed,name);assert(sorcerer(r).percent<100,name);assert(arq(r).completed);assert(bard(r).completed);assert(druid(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
-const smith=r=>r.profiles.find(p=>p.name==='Forgesort');assert.equal(smith(base).passed,10,'Forgesort checkpoint has ten acquired criteria, no effect/PDF/click closure');assert(!smith(base).completed);
+const smith=r=>r.profiles.find(p=>p.name==='Forgesort');assert.equal(smith(base).passed,14,'Forgesort checkpoint has fourteen acquired criteria, no PDF/click closure');assert(!smith(base).completed);
 for(const[name,file,change,ids]of [
  ['Forgesort failed arithmetic removes R3 and derived credit','forgesort-source-oracle.json',j=>{j.status='FAIL';},['r3','derived']],
  ['Forgesort stale arithmetic removes credit','forgesort-source-oracle.json',j=>{j.indexSha256='stale';},['r3','derived']],
@@ -80,6 +81,22 @@ for(const[name,file,change,ids]of [
  ['Forgesort missing career equipment row removes credit','forgesort-equipment-source.json',j=>{j.rows.pop();},['gear']],
  ['Forgesort stale native equipment dependency removes credit','forgesort-equipment-source.json',j=>{j.inputs['forge-of-heroes/native-progression.js']='stale';},['gear']]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(ids.every(id=>smith(r).checks.find(c=>c.id===id).status!=='ACQUIS'),name);assert(!smith(r).completed,name);assert(sorcerer(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+for(const[name,file,change]of [
+ ['Forgesort failed staff effect removes all effect credits','forgesort-effects-n1.json',j=>{j.rows[0].status='FAIL';}],
+ ['Forgesort missing golem R3 removes all effect credits','forgesort-effects-n1.json',j=>{j.covered.splice(j.covered.indexOf('golem:3'),1);}],
+ ['Forgesort stale engine removes all effect credits','forgesort-effects-n1.json',j=>{j.inputs['forge-of-heroes/ENGINE/forgesort-combat.js']='stale';}],
+ ['Forgesort missing legacy record UI removes effect credits','forgesort-native-dom.json',j=>{j.cases.splice(j.cases.findIndex(r=>r.legacy===true),1);}],
+ ['Forgesort failed magical staff UI removes effect credits','forgesort-native-dom.json',j=>{j.cases.find(r=>r.steps.includes('equipped-magical-staff-INT-damage-and-magic-bonuses-once')).status='FAIL';}],
+ ['Forgesort missing actual R3 rune replay removes effect credits','forgesort-native-browser.json',j=>{j.cases.pop();}],
+ ['Forgesort stale installed console removes effect credits','forgesort-rune-browser.json',j=>{j.inputs['fiches-personnages/fiche/forgesort.js']='stale';}]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(smith(r).checks.filter(c=>['r1effects','r2effects','r3effects'].includes(c.id)).every(c=>c.status!=='ACQUIS'),name);assert(!smith(r).completed,name);assert(sorcerer(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+for(const[name,file,change]of [
+ ['Forgesort failed people/history cross removes history credit','forgesort-history-people-cross.json',j=>{j.counts.failed=1;}],
+ ['Forgesort stale origin engine removes history credit','forgesort-history-origins.json',j=>{j.contextSha256='stale';}],
+ ['Forgesort missing Courtisan gift witness removes history credit','forgesort-history-choices.json',j=>{j.courtierCases=74;}],
+ ['Forgesort missing native console after gift removes history credit','forgesort-history-choices-click.json',j=>{j.cases.find(r=>r.history==='courtier').steps=[];}],
+ ['Forgesort missing context replay removes history credit','forgesort-history-conditions-click.json',j=>{j.cases.pop();}]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(smith(r).checks.find(c=>c.id==='history').status!=='ACQUIS',name);assert(!smith(r).completed,name);assert(sorcerer(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 const context={};vm.runInNewContext(fs.readFileSync(root+'/centre-synchronisation/forge-n1/pure-finalization-view.js','utf8'),context);assert(context.FOHPureFinalizationView.valid(base));const falseHundred=JSON.parse(JSON.stringify(base));falseHundred.profiles.find(p=>!p.completed).percent=100;assert.equal(context.FOHPureFinalizationView.valid(falseHundred),false);cases.push({name:'Renderer rejects a forged 100% label',status:'PASS'});
 assert(arq(execute()).completed,'All original proof bytes restored');
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));

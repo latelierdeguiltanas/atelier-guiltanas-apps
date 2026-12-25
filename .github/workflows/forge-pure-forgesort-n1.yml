@@ -1,4 +1,4 @@
-name: Forge - Forgesort pur N1 calculs équipement et rune
+name: Forge - Forgesort pur N1 capacités et historiques
 on:
   workflow_dispatch:
   push:
@@ -9,6 +9,11 @@ on:
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort*.cjs'
       - 'fiches-personnages/fiche/fiche.js'
       - 'fiches-personnages/fiche/index.html'
+      - 'fiches-personnages/fiche/forgesort.js'
+      - 'fiches-personnages/fiche/profile-tools.js'
+      - 'forge-of-heroes/ENGINE/forgesort-combat.js'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_history*.cjs'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs'
 permissions:
   contents: read
 jobs:
@@ -29,13 +34,15 @@ jobs:
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_equipment_oracle.cjs
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_progress.cjs
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_scope.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_effects.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_dom.cjs
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_rune_dom.cjs
       - name: Rune consommée et sauvegarde sur Chromium mobile
         env:
           NODE_PATH: /tmp/forge-smith/node_modules
         run: |
           export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
-          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_rune_browser.cjs fiches-personnages/tests/forgesort-combat.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_native_browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_rune_browser.cjs fiches-personnages/tests/forgesort-combat.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -45,3 +52,33 @@ jobs:
             forge-of-heroes/QA/N1/forgesort-equipment-source.json
             forge-of-heroes/QA/N1/forgesort-change-scope.json
             forge-of-heroes/QA/N1/forgesort-rune-*.json
+            forge-of-heroes/QA/N1/forgesort-effects-n1.json
+            forge-of-heroes/QA/N1/forgesort-native-*.json
+  histories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FOH_HISTORY_PROFILE: Forgesort
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Origines, choix, professions et huit peuples
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_origins_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_choices_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_conditions_oracle.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs
+      - name: Sept créations réelles, reprise et fiche du Forgesort
+        run: |
+          npm install --prefix /tmp/forge-smith-history --no-package-lock playwright@1.55.0
+          export NODE_PATH=/tmp/forge-smith-history/node_modules
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_choices_click.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_history_conditions_click.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_forgesort_completion_checks.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forgesort-history-people-and-real-clicks
+          path: forge-of-heroes/QA/N1/forgesort-history-*.json

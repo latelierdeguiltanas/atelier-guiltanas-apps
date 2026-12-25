@@ -6,7 +6,7 @@ const style=document.createElement('style');style.textContent='#'+hostId+'{margi
 const rows=()=>c.paths.flatMap(p=>p.ranks.filter(a=>a.owned).map(a=>({...a,pathId:p.pathId,path:p.name}))).filter(a=>E.code(a));
 function field(k,rowIndex){const f=k==='concentrate'?['Concentration accrue : lancer en action limitée (L), coût réduit de2 PM','checkbox']:spec.fields[k];if(!f)throw Error('Missing presentation field '+k);const v=rowIndex===undefined?values[k]:ui.targets[rowIndex][k],a=rowIndex===undefined?' '+attr+'-value="'+k+'"':' '+attr+'-row="'+rowIndex+'" '+attr+'-cell="'+k+'"';let input;
  if(f[1]==='checkbox')input='<input type="checkbox"'+a+(v?' checked':'')+'>';
- else if(f[1]==='select')input='<select'+a+'>'+f.slice(2).map(([v2,t])=>'<option value="'+v2+'" '+(String(v??f[2][0])===v2?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>';
+ else if(f[1]==='select')input='<select'+a+'>'+f.slice(2).map(([v2,t])=>'<option value="'+esc(v2)+'" '+(String(v??f[2][0])===v2?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>';
  else if(f[1]==='weapon')input='<select'+a+'>'+E.weapons(c,bridge.getContext?.()||{}).map(w=>'<option value="'+esc(w.id)+'" '+(w.id===v?'selected':'')+'>'+esc(w.name||w.label)+'</option>').join('')+'</select>';
  else if(f[1]==='textarea')input='<textarea'+a+' maxlength="200">'+esc(v||'')+'</textarea>';
  else input='<input'+a+' type="'+f[1]+'" value="'+esc(v??'')+'" '+(f[1]==='number'?'step="any" inputmode="decimal"':'maxlength="100"')+'>';

@@ -1,9 +1,9 @@
 {
   "schema": "FOH_N1_FORGESORT_RUNE_DOM_V1",
-  "at": "2026-12-25T08:35:12.271Z",
+  "at": "2026-12-25T21:57:09.816Z",
   "status": "PASS",
   "source": "Supplied COF2 p101",
-  "scope": "Legal pure N1 Rune R2 creation, native sheet handlers, consumption, combat quota, new inscription, save/reopen, retained inventory/notes/mana, legacy spent/unspent records and unchanged higher-level record shape. Not a complete effects certificate.",
+  "scope": "Isolated legacy inline-handler regression using canonical N1 Rune R2 data, consumption, combat quota, retained inventory/notes/mana and spent/unspent records. The production N1 console is tested separately by forgesort-native-dom/browser; this isolated fixture is not its integration proof.",
   "rows": [
     {
       "name": "Inscription costs exactly2 PM",
@@ -41,7 +41,7 @@
   "inputs": {
     "forge-of-heroes/index.html": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
     "forge-of-heroes/native-progression.js": "a8ad18e2d46a66997001bce784118ca980f68ce6d8b7e553f9288e64c6f20ecf",
-    "fiches-personnages/fiche/fiche.js": "3f1efd416b2289c0045509956eba13e63865ae2a60b524d7066171b6cc68f84f",
-    "fiches-personnages/fiche/index.html": "c7e32bb5103a8ca8c36a1c9e1c3e0b953abbaf66c7d6441b13341ae4999687a5"
+    "fiches-personnages/fiche/fiche.js": "088a777c0e33a166ace6bb23a95ea1b1b746422f999cfd0d71a6204a34583af6",
+    "fiches-personnages/fiche/index.html": "d708c62df11240260e0ffa0e6c404f762ee4c559bfd887be440f4d9100c16453"
   }
 }

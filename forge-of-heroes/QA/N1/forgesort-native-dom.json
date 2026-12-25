@@ -1,0 +1,97 @@
+{
+  "schema": "FOH_N1_FORGESORT_NATIVE_DOM_V1",
+  "at": "2026-12-25T21:51:00.578Z",
+  "status": "PASS",
+  "scope": "Nine legal native N1 sheet scenarios, random identities, all five R3 paths, old spent rune migration, actual controls, costs, durations, delayed healing, quotas and save/reopen.",
+  "cases": [
+    {
+      "path": "artefacts",
+      "status": "PASS",
+      "steps": [
+        "all-three-owned-ranks-expose-real-controls",
+        "bag-limits-and-hourly-quota",
+        "temporary-object-removed-after-hour",
+        "save-reopen-notes-and-inventory"
+      ]
+    },
+    {
+      "path": "elixirs",
+      "status": "PASS",
+      "steps": [
+        "all-three-owned-ranks-expose-real-controls",
+        "stock-no-PM-and-delayed-heal",
+        "minute-healing-applied-once-after-reopen",
+        "save-reopen-notes-and-inventory"
+      ]
+    },
+    {
+      "path": "metal",
+      "status": "PASS",
+      "steps": [
+        "all-three-owned-ranks-expose-real-controls",
+        "concentration-and-conditional-defense",
+        "magnetism-expiry-after-reopen",
+        "save-reopen-notes-and-inventory"
+      ]
+    },
+    {
+      "path": "golem",
+      "status": "PASS",
+      "steps": [
+        "all-three-owned-ranks-expose-real-controls",
+        "golem-interception-and-round-quota",
+        "quota-survives-reopen-and-next-round",
+        "save-reopen-notes-and-inventory"
+      ]
+    },
+    {
+      "path": "runes",
+      "status": "PASS",
+      "steps": [
+        "all-three-owned-ranks-expose-real-controls",
+        "ward-consumption-and-daily-quota",
+        "daily-quota-survives-recast-after-reopen",
+        "save-reopen-notes-and-inventory"
+      ]
+    },
+    {
+      "path": "runes",
+      "legacy": false,
+      "status": "PASS",
+      "steps": [
+        "spent-power-not-rearmed-no-mana-refund"
+      ]
+    },
+    {
+      "path": "runes",
+      "legacy": true,
+      "status": "PASS",
+      "steps": [
+        "spent-power-not-rearmed-no-mana-refund"
+      ]
+    },
+    {
+      "path": "metal",
+      "status": "PASS",
+      "steps": [
+        "next-turn-removes-expired-fire"
+      ]
+    },
+    {
+      "path": "artefacts",
+      "status": "PASS",
+      "steps": [
+        "equipped-magical-staff-INT-damage-and-magic-bonuses-once"
+      ]
+    }
+  ],
+  "inputs": {
+    "forge-of-heroes/index.html": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
+    "forge-of-heroes/ENGINE/forgesort-combat.js": "8d81ae5d391a6e1ff19e7bd34fc2bf02acb5291c2158291a930f6f148f464c50",
+    "forge-of-heroes/ENGINE/spell-casting.js": "1d73bb38aaf676a2a5d57b9add42ffca5f448f4663c21e9b0e4f784df21b2075",
+    "fiches-personnages/fiche/profile-tools.js": "a67c50cbf9007b7181d82b289fcc12dae438240ac326ba922f8b0880f72d45cc",
+    "fiches-personnages/fiche/forgesort.js": "22d3777d4a2c745f091f8a9d89908dab9c02932128d81ea79f7a2e1873e25ace",
+    "fiches-personnages/fiche/fiche.js": "088a777c0e33a166ace6bb23a95ea1b1b746422f999cfd0d71a6204a34583af6",
+    "fiches-personnages/fiche/index.html": "d708c62df11240260e0ffa0e6c404f762ee4c559bfd887be440f4d9100c16453"
+  }
+}
