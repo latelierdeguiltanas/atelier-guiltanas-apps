@@ -1,4 +1,4 @@
-const CACHE='emploi-static-2026-12-25-01';
+const CACHE='emploi-static-2026-12-25-02';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 const ALLOWED=new Set(ASSETS.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));

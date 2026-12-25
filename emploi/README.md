@@ -33,3 +33,7 @@ Le manifeste et le service worker sont limités au dossier emploi/. Après une p
 ## Publication isolée
 
 Les fichiers ajoutés sont exclusivement sous emploi/. Aucun fichier ni réglage des applications existantes n’est modifié. La publication utilise le workflow Pages déjà présent.
+
+## Parcours simplifié
+
+L’accueil propose une prochaine étape et une capture d’idées. La navigation quotidienne comporte seulement Mon cap, Mes formations et Mes dossiers. Les formations prioritaires portent sur l’usage de l’IA et la vente, sans objectif de programmation. Les suivis détaillés et données existantes restent disponibles dans Mes dossiers.
