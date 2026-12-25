@@ -1,0 +1,35 @@
+# Espace Emploi
+
+Espace professionnel : suivi de reconversion, formations, Atelier et emploi salarié.
+
+## Accès
+
+https://latelierdeguiltanas.github.io/atelier-guiltanas-apps/emploi/
+
+## Outils
+
+- Capture des idées et trois priorités actives au maximum.
+- Formations, programmes, coûts, accords et pièces justificatives.
+- Réalisations et inventaire d’expériences pour préparer des CV ciblés.
+- Versions des CV, lettres de motivation, offres et candidatures.
+- Revenus réels et hypothèses distingués : emploi / reclassement et Atelier.
+- Annuaire de ressources et examen des exigences d’un poste.
+
+## Première utilisation
+
+1. Ouvrir le lien et créer son espace local avec un mot de passe.
+2. Charger le plan de départ depuis le tableau de bord.
+3. Restaurer une sauvegarde personnelle si elle existe, ou compléter son inventaire.
+4. Exporter régulièrement l’espace chiffré depuis Sauvegarde.
+
+Le contenu personnel est chiffré sur cet appareil. Le mot de passe ne peut pas être récupéré. Une sauvegarde chiffrée permet de transférer le dossier vers un autre navigateur ou appareil. Aucune synchronisation distante n’est activée par défaut. Les connexions optionnelles exigent un service dédié configuré.
+
+Le code de l’outil est public ; il ne contient ni CV, ni coordonnées, ni dossier de reclassement, ni revenus personnels. Ne jamais déposer de sauvegardes ou documents personnels dans ce dossier GitHub.
+
+## Installation et hors connexion
+
+Le manifeste et le service worker sont limités au dossier emploi/. Après une première visite en ligne, l’interface peut être ouverte hors connexion. Les ressources et sites externes restent accessibles uniquement en ligne. L’installation sur l’écran d’accueil dépend du navigateur.
+
+## Publication isolée
+
+Les fichiers ajoutés sont exclusivement sous emploi/. Aucun fichier ni réglage des applications existantes n’est modifié. La publication utilise le workflow Pages déjà présent.
