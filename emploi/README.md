@@ -40,4 +40,8 @@ L’accueil propose une prochaine étape et une capture d’idées. La navigatio
 
 ## Formations vérifiées le 26 décembre 2026
 
-Six formations concrètes sont documentées dans formations.json et intégrées à l’interface hors connexion. Les tarifs gardent leur qualification HT, hors TVA ou non précisée par l’organisme. Les certifications RS sont distinguées des attestations. Les divergences entre une page commerciale et France compétences sont signalées ; aucune session ou prise en charge n’est présumée. Les statuts et notes personnels antérieurs sont conservés sans écrasement par les nouvelles données du catalogue.
+Dix formations concrètes sont documentées dans formations.json et intégrées à l’interface hors connexion. Les tarifs gardent leur qualification HT, hors TVA ou non précisée par l’organisme. Les certifications RS sont distinguées des attestations. Les divergences entre une page commerciale et France compétences sont signalées ; aucune session ou prise en charge n’est présumée. Les statuts et notes personnels antérieurs sont conservés sans écrasement par les nouvelles données du catalogue.
+
+## Modalités et 3D
+
+Sélection à distance ou en présentiel Aix–Pertuis ; Formaltic identifié à Aix-les-Milles. Modélisation Fusion, Blender et impression FDM distinguées. Filtre 3D et FDM et filtre présentiel à Aix. Aucun lieu à Pertuis ni financement présumé. Les licences commerciales et les heures pratiques sur machine restent à confirmer au devis.
