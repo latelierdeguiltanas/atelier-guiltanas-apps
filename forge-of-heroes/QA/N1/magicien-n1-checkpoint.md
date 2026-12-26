@@ -1,6 +1,6 @@
-# Magicien pur N1 — 15/16 critères acquis (93,8 %)
+# Magicien pur N1 — 16/16 critères acquis (100 % du périmètre N1)
 
-Le suivi calculé faisant foi est `centre-synchronisation/forge-n1/pure-finalization.json`. Calculs, acquisitions R1–3, équipement, historiques et42 créations mobiles sont acquis. Les trois critères d’effets sont acquis ; le PDF officiel reste ouvert. Les huit recettes précédentes sont conservées ; les passages de niveau et les prestiges restent séparés.
+Le suivi calculé faisant foi est `centre-synchronisation/forge-n1/pure-finalization.json`. Calculs, acquisitions R1–3, équipement, historiques et42 créations mobiles sont acquis. Les trois critères d’effets et le PDF officiel sont acquis. Les huit recettes précédentes sont conservées ; les passages de niveau et les prestiges restent séparés.
 
 ## Calculs et équipement
 
@@ -26,6 +26,10 @@ La correction commune de validation reconstruit exactement la source précédent
 - Mise à jour v70 `20261226-magicien-effects-1` : deux anciens modes d’installation et18 témoins de profils créés ensuite. La fiche du Magicien installée ouvre explicitement ses contrôles. Bibliothèque, ressources et préparation de niveau sont conservées.
 - Les recettes mécaniques et fiches des profils déjà clos ont été rejouées quand leurs dépendances de fiche ont changé. Leurs anciens rapports ne sont pas rebaptisés comme de nouvelles exécutions. Les cinq fichiers communs antérieurs se reconstruisent exactement lorsqu’on retire les ajouts gardés et le changement de version.
 
-## Encore ouvert
+## PDF officiel validé
 
-Le PDF officiel du Magicien doit encore recevoir ses propres preuves : résumés, choix imprimés, inspection des champs et de leurs apparences sur le modèle fourni, annexes et téléchargements réels. Aucun100% du Magicien n’est déclaré avant cette dernière recette. Les niveaux supérieurs, hybrides et prestiges restent séparés.
+Le modèle officiel fourni a produit 22 PDF privés : cinq voies R1–R3 dans les deux exporteurs et douze configurations Érudit/Courtisan. Les titres, cases d’acquisition, valeurs dérivées, textes intégraux en annexe et choix persistants sont vérifiés. L’audit indépendant contrôle 3 432 apparences de champs ; six vues rendues ont été inspectées. Quatre téléchargements ont été effectués réellement après import du modèle, en 393 et 1280 pixels.
+
+Sept résumés explicites corrigent les omissions de durée, action, cible, immunité, non-cumul, réduction de coût et incompatibilité : Arc de feu, Lévitation et les cinq rangs 3. La suppression de ce seul bloc restitue exactement les deux sources précédentes ; les preuves antérieures des calculs et des parcours sont conservées sous ce contrôle précis, sans réétiquetage comme nouvelles exécutions. La navigation commune est rejouée sur les quatorze dimensions.
+
+Le Magicien est clos dans les seize critères documentés de création N1. Cela ne certifie pas les niveaux suivants, les hybrides ni toutes les interactions raciales. Le prochain profil est le Moine. Suivi global : 179/224 critères (79,9 %), neuf profils clos sur quatorze.

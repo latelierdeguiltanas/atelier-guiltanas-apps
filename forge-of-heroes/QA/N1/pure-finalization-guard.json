@@ -1,6 +1,6 @@
 {
   "schema": "FOH_N1_FINALIZATION_GUARD_V1",
-  "at": "2026-12-26T19:52:08.047Z",
+  "at": "2026-12-26T21:18:49.269Z",
   "status": "PASS",
   "cases": [
     {
@@ -489,6 +489,30 @@
     },
     {
       "name": "Wizard missing installed update witness removes spell-effect criteria",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard missing PDF path removes PDF credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard stale PDF exporter removes PDF credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard failed history PDF removes PDF credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard missing widget appearance removes PDF credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard mismatched visual PDF removes PDF credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard missing actual download removes PDF credit",
       "status": "PASS"
     }
   ]

@@ -92,6 +92,7 @@ const profiles=T.classes.filter(c=>c.id.endsWith(':cof2-lb-2024')).sort((a,b)=>o
 
  }
  if(slug==='magicien'){
+ if(require('./n1_magicien_pdf_checks.cjs').pdf)mark('pdf','22 PDF sur le modèle officiel : cinq voies R1–R3 et choix historiques, deux exporteurs, 3432 apparences de champs, inspection visuelle et quatre téléchargements réels mobile/ordinateur.','QA/N1/magicien-official-pdf.json');
  const proof=require('./n1_magicien_progress.cjs');
  if(concentrationCurrent&&require('./n1_magicien_effect_checks.cjs').effects)for(const id of ['r1effects','r2effects','r3effects'])mark(id,'Quinze sorts natifs : 29 contrôles mécaniques, cinq voies R1–R3 jouées dans dix fiches mobiles anciennes/nouvelles, DEF/INIT en direct, PM/durées/cibles et sauvegarde ; vingt témoins de mise à jour des installations en v70.','QA/N1/magicien-effects-n1.json');
  if(proof.arithmetic){mark('r3','Quinze capacités accessibles : vingt paires ordonnées, deux choix du bonus de mage et Tour de magie R3 contrôlés.','QA/N1/magicien-source-oracle.json');mark('derived','2460 situations indépendantes : 660 créations, 1800 refus d’armure attendus ; PV/DEF/INIT/PC/PM/DR, magie, âges et sauvegarde/reprise. Familier absent et Armure de mana inactive : leurs bonus conditionnels ne sont pas ajoutés par défaut.','QA/N1/magicien-source-oracle.json');}

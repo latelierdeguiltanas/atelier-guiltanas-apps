@@ -1,12 +1,12 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-26T19:57:24.289Z",
-  "sourceCommit": "f2aba48b80f11515c497a5eb8b4684ce90c2c775",
-  "indexSha256": "2cb2c7765095675640f72b5412dfdbe81e91516226e9a51c38feca907c9422ac",
+  "generatedAt": "2026-12-26T21:19:00.470Z",
+  "sourceCommit": null,
+  "indexSha256": "f2b40475355009949e0591d0870567d9330fad1d2ddd3ed1c5189235f8f810dd",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
     "beforeSha256": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
-    "afterSha256": "2cb2c7765095675640f72b5412dfdbe81e91516226e9a51c38feca907c9422ac",
+    "afterSha256": "f2b40475355009949e0591d0870567d9330fad1d2ddd3ed1c5189235f8f810dd",
     "changed": "Reject extra mastery choices for profiles without that entitlement before inspecting its optional limits. Ordinary creation and exporter code exactly reconstruct the prior source. Mobile navigation places the same live-hero button between Back and Next in normal flow; no fixed control can cover navigation. Pure Warrior PDF summaries and stored choices are explicit; the shared exporter is exactly restored when those isolated additions are removed. UI lists selected pure-profile R1 choices independently of invalid starting gear; acquired ranks and final equipment validation remain unchanged. Resilient now emits its rank bonus against stunned/weakened in canonical creation and exports. Warrior powder mastery excluded (COF2 p187). Its Specialisation uses the same canonical preferred-category and thrown-dagger test as attack and critical; fixes lance-pierre/couteaux-de-lancer substring matches and missing thrown dagger damage. Applies to any owner of that Warrior ability, including grants. Other class rules and PDF exporter unchanged. Native sheet repairs canonical legacy Warrior preference/powder records at load, preserving actor identity and all play data. Old common Warrior matrices use swords/dagger/shield with swords preference; fresh equipment witnesses cover changed cases.",
     "preservedProfiles": "Profils non affectés par chaque étape exacte ; témoins antérieurs conservés, pas réétiquetés comme nouvelles exécutions."
   },
@@ -14,15 +14,15 @@
   "interpretation": "Le pourcentage indique les critères documentés acquis, jamais une probabilité d’absence de bug. Un profil n’est terminé que lorsque ses seize critères sont acquis sur le produit contrôlé.",
   "summary": {
     "profiles": 14,
-    "completed": 8,
-    "completionPercent": 57.1,
-    "criteriaPassed": 178,
+    "completed": 9,
+    "completionPercent": 64.3,
+    "criteriaPassed": 179,
     "criteriaTotal": 224,
-    "criteriaPercent": 79.5
+    "criteriaPercent": 79.9
   },
   "activeProfile": {
-    "id": "class:magicien:cof2-lb-2024",
-    "name": "Magicien"
+    "id": "class:moine:cof2-lb-2024",
+    "name": "Moine"
   },
   "profiles": [
     {
@@ -1153,8 +1153,9 @@
         {
           "id": "pdf",
           "name": "PDF officiel et annexes",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "22 PDF sur le modèle officiel : cinq voies R1–R3 et choix historiques, deux exporteurs, 3432 apparences de champs, inspection visuelle et quatre téléchargements réels mobile/ordinateur.",
+          "evidence": "QA/N1/magicien-official-pdf.json"
         },
         {
           "id": "click",
@@ -1164,17 +1165,17 @@
           "evidence": "QA/N1/magicien-10-real-mobile-pairs.json"
         }
       ],
-      "passed": 15,
+      "passed": 16,
       "total": 16,
-      "percent": 93.8,
-      "completed": false,
+      "percent": 100,
+      "completed": true,
       "matrix": {
         "passed": 400,
         "saved": 400,
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-magicien.json"
       },
-      "status": "EN_COURS"
+      "status": "TERMINE"
     },
     {
       "id": "class:moine:cof2-lb-2024",
@@ -1294,7 +1295,7 @@
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-moine.json"
       },
-      "status": "EN_ATTENTE"
+      "status": "EN_COURS"
     },
     {
       "id": "class:pretre:cof2-lb-2024",

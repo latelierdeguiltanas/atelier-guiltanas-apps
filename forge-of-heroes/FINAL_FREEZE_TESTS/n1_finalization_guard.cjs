@@ -141,8 +141,8 @@ const context={};vm.runInNewContext(fs.readFileSync(root+'/centre-synchronisatio
 assert(arq(execute()).completed,'All original proof bytes restored');
 
 const mage=r=>r.profiles.find(p=>p.name==='Magicien');
-assert.equal(mage(base).passed,15,'The fifteen independently completed Wizard criteria must pass before testing exclusions');
-assert.equal(mage(base).completed,false,'Creation and acquisitions alone do not close spell effects and official PDF');
+assert.equal(mage(base).passed,16,'All sixteen Wizard criteria must pass before testing exclusions');
+assert.equal(mage(base).completed,true,'Independent effects and official PDF proofs close the Wizard');
 for(const[name,file,change,ids]of [
  ['Wizard failed arithmetic removes R3/derived','magicien-source-oracle.json',j=>{j.status='FAIL';},['r3','derived']],
  ['Wizard missing acquisition removes R3/derived','magicien-source-oracle.json',j=>{j.covered.pop();},['r3','derived']],
@@ -163,4 +163,12 @@ for(const[name,file,change]of [
  ['Wizard stale installed update removes spell-effect criteria','magicien-installed-update.json',j=>{j.version='old';}],
  ['Wizard missing installed update witness removes spell-effect criteria','magicien-installed-update.json',j=>{j.results.pop();}]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ['r1effects','r2effects','r3effects'])assert(mage(r).checks.find(c=>c.id===id).status!=='ACQUIS',name);assert(r.profiles.filter(p=>p.completed).length===8);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+for(const[name,file,change]of [
+ ['Wizard missing PDF path removes PDF credit','magicien-official-pdf.json',j=>{j.exports.pop();}],
+ ['Wizard stale PDF exporter removes PDF credit','magicien-official-pdf.json',j=>{j.sharedExporterSha256='stale';}],
+ ['Wizard failed history PDF removes PDF credit','magicien-history-choices-pdf.json',j=>{j.exports[0].status='FAIL';}],
+ ['Wizard missing widget appearance removes PDF credit','magicien-pdf-widget-audit.json',j=>{j.widgets--;}],
+ ['Wizard mismatched visual PDF removes PDF credit','magicien-pdf-visual.json',j=>{j.pdfHashes[0]='stale';}],
+ ['Wizard missing actual download removes PDF credit','magicien-official-template-real-click.json',j=>{j.downloads=2;}]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert.notEqual(mage(r).checks.find(c=>c.id==='pdf').status,'ACQUIS',name);assert(!mage(r).completed,name);assert.equal(r.profiles.filter(p=>p.completed).length,8);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));

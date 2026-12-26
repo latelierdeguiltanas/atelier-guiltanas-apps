@@ -82,6 +82,8 @@ jobs:
       - run: npm install --prefix /tmp/forge-wizard-effects --no-package-lock playwright@1.55.0 jsdom@26
       - name: Périmètre exact et quinze sorts R1–R3
         run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_magicien_pdf_scope.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_magicien_pdf_checks.cjs
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_magicien_scope.cjs
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_magicien_effects.cjs
           node fiches-personnages/tests/updates.cjs
