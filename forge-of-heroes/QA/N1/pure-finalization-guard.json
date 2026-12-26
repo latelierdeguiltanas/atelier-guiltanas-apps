@@ -1,6 +1,6 @@
 {
   "schema": "FOH_N1_FINALIZATION_GUARD_V1",
-  "at": "2026-12-26T08:48:03.389Z",
+  "at": "2026-12-26T13:47:26.259Z",
   "status": "PASS",
   "cases": [
     {
@@ -429,6 +429,38 @@
     },
     {
       "name": "Renderer rejects a forged 100% label",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard failed arithmetic removes R3/derived",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard missing acquisition removes R3/derived",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard stale source removes R3/derived",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard failed equipment removes gear",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard illegal extra mastery removes gear",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard missing shared malformed-choice witness removes gear",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard failed history choice removes history",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard missing people-age creation removes click",
       "status": "PASS"
     }
   ]

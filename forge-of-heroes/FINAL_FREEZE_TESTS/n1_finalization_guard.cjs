@@ -139,4 +139,18 @@ mutation('Missing Warrior repair runtime component blocks a current product','pu
 for(const[name,change]of [['Failed common navigation reopens all completed click recipes',j=>{j.status='FAIL';}],['Missing viewport reopens all completed click recipes',j=>{j.rows.pop();}],['Stale navigation source reopens all completed click recipes',j=>{j.indexSha256='stale';}]]){const p=qa+'/mobile-navigation.json',bytes=fs.readFileSync(p);try{const j=JSON.parse(bytes);change(j);fs.writeFileSync(p,JSON.stringify(j));const result=execute();for(const profile of base.profiles.filter(p=>p.completed)){const now=result.profiles.find(p=>p.id===profile.id);assert(!now.completed,name);assert.notEqual(now.checks.find(c=>c.id==='click').status,'ACQUIS',name);}cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,bytes);}}
 const context={};vm.runInNewContext(fs.readFileSync(root+'/centre-synchronisation/forge-n1/pure-finalization-view.js','utf8'),context);assert(context.FOHPureFinalizationView.valid(base));const falseHundred=JSON.parse(JSON.stringify(base));falseHundred.profiles.find(p=>!p.completed).percent=100;assert.equal(context.FOHPureFinalizationView.valid(falseHundred),false);cases.push({name:'Renderer rejects a forged 100% label',status:'PASS'});
 assert(arq(execute()).completed,'All original proof bytes restored');
+
+const mage=r=>r.profiles.find(p=>p.name==='Magicien');
+assert.equal(mage(base).passed,12,'The twelve independently completed Wizard criteria must pass before testing exclusions');
+assert.equal(mage(base).completed,false,'Creation and acquisitions alone do not close spell effects and official PDF');
+for(const[name,file,change,ids]of [
+ ['Wizard failed arithmetic removes R3/derived','magicien-source-oracle.json',j=>{j.status='FAIL';},['r3','derived']],
+ ['Wizard missing acquisition removes R3/derived','magicien-source-oracle.json',j=>{j.covered.pop();},['r3','derived']],
+ ['Wizard stale source removes R3/derived','magicien-source-oracle.json',j=>{j.indexSha256='stale';},['r3','derived']],
+ ['Wizard failed equipment removes gear','magicien-equipment-source.json',j=>{j.rows.find(r=>r.tag==='weapon:dagger').status='FAIL';},['gear']],
+ ['Wizard illegal extra mastery removes gear','magicien-equipment-source.json',j=>{j.rows.find(r=>r.tag==='unauthorized-extra|weapon:long-sword').status='FAIL';},['gear']],
+ ['Wizard missing shared malformed-choice witness removes gear','extra-mastery-guard.json',j=>{j.rows.pop();},['gear']],
+ ['Wizard failed history choice removes history','magicien-history-choices.json',j=>{j.failed=1;},['history']],
+ ['Wizard missing people-age creation removes click','magicien-ages-shard-0.json',j=>{j.cases.pop();},['click']]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ids)assert(mage(r).checks.find(c=>c.id===id).status!=='ACQUIS',name);assert(r.profiles.filter(p=>p.completed).length===8,'Previous closures remain completed');cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));
