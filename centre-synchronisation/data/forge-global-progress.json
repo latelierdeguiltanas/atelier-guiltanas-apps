@@ -1,10 +1,10 @@
 {
   "schema": "FOH_GLOBAL_CERTIFICATION_V1",
-  "generatedAt": "2026-12-26T08:59:01.559Z",
+  "generatedAt": "2026-12-26T13:55:10.225Z",
   "sourceProduct": "forge-of-heroes/index.html",
   "source": {
-    "indexSha256": "41b65da53f19ba07e87388748ad67bb6a524e2e757c050048dc42f5abe68ec05",
-    "engineSha256": "c80ab9e00132bea8a59fbef0fc6695369719ea2d05c316a701d631fab41253db",
+    "indexSha256": "2cb2c7765095675640f72b5412dfdbe81e91516226e9a51c38feca907c9422ac",
+    "engineSha256": "8a67bb651d0df71ed91cb044c6cb6a73d38f310a2a5fc22fbfb8f6a0f994c2b1",
     "databaseSha256": "cd717188c71003744e80438dd9333c4db0bc871d2a30c6249f64523fffa69472",
     "focusSha256": "79bee1e8b4ce222cd2847d49ea7f56d8a22d8f667a1db04e4635a9fb594f9f2d",
     "focusAt": "2026-11-14T19:11:33.002Z"
@@ -28,6 +28,13 @@
       "status": "SOURCE_PERIMEE",
       "description": "Les 14 profils ont le même poids. Chaque profil contribue selon la part de ses critères N1 validés dans le registre.",
       "source": "forge-n1/focus.json",
+      "targetedProof": {
+        "label": "Familles de régression N1",
+        "passed": 37,
+        "total": 37,
+        "evidence": "forge-of-heroes/QA/N1/regressions.json",
+        "limitations": "Contrôles ciblés N1 sur index courant ; ne prouvent pas tous les effets R3/historiques ni 14/14 profils à 100 %."
+      },
       "percent": 0,
       "complete": false
     },
