@@ -1,0 +1,88 @@
+{
+  "indexSha256": "1d5d425e033b2f6b7d3eabac4bdb08afb526989c31f60b2f29f9c39e3d05c320",
+  "schema": "FOH_N1_ARQ_HISTORY_CONDITIONS_REAL_CLICK",
+  "at": "2026-12-25T23:37:23.796Z",
+  "scope": "Guerrier pur N1, historiques et âge dans les configurations documentées ; choix, acquisition, situations et sauvegarde/reprise. Les matrices de peuples et les parcours au clic ont leurs preuves séparées.",
+  "cases": [
+    {
+      "variant": "Guerrier",
+      "history": "courtier",
+      "rank": 3,
+      "name": "QA Situations Guerrier Courtisan R3",
+      "status": "PASS",
+      "steps": [
+        "choices-fit-mobile-viewport",
+        "one-profile-path-and-two-histories",
+        "sheet",
+        "save-reopen",
+        "profession-positive-negative",
+        "origin-positive-negative-ability:history:mountains:r2",
+        "origin-positive-negative-ability:history:mountains:r3",
+        "context-positive-negative-community",
+        "context-positive-negative-courtier_secrets",
+        "context-positive-negative-courtier_details",
+        "canonical-conditions-after-reopen"
+      ]
+    },
+    {
+      "variant": "Guerrier",
+      "history": "scholar",
+      "rank": 3,
+      "name": "QA Situations Guerrier Érudit R3",
+      "status": "PASS",
+      "steps": [
+        "choices-fit-mobile-viewport",
+        "one-profile-path-and-two-histories",
+        "sheet",
+        "save-reopen",
+        "profession-positive-negative",
+        "origin-positive-negative-ability:history:mountains:r2",
+        "origin-positive-negative-ability:history:mountains:r3",
+        "context-positive-negative-community",
+        "context-positive-negative-scholar_persuasion",
+        "canonical-conditions-after-reopen"
+      ]
+    },
+    {
+      "variant": "Guerrier",
+      "history": "expert",
+      "rank": 2,
+      "name": "QA Situations Guerrier Expert R2",
+      "status": "PASS",
+      "steps": [
+        "choices-fit-mobile-viewport",
+        "one-profile-path-and-two-histories",
+        "sheet",
+        "save-reopen",
+        "profession-positive-negative",
+        "origin-positive-negative-ability:history:mountains:r2",
+        "origin-positive-negative-ability:history:mountains:r3",
+        "origin-positive-negative-ability:history:mountains:r4",
+        "context-positive-negative-community",
+        "context-positive-negative-expert_work",
+        "canonical-conditions-after-reopen"
+      ]
+    },
+    {
+      "variant": "Guerrier",
+      "history": "wealthy",
+      "rank": 5,
+      "name": "QA Situations Guerrier Fortuné R5",
+      "status": "PASS",
+      "steps": [
+        "choices-fit-mobile-viewport",
+        "one-profile-path-and-two-histories",
+        "sheet",
+        "save-reopen",
+        "weekly-justice-difficulty-verified",
+        "profession-positive-negative",
+        "context-positive-negative-community",
+        "canonical-conditions-after-reopen"
+      ]
+    }
+  ],
+  "status": "PASS",
+  "passed": 4,
+  "failed": 0,
+  "profile": "Guerrier"
+}

@@ -106,8 +106,21 @@ for(const[name,file,change]of [
  ['Forgesort missing people/age witness removes completion','forgesort-ages-shard-2.json',j=>{j.cases.pop();}],
  ['Forgesort stale common Mage path proof removes completion','mage-path-reopen.json',j=>{j.indexSha256='stale';}]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert(!smith(r).completed,name);assert(smith(r).percent<100,name);assert(arq(r).completed);assert(barbarian(r).completed);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
-const warrior=r=>r.profiles.find(p=>p.name==='Guerrier');assert.equal(warrior(base).passed,13,'Warrior checkpoint has thirteen criteria and remains open');assert(!warrior(base).completed);
+const warrior=r=>r.profiles.find(p=>p.name==='Guerrier');assert.equal(warrior(base).passed,16,'Warrior closes only with all sixteen gates');assert(warrior(base).completed);
 for(const[name,file,change,ids]of [
+ ['Warrior failed PDF removes PDF gate','guerrier-official-pdf.json',j=>{j.status='FAIL';},['pdf']],
+ ['Warrior missing PDF widget removes PDF gate','guerrier-pdf-widget-audit.json',j=>{j.rows.pop();},['pdf']],
+ ['Warrior stale visual PDF hash removes PDF gate','guerrier-pdf-visual.json',j=>{j.pdfHashes[0]='stale';},['pdf']],
+ ['Warrior missing actual download removes PDF gate','guerrier-official-template-real-click.json',j=>{j.downloads=2;},['pdf']],
+ ['Warrior missing mobile pair removes click gate','guerrier-10-real-mobile-pairs.json',j=>{j.cases.pop();},['click']],
+ ['Warrior missing halfelin age case removes click gate','guerrier-ages-shard-0.json',j=>{j.cases.pop();},['click']],
+ ['Warrior missing old broken draft proof removes click gate','guerrier-existing-halfelin-draft.json',j=>{j.cases[0].steps=[];},['click']],
+ ['Warrior wrong resource in age witness removes click gate','guerrier-ages-shard-1.json',j=>{j.cases.find(c=>c.resource).resource='wrong';},['click']],
+ ['Warrior missing people/history case removes history','guerrier-history-people-cross.json',j=>{j.counts.passed--;},['history']],
+ ['Warrior stale origins removes history','guerrier-history-origins.json',j=>{j.indexSha256='stale';},['history']],
+ ['Warrior missing professional refusal removes history','guerrier-history-professions.json',j=>{j.refusals--;},['history']],
+ ['Warrior missing gift native console removes history','guerrier-history-choices-click.json',j=>{j.cases.find(c=>c.history==='courtier').steps=[];},['history']],
+ ['Warrior missing weekly justice UI removes history','guerrier-history-conditions-click.json',j=>{j.cases.find(c=>c.history==='wealthy').steps=[];},['history']],
  ['Warrior failed effects remove all effect gates','guerrier-effects-n1.json',j=>{j.status='FAIL';},['r1effects','r2effects','r3effects']],
  ['Warrior missing Resilient source case removes effects','guerrier-effects-n1.json',j=>{j.covered.splice(j.covered.indexOf('resistance:2'),1);},['r1effects','r2effects','r3effects']],
  ['Warrior stale combat metadata removes effects','guerrier-effects-n1.json',j=>{j.inputs['forge-of-heroes/ENGINE/guerrier-source-repair.js']='stale';},['r1effects','r2effects','r3effects']],

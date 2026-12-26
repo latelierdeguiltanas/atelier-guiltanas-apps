@@ -1,28 +1,28 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-25T23:35:08.434Z",
-  "sourceCommit": "c1c78a2708defcbf53b3d6486f9392b434394d6d",
-  "indexSha256": "1d5d425e033b2f6b7d3eabac4bdb08afb526989c31f60b2f29f9c39e3d05c320",
+  "generatedAt": "2026-12-25T23:55:54.991Z",
+  "sourceCommit": null,
+  "indexSha256": "f05aa29c763204458baa973bf68b75d9902f67d7410983a19a0f3d5a494e5365",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
     "beforeSha256": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
-    "afterSha256": "1d5d425e033b2f6b7d3eabac4bdb08afb526989c31f60b2f29f9c39e3d05c320",
-    "changed": "Resilient now emits its rank bonus against stunned/weakened in canonical creation and exports. Warrior powder mastery excluded (COF2 p187). Its Specialisation uses the same canonical preferred-category and thrown-dagger test as attack and critical; fixes lance-pierre/couteaux-de-lancer substring matches and missing thrown dagger damage. Applies to any owner of that Warrior ability, including grants. Other class rules and PDF exporter unchanged. Native sheet repairs canonical legacy Warrior preference/powder records at load, preserving actor identity and all play data. Old common Warrior matrices use swords/dagger/shield with swords preference; fresh equipment witnesses cover changed cases.",
+    "afterSha256": "f05aa29c763204458baa973bf68b75d9902f67d7410983a19a0f3d5a494e5365",
+    "changed": "Pure Warrior PDF summaries and stored choices are explicit; the shared exporter is exactly restored when those isolated additions are removed. UI lists selected pure-profile R1 choices independently of invalid starting gear; acquired ranks and final equipment validation remain unchanged. Resilient now emits its rank bonus against stunned/weakened in canonical creation and exports. Warrior powder mastery excluded (COF2 p187). Its Specialisation uses the same canonical preferred-category and thrown-dagger test as attack and critical; fixes lance-pierre/couteaux-de-lancer substring matches and missing thrown dagger damage. Applies to any owner of that Warrior ability, including grants. Other class rules and PDF exporter unchanged. Native sheet repairs canonical legacy Warrior preference/powder records at load, preserving actor identity and all play data. Old common Warrior matrices use swords/dagger/shield with swords preference; fresh equipment witnesses cover changed cases.",
     "preservedProfiles": "Profils non affectés par chaque étape exacte ; témoins antérieurs conservés, pas réétiquetés comme nouvelles exécutions."
   },
   "scope": "Recette de finalisation N1 des quatorze profils purs du Livre de base, seize critères par profil. La clôture d’un profil ne clôt pas les voies de peuple, les hybrides, extensions ou prestiges. Les passages de niveau sont suivis séparément.",
   "interpretation": "Le pourcentage indique les critères documentés acquis, jamais une probabilité d’absence de bug. Un profil n’est terminé que lorsque ses seize critères sont acquis sur le produit contrôlé.",
   "summary": {
     "profiles": 14,
-    "completed": 7,
-    "completionPercent": 50,
-    "criteriaPassed": 167,
+    "completed": 8,
+    "completionPercent": 57.1,
+    "criteriaPassed": 170,
     "criteriaTotal": 224,
-    "criteriaPercent": 74.6
+    "criteriaPercent": 75.9
   },
   "activeProfile": {
-    "id": "class:guerrier:cof2-lb-2024",
-    "name": "Guerrier"
+    "id": "class:magicien:cof2-lb-2024",
+    "name": "Magicien"
   },
   "profiles": [
     {
@@ -1010,8 +1010,9 @@
         {
           "id": "history",
           "name": "Historiques, choix et effets",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "17 historiques aux huit peuples : 1152 situations (1120 créations, 32 interdictions officielles), 75 dons autorisés, origines/professions, 126 choix, sept parcours mobiles et accès à la capacité du Guerrier après un don.",
+          "evidence": "QA/N1/guerrier-history-people-cross.json"
         },
         {
           "id": "save",
@@ -1023,27 +1024,29 @@
         {
           "id": "pdf",
           "name": "PDF officiel et annexes",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "24 PDF privés sur le modèle fourni : deux exporteurs, deux choix d’Armure lourde et les dons/langues ; 3744 champs/widgets vérifiés indépendamment, sept vues inspectées et quatre téléchargements bureau/mobile. Résumés R1–3 et choix corrigés.",
+          "evidence": "QA/N1/guerrier-pdf-widget-audit.json"
         },
         {
           "id": "click",
           "name": "Parcours réels au clic mobile",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Dix paires et 32 parcours peuples/âges complets, calculs de la fiche native comparés après réouverture ; un ancien brouillon halfelin bloqué par l’équipement est repris et terminé sans perte.",
+          "evidence": "QA/N1/guerrier-10-real-mobile-pairs.json"
         }
       ],
-      "passed": 13,
+      "passed": 16,
       "total": 16,
-      "percent": 81.3,
-      "completed": false,
+      "percent": 100,
+      "completed": true,
       "matrix": {
         "passed": 400,
         "saved": 400,
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-guerrier.json"
       },
-      "status": "EN_COURS"
+      "status": "TERMINE"
     },
     {
       "id": "class:magicien:cof2-lb-2024",
@@ -1163,7 +1166,7 @@
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-magicien.json"
       },
-      "status": "EN_ATTENTE"
+      "status": "EN_COURS"
     },
     {
       "id": "class:moine:cof2-lb-2024",

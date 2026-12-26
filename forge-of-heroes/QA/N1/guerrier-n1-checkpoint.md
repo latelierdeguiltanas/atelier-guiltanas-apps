@@ -1,6 +1,6 @@
 # Guerrier pur N1 — reprise du 26 décembre 2026
 
-**13/16 critères acquis (81,25 %). Profil encore ouvert.**
+**16/16 critères acquis (100 %). Recette Guerrier pur N1 close sur la version vérifiée.**
 
 Les sept recettes N1 précédentes restent closes : Arquebusier/Arbalétrier, Barbare, Barde, Chevalier, Druide, Ensorceleur et Forgesort. Un pourcentage est une part des critères documentés, pas une probabilité d'absence de bug.
 
@@ -15,12 +15,22 @@ Les sept recettes N1 précédentes restent closes : Arquebusier/Arbalétrier, Ba
 - Fiches v69, version `20261226-guerrier-effects-1` : composant de reprise préchargé. Mise à jour des anciennes fiches directe/installée et dix-huit témoins de profils nouvellement créés contrôlés, données conservées.
 - Les cas partagés de concentration et les fiches Chevalier, Druide, Ensorceleur et Forgesort ont été rejoués après la modification de la fiche. Le périmètre exact reconstruit les sources des sept recettes closes ; leurs anciennes preuves ne sont pas renommées comme de nouvelles exécutions.
 
-## Suite sur le Guerrier seulement
+## Historiques acquis dans la suite du lot
 
-Trois critères restent ouverts : historiques, PDF officiel/annexes et parcours complets de création au clic. Les effets des quinze capacités accessibles à N1 sont vérifiés dans ce lot ; les capacités R4/R5 et les prestiges restent hors de cette recette.
+- 17 historiques croisés aux huit peuples : 1 152 situations, 1 120 créations/reprises et 32 interdictions officielles de l’elfe sylvain ; aucun échec. Le halfelin utilise des armes adaptées et un petit bouclier pour conserver sa voie du bouclier.
+- 45 origines, 36 capacités, 720 refus ; 126 choix de langues/domaines/dons dont 75 dons autorisés ; 40 cas de professions, 184 situations et 600 refus. Les 40 configurations contextuelles couvrent 360 situations et 1 097 contrôles négatifs.
+- Sept créations au clic mobile : Érudit R1/R3/R5, Courtisan R3/R5, Expert R2 et Fortuné R5 ; choix/bonus relus après sauvegarde. La capacité du Guerrier reste utilisable après le don de Courtisan, y compris le sous-don Robustesse via Combattant aguerri. Ce dernier ajoute bien aussi +1 DEF (DEF 17 dans le témoin documenté).
+
+## Clôture PDF et parcours complets
+
+Les seize critères sont acquis. Les capacités R4/R5, passages N2–N10 et prestiges restent hors de cette recette N1. Ce 100 % désigne les seize contrôles documentés ; il ne signifie pas une garantie éternelle d’absence de bug.
 
 Les cinq voies R1–3 passent 26 contrôles mécaniques et 12 parcours mobiles : cinq voies et plaques réelles, chacun en ancienne/nouvelle fiche. Conditions, parades AGI/FOR, moitié des DM contre énorme, manœuvres, attaques puissantes, quotas, Prouesse, Teigneux et Piqûre de rappel, sauvegarde/reprise et ressources conservées. Les prédilections et le choix de plaques sont relus dans les choix acquis. Résilient alimente désormais les bonus contre étourdi/affaibli dans la création et les projections ; les anciens instantanés purs N1 reçoivent les métadonnées manquantes sans réécriture des totaux gelés ni des données de jeu.
 
-Les suites historiques, PDF et mobile des profils précédents sont réutilisables comme outils, avec des oracles propres au Guerrier. Les passages N2–N10 et les prestiges restent des recettes distinctes : les tests anciens mains nues N1–10 ne ferment pas à eux seuls cette recette N1.
+Les dix paires de voies et 32 parcours peuples/âges sont joués au clic de bout en bout, sauvegardés puis ouverts dans la fiche interactive, dont les valeurs sont comparées à la création. Un ancien brouillon halfelin dont la prédilection était inaccessible avec son équipement provisoire est repris et terminé, même identifiant et choix conservés. Le mécanisme commun affiche les choix des R1 sélectionnés indépendamment de la validité provisoire de l’équipement ; la validation finale reste stricte.
+
+Les deux exporteurs produisent 24 PDF sur le modèle privé fourni : cinq voies R3 et les deux choix d’Armure lourde, puis langues/domaines/dons. Les 3 744 champs/widgets sont relus indépendamment et sept vues rendues inspectées. Quatre téléchargements réels bureau/mobile sont contrôlés. Les résumés R1–3 et les prédilections/choix d’armure sont explicites ; les textes sources restent complets en annexe. Le changement de présentation est limité au profil pur Guerrier et ne modifie pas les sept recettes précédentes.
+
+Le prochain profil actif est le Magicien. Les passages N2–N10 et les prestiges restent des recettes distinctes : les tests anciens mains nues N1–10 ne ferment pas à eux seuls cette recette N1.
 
 Le suivi faisant foi est `centre-synchronisation/forge-n1/pure-finalization.json`.
