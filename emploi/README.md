@@ -37,3 +37,7 @@ Les fichiers ajoutés sont exclusivement sous emploi/. Aucun fichier ni réglage
 ## Parcours simplifié
 
 L’accueil propose une prochaine étape et une capture d’idées. La navigation quotidienne comporte seulement Mon cap, Mes formations et Mes dossiers. Les formations prioritaires portent sur l’usage de l’IA et la vente, sans objectif de programmation. Les suivis détaillés et données existantes restent disponibles dans Mes dossiers.
+
+## Formations vérifiées le 26 décembre 2026
+
+Six formations concrètes sont documentées dans formations.json et intégrées à l’interface hors connexion. Les tarifs gardent leur qualification HT, hors TVA ou non précisée par l’organisme. Les certifications RS sont distinguées des attestations. Les divergences entre une page commerciale et France compétences sont signalées ; aucune session ou prise en charge n’est présumée. Les statuts et notes personnels antérieurs sont conservés sans écrasement par les nouvelles données du catalogue.
