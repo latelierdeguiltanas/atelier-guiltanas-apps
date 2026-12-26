@@ -11,6 +11,11 @@ on:
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_history*.cjs'
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs'
       - 'fiches-personnages/fiche/**'
+      - 'forge-of-heroes/ENGINE/magicien-combat.js'
+      - 'forge-of-heroes/ENGINE/spell-casting.js'
+      - 'fiches-personnages/install-sw.js'
+      - 'fiches-personnages/updates.js'
+      - 'fiches-personnages/tests/device-update-browser.cjs'
 permissions:
   contents: read
 concurrency:
@@ -63,3 +68,40 @@ jobs:
           path: |
             forge-of-heroes/QA/N1/magicien-*.json
             forge-of-heroes/QA/N1/extra-mastery-guard.json
+
+  effects-and-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NODE_PATH: /tmp/forge-wizard-effects/node_modules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-wizard-effects --no-package-lock playwright@1.55.0 jsdom@26
+      - name: Périmètre exact et quinze sorts R1–R3
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_magicien_scope.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_magicien_effects.cjs
+          node fiches-personnages/tests/updates.cjs
+          node fiches-personnages/tests/update-worker.cjs
+      - name: Dix anciennes et nouvelles fiches mobiles
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_magicien_native_browser.cjs
+      - name: Anciennes installations et nouveaux profils après mise à jour
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_magicien_install_proof.cjs
+          node -e "if(!require('./forge-of-heroes/FINAL_FREEZE_TESTS/n1_magicien_effect_checks.cjs').effects)process.exit(1)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: magicien-n1-effects-and-update-proof
+          path: |
+            forge-of-heroes/QA/N1/magicien-effects-n1.json
+            forge-of-heroes/QA/N1/magicien-native-browser.json
+            forge-of-heroes/QA/N1/magicien-installed-update.json
+            forge-of-heroes/QA/N1/magicien-change-scope.json
+            forge-of-heroes/QA/device-update.json

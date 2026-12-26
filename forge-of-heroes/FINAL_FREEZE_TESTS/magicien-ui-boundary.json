@@ -1,0 +1,42 @@
+{
+  "sheetBeforeSha256": "182c37cfdf866a5fab5df6e9979b8d7b11391a4ce2d6135ae4fb0bbcd5a366ec",
+  "changes": [
+    [
+      "function manaArmorPanel(){const a=",
+      "function manaArmorPanel(){if(window.FOHMagicienCombat?.active(D))return'';const a="
+    ],
+    [
+      "function familiarPanel(){if(!hasPersonalFamiliar())",
+      "function familiarPanel(){if(window.FOHMagicienCombat?.active(D))return'';if(!hasPersonalFamiliar())"
+    ],
+    [
+      "function abilityHtml(a,options={}){",
+      "function abilityHtml(a,options={}){if(window.FOHMagicienCombat?.active(D)&&window.FOHMagicienCombat.code(a))return '<article class=\"ability\"><h3>'+esc(a.name)+'</h3><p>'+esc(a.text)+'</p><button class=\"mini-button primary\" type=\"button\" data-wizard-open=\"'+window.FOHMagicienCombat.code(a)+'\">Résoudre cette capacité</button></article>';"
+    ],
+    [
+      "if(t.dataset.reset==='round'){",
+      "if(t.dataset.reset==='round'){if(window.FOHMagicienCombat?.active(D))S=window.FOHMagicienCombat.reset(D,S,'round');"
+    ],
+    [
+      "}if(t.dataset.reset){",
+      "}if(t.dataset.reset){if(window.FOHMagicienCombat?.active(D))S=window.FOHMagicienCombat.reset(D,S,t.dataset.reset);"
+    ],
+    [
+      "renderAll();\nactivatePage(location.hash.slice(1)||'play');",
+      "const wizardSheet=window.FOHMagicienSheet?.install({character:D,getPlay:()=>S,getContext:()=>({...warriorContext(),armor:boneArmorPhysicalConflict()?protectionNow().armor:0,magic:finalValue('magic'),offHandOccupied:equippedItems().some(i=>i.equipment?.slot==='off_hand')}),commit:next=>{S=next;updateAfterAction();}});\nif(wizardSheet){const previousWizardRender=renderPlay;renderPlay=function(){previousWizardRender();wizardSheet.render();};}\nrenderAll();\nactivatePage(location.hash.slice(1)||'play');"
+    ]
+  ],
+  "versionBefore": "20261226-guerrier-effects-1",
+  "versionAfter": "20261226-magicien-effects-1",
+  "cacheBefore": "guiltanas-player-v69-guerrier-effects",
+  "cacheAfter": "guiltanas-player-v70-magicien-effects",
+  "extraScripts": "<script src=\"../../forge-of-heroes/ENGINE/magicien-combat.js?v=20261226-magicien-effects-1\"></script><script src=\"magicien.js?v=20261226-magicien-effects-1\"></script>",
+  "extraAssets": "'../forge-of-heroes/ENGINE/magicien-combat.js?v=20261226-magicien-effects-1','./fiche/magicien.js?v=20261226-magicien-effects-1',",
+  "before": {
+    "fiches-personnages/fiche/fiche.js": "182c37cfdf866a5fab5df6e9979b8d7b11391a4ce2d6135ae4fb0bbcd5a366ec",
+    "fiches-personnages/fiche/index.html": "c844854e9d2f34735c0b74e381813cb6b87224dbe92a3a53ccb60cbbd32fdfad",
+    "fiches-personnages/index.html": "8cddb0e05ddf31c531c534acee44dbab3c51d525f5f558a017bd4e764c6bfc8d",
+    "fiches-personnages/install-sw.js": "3f50ff83835e2206d54082b964835dca024fa0001d4b6309e2be34a4ab7f3684",
+    "fiches-personnages/updates.js": "f259f3a90801a60e2b294aa6f1af04e5a69593ccbfde4969e365dbaa646e31ca"
+  }
+}

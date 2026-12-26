@@ -1,0 +1,149 @@
+{
+  "schema": "FOH_N1_WIZARD_EFFECTS_V1",
+  "at": "2026-12-26T19:48:21.653Z",
+  "status": "PASS",
+  "source": "Supplied COF2 pp102–106,228",
+  "scope": "Fifteen own rank1–3 spells in legal pure human N1 native characters, physical dice and explicit target confirmation. Conditional effects, costs, durations, save/reopen, old familiar and mana armor states; not higher levels, hybrid profiles or all racial interactions.",
+  "covered": [
+    "arcanes:1",
+    "arcanes:2",
+    "arcanes:3",
+    "destructrice:1",
+    "destructrice:2",
+    "destructrice:3",
+    "elementaire:1",
+    "elementaire:2",
+    "elementaire:3",
+    "protectrice:1",
+    "protectrice:2",
+    "protectrice:3",
+    "universelle:1",
+    "universelle:2",
+    "universelle:3"
+  ],
+  "rows": [
+    {
+      "name": "Five legal N1 paths, all fifteen capacities and retained mage path",
+      "status": "PASS"
+    },
+    {
+      "name": "Unowned spells, armor, shield and unavailable PM reject atomically",
+      "status": "PASS"
+    },
+    {
+      "name": "Voice, slowed limited actions, unconscious and stunned refuse without mutation",
+      "status": "PASS"
+    },
+    {
+      "name": "Mana missile automatic d4, exactly one optional max reroll and strict 30m",
+      "status": "PASS"
+    },
+    {
+      "name": "Levitation INT minutes, 5m up/10m down/hover and exact expiry",
+      "status": "PASS"
+    },
+    {
+      "name": "Gas one minute, ground movement, no abilities, ordinary weapon immunity",
+      "status": "PASS"
+    },
+    {
+      "name": "Arc of fire up to three distinct contact targets, AGI13 halves 7 to 3",
+      "status": "PASS"
+    },
+    {
+      "name": "Element acquisition choice is permanent, saved and cannot be changed after first cast",
+      "status": "PASS"
+    },
+    {
+      "name": "Weaken opposed spell, living only, strict tie reroll, -2 nonstack until end combat",
+      "status": "PASS"
+    },
+    {
+      "name": "Fire arrow 3d4+INT, critical doubled, no persistent burn on miss",
+      "status": "PASS"
+    },
+    {
+      "name": "Fire arrow persistent d6 once/round, damage on 1-2 then expires, recast nonstack",
+      "status": "PASS"
+    },
+    {
+      "name": "Asphyxia living respiration required, INT3 rounds, d4 ignores RD once per round",
+      "status": "PASS"
+    },
+    {
+      "name": "Element mastery INT minutes, rank+2 resistance, never heals, expiry",
+      "status": "PASS"
+    },
+    {
+      "name": "Element weapon own A or other L, touch, no already enchanted weapon, PM3",
+      "status": "PASS"
+    },
+    {
+      "name": "Element weapon bonus only while held, transfer and expiry end enchantment",
+      "status": "PASS"
+    },
+    {
+      "name": "Mana armor rank3 DEF+4, rank1 DEF+3, INT duration, no auto activation",
+      "status": "PASS"
+    },
+    {
+      "name": "Slow fall is G, at most INT targets, 10m, unexpected self automatic and ally INT15",
+      "status": "PASS"
+    },
+    {
+      "name": "Phase duration d4+INT, halves physical in/out, never halves spells, expiry",
+      "status": "PASS"
+    },
+    {
+      "name": "Light visible object strictly under10m, INT hours, rank1 PM, no heat",
+      "status": "PASS"
+    },
+    {
+      "name": "Blind opposed, NC up to rank3, once/combat spent even on resistance",
+      "status": "PASS"
+    },
+    {
+      "name": "Familiar PM2, level1 HP/DEF16, explicit sight toggle, no duplicate summon",
+      "status": "PASS"
+    },
+    {
+      "name": "Familiar zeroHP backlash1d4, only complete rest permits recall, rapid heals survivor",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing familiar state and old mana armor state are reused without changing resources",
+      "status": "PASS"
+    },
+    {
+      "name": "Invisibility d4+INT minutes, self A, offensive spells and declaration end it",
+      "status": "PASS"
+    },
+    {
+      "name": "Concentration only A: R1 zeroPM, R3 onePM, G/M/L reject",
+      "status": "PASS"
+    },
+    {
+      "name": "Saving active effects preserves choices, durations, depleted PM, notes and inventory",
+      "status": "PASS"
+    },
+    {
+      "name": "Held elemental weapon discounts matching spells once, concentration floors zero, removal prevents discount",
+      "status": "PASS"
+    },
+    {
+      "name": "Active element mastery converts a fire spell temporarily, leaves permanent choice intact",
+      "status": "PASS"
+    },
+    {
+      "name": "RD precedes halving, attack minimum1 and natural hazards can fall to zero, only one HP debit",
+      "status": "PASS"
+    }
+  ],
+  "inputs": {
+    "forge-of-heroes/index.html": "2cb2c7765095675640f72b5412dfdbe81e91516226e9a51c38feca907c9422ac",
+    "forge-of-heroes/ENGINE/magicien-combat.js": "8312a8c5ec063897fb3af6e2c96a6b1e338fd374ba6ad693426bbaf30b98ab96",
+    "forge-of-heroes/ENGINE/spell-casting.js": "1d73bb38aaf676a2a5d57b9add42ffca5f448f4663c21e9b0e4f784df21b2075",
+    "forge-of-heroes/native-progression.js": "a8ad18e2d46a66997001bce784118ca980f68ce6d8b7e553f9288e64c6f20ecf",
+    "fiches-personnages/library.js": "cba478c5eca03ec8e58fb1d1ce777b79ac36197badee8ade510e955532e09c53"
+  }
+}

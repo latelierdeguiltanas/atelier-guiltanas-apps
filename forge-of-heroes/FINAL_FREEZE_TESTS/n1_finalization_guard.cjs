@@ -141,7 +141,7 @@ const context={};vm.runInNewContext(fs.readFileSync(root+'/centre-synchronisatio
 assert(arq(execute()).completed,'All original proof bytes restored');
 
 const mage=r=>r.profiles.find(p=>p.name==='Magicien');
-assert.equal(mage(base).passed,12,'The twelve independently completed Wizard criteria must pass before testing exclusions');
+assert.equal(mage(base).passed,15,'The fifteen independently completed Wizard criteria must pass before testing exclusions');
 assert.equal(mage(base).completed,false,'Creation and acquisitions alone do not close spell effects and official PDF');
 for(const[name,file,change,ids]of [
  ['Wizard failed arithmetic removes R3/derived','magicien-source-oracle.json',j=>{j.status='FAIL';},['r3','derived']],
@@ -153,4 +153,14 @@ for(const[name,file,change,ids]of [
  ['Wizard failed history choice removes history','magicien-history-choices.json',j=>{j.failed=1;},['history']],
  ['Wizard missing people-age creation removes click','magicien-ages-shard-0.json',j=>{j.cases.pop();},['click']]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ids)assert(mage(r).checks.find(c=>c.id===id).status!=='ACQUIS',name);assert(r.profiles.filter(p=>p.completed).length===8,'Previous closures remain completed');cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+
+for(const[name,file,change]of [
+ ['Wizard failed effect removes spell-effect criteria','magicien-effects-n1.json',j=>{j.rows[0].status='FAIL';}],
+ ['Wizard missing spell removes spell-effect criteria','magicien-effects-n1.json',j=>{j.covered.pop();}],
+ ['Wizard stale effect engine removes spell-effect criteria','magicien-effects-n1.json',j=>{j.inputs['forge-of-heroes/ENGINE/magicien-combat.js']='stale';}],
+ ['Wizard missing legacy familiar run removes spell-effect criteria','magicien-native-browser.json',j=>{j.cases.splice(j.cases.findIndex(c=>c.path==='universelle'&&c.legacy),1);}],
+ ['Wizard missing R1/R2 control removes spell-effect criteria','magicien-native-browser.json',j=>{j.cases[0].steps=j.cases[0].steps.filter(s=>s!=='native-rank1-rank2-targets-and-resources');}],
+ ['Wizard stale installed update removes spell-effect criteria','magicien-installed-update.json',j=>{j.version='old';}],
+ ['Wizard missing installed update witness removes spell-effect criteria','magicien-installed-update.json',j=>{j.results.pop();}]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ['r1effects','r2effects','r3effects'])assert(mage(r).checks.find(c=>c.id===id).status!=='ACQUIS',name);assert(r.profiles.filter(p=>p.completed).length===8);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));

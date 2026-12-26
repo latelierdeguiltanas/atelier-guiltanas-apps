@@ -1,7 +1,7 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-26T13:50:58.900Z",
-  "sourceCommit": "a616e8be19458e46d2b6b80806c741ee74a5b63a",
+  "generatedAt": "2026-12-26T19:53:00.289Z",
+  "sourceCommit": null,
   "indexSha256": "2cb2c7765095675640f72b5412dfdbe81e91516226e9a51c38feca907c9422ac",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
@@ -16,9 +16,9 @@
     "profiles": 14,
     "completed": 8,
     "completionPercent": 57.1,
-    "criteriaPassed": 175,
+    "criteriaPassed": 178,
     "criteriaTotal": 224,
-    "criteriaPercent": 78.1
+    "criteriaPercent": 79.5
   },
   "activeProfile": {
     "id": "class:magicien:cof2-lb-2024",
@@ -1111,20 +1111,23 @@
         {
           "id": "r1effects",
           "name": "Effets et conditions des rangs 1",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze sorts natifs : 29 contrôles mécaniques, cinq voies R1–R3 jouées dans dix fiches mobiles anciennes/nouvelles, DEF/INIT en direct, PM/durées/cibles et sauvegarde ; vingt témoins de mise à jour des installations en v70.",
+          "evidence": "QA/N1/magicien-effects-n1.json"
         },
         {
           "id": "r2effects",
           "name": "Effets et conditions des rangs 2",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze sorts natifs : 29 contrôles mécaniques, cinq voies R1–R3 jouées dans dix fiches mobiles anciennes/nouvelles, DEF/INIT en direct, PM/durées/cibles et sauvegarde ; vingt témoins de mise à jour des installations en v70.",
+          "evidence": "QA/N1/magicien-effects-n1.json"
         },
         {
           "id": "r3effects",
           "name": "Effets et conditions des rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze sorts natifs : 29 contrôles mécaniques, cinq voies R1–R3 jouées dans dix fiches mobiles anciennes/nouvelles, DEF/INIT en direct, PM/durées/cibles et sauvegarde ; vingt témoins de mise à jour des installations en v70.",
+          "evidence": "QA/N1/magicien-effects-n1.json"
         },
         {
           "id": "gear",
@@ -1161,9 +1164,9 @@
           "evidence": "QA/N1/magicien-10-real-mobile-pairs.json"
         }
       ],
-      "passed": 12,
+      "passed": 15,
       "total": 16,
-      "percent": 75,
+      "percent": 93.8,
       "completed": false,
       "matrix": {
         "passed": 400,

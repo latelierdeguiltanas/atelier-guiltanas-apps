@@ -1,6 +1,6 @@
 {
   "schema": "FOH_N1_FINALIZATION_GUARD_V1",
-  "at": "2026-12-26T13:47:26.259Z",
+  "at": "2026-12-26T19:52:08.047Z",
   "status": "PASS",
   "cases": [
     {
@@ -461,6 +461,34 @@
     },
     {
       "name": "Wizard missing people-age creation removes click",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard failed effect removes spell-effect criteria",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard missing spell removes spell-effect criteria",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard stale effect engine removes spell-effect criteria",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard missing legacy familiar run removes spell-effect criteria",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard missing R1/R2 control removes spell-effect criteria",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard stale installed update removes spell-effect criteria",
+      "status": "PASS"
+    },
+    {
+      "name": "Wizard missing installed update witness removes spell-effect criteria",
       "status": "PASS"
     }
   ]

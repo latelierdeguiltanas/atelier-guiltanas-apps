@@ -54,6 +54,7 @@ async function futureProfiles(browser){
    await page.goto(target);const individual=index%2===1,shell=individual?page.frameLocator('#sheet'):page,content=()=>individual?page.frames().find(f=>f.parentFrame()===page.mainFrame()):page;
    await shell.frameLocator('#sheet').locator('#solo-level-up').waitFor();
    assert.equal(await shell.frameLocator('#sheet').locator('.identity h1').innerText(),name);
+   if(profile.id==='class:magicien:cof2-lb-2024'){await shell.frameLocator('#sheet').locator('#wizard-tools').waitFor();assert.equal(await shell.frameLocator('#sheet').locator('[data-wizard-ability] option').count(),3);}
    await shell.locator('#play-sync').click();await shell.locator('#cloud-detail-create').waitFor();await shell.locator('#cloud-detail-close').click();
    await shell.locator('#play-level-up').click();await shell.locator('#workspace:not([hidden])').waitFor();
    assert.equal(new URL(content().url()).searchParams.get('hero'),'forge:'+identity);
