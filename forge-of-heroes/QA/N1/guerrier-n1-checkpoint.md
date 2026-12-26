@@ -34,3 +34,7 @@ Les deux exporteurs produisent 24 PDF sur le modèle privé fourni : cinq voies 
 Le prochain profil actif est le Magicien. Les passages N2–N10 et les prestiges restent des recettes distinctes : les tests anciens mains nues N1–10 ne ferment pas à eux seuls cette recette N1.
 
 Le suivi faisant foi est `centre-synchronisation/forge-n1/pure-finalization.json`.
+
+## Navigation mobile — correctif après le rejeu CI
+
+Un rejeu GitHub a décelé le bouton fixe Mon héros sur Continuer dans le parcours humain vénérable avec plaques. Le contrôle géométrique reproduit le blocage sur l’ancienne source publique, sans injection CSS ni clic forcé. Le bouton est replacé dans le flux normal entre Retour et Continuer ; la prévisualisation ouverte passe au-dessus du menu pour que sa fermeture reste tactilement accessible. Quatorze configurations de viewport vérifient les cibles réelles sur trois positions de défilement, l’aller/retour et l’ouverture/fermeture. Tous les profils dépendent désormais de cette preuve commune pour leur critère de parcours au clic ; les 43 parcours du Guerrier sont rejoués sur la source corrigée.

@@ -2580,6 +2580,16 @@ let pending=false,observer=new MutationObserver(()=>{if(pending)return;pending=t
   .shell{padding-bottom:110px}
 }
 </style>
+<style id="FOH_MOBILE_ACTION_ROW_V1">
+.nav>#mobile-hero-button{display:none}
+@media(max-width:959px){
+ .hero-dock.mobile-open{z-index:90}
+ .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:static;bottom:auto}
+ .nav>.btn{min-width:0;min-height:52px;padding:8px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+ .nav>#mobile-hero-button{display:block;position:static;inset:auto;z-index:auto;transform:none;width:auto;margin:0;border-radius:12px;box-shadow:none;background:#345b3c;color:#fff4d1;font-weight:700}
+}
+</style>
+<script id="FOH_MOBILE_ACTION_ROW_SCRIPT_V1">(()=>{const b=document.getElementById('mobile-hero-button'),next=document.getElementById('next-btn');if(b&&next?.parentElement){b.classList.add('btn','secondary');next.parentElement.insertBefore(b,next);}})();</script>
 <style id="ACTIONABLE_ERRORS_STYLE">
 .error-fix-button{display:block;width:100%;margin-top:8px;border:1px solid #ffd9d266;border-radius:10px;padding:10px 12px;background:#efe9cc;color:#17130f;font-weight:850;text-align:left}.error-fix-button:after{content:' →';float:right}
 .age-rank-spending #a-la-carte-panel{margin-top:18px;padding-top:16px;border-top:1px solid #d8c88f66}.age-rank-spending #a-la-carte-panel h3:after{content:' — utilise tes points restants';font:600 .8rem system-ui;color:var(--muted)}

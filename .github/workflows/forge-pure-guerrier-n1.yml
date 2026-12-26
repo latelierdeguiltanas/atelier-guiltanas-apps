@@ -7,6 +7,7 @@ on:
       - 'forge-of-heroes/index.html'
       - 'forge-of-heroes/ENGINE/guerrier-source-repair.js'
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_guerrier*.cjs'
+      - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_mobile_navigation.cjs'
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_history*.cjs'
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs'
       - 'fiches-personnages/fiche/fiche.js'
@@ -23,6 +24,12 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --prefix /tmp/forge-warrior --no-package-lock jsdom@26 playwright@1.55.0
+      - name: Navigation commune — reproduire les recouvrements et vérifier les vraies cibles tactiles
+        env:
+          NODE_PATH: /tmp/forge-warrior/node_modules
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_mobile_navigation.cjs
       - name: Périmètre exact, oracle, équipement et anciennes fiches
         env:
           NODE_PATH: /tmp/forge-warrior/node_modules
@@ -92,3 +99,4 @@ jobs:
             forge-of-heroes/QA/N1/guerrier-ages-shard-*.json
             forge-of-heroes/QA/N1/guerrier-10-real-mobile-pairs.json
             forge-of-heroes/QA/N1/guerrier-existing-halfelin-draft.json
+            forge-of-heroes/QA/N1/mobile-navigation.json
