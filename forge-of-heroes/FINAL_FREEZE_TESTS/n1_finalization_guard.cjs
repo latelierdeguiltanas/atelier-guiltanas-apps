@@ -171,4 +171,15 @@ for(const[name,file,change]of [
  ['Wizard mismatched visual PDF removes PDF credit','magicien-pdf-visual.json',j=>{j.pdfHashes[0]='stale';}],
  ['Wizard missing actual download removes PDF credit','magicien-official-template-real-click.json',j=>{j.downloads=2;}]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert.notEqual(mage(r).checks.find(c=>c.id==='pdf').status,'ACQUIS',name);assert(!mage(r).completed,name);assert.equal(r.profiles.filter(p=>p.completed).length,8);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+const monk=r=>r.profiles.find(p=>p.name==='Moine');assert.equal(monk(base).passed,12,'Twelve Monk criteria require their own positive witnesses');assert(!monk(base).completed,'Effects and official PDF remain open');
+for(const[name,file,change,ids]of [
+ ['Monk failed arithmetic removes acquisition and derived credit','moine-source-oracle.json',j=>{j.status='FAIL';},['r3','derived']],
+ ['Monk missing rank removes acquisition and derived credit','moine-source-oracle.json',j=>{j.covered.pop();},['r3','derived']],
+ ['Monk stale source removes acquisition and derived credit','moine-source-oracle.json',j=>{j.indexSha256='stale';},['r3','derived']],
+ ['Monk powder mastery cannot keep equipment credit','moine-equipment-source.json',j=>{j.rows.find(r=>r.tag==='weapon:musket').legal=true;},['gear']],
+ ['Monk failed equipment removes equipment credit','moine-equipment-source.json',j=>{j.rows[0].status='FAIL';},['gear']],
+ ['Monk failed historical choice removes history credit','moine-history-choices.json',j=>{j.failed=1;},['history']],
+ ['Monk missing people-age witness removes click credit','moine-ages-shard-0.json',j=>{j.cases.pop();},['click']],
+ ['Monk missing conditional Pacifism witness removes click credit','moine-10-real-mobile-pairs.json',j=>{const c=j.cases.find(c=>[c.first,c.second].includes('meditation'));c.steps=c.steps.filter(s=>s!=='pacifism-conditional-defense-offense-new-combat');},['click']]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ids)assert.notEqual(monk(r).checks.find(c=>c.id===id).status,'ACQUIS',name);assert.equal(r.profiles.filter(p=>p.completed).length,9);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));

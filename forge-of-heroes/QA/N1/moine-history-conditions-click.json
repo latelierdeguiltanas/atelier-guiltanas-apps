@@ -1,0 +1,88 @@
+{
+  "indexSha256": "f2b40475355009949e0591d0870567d9330fad1d2ddd3ed1c5189235f8f810dd",
+  "schema": "FOH_N1_ARQ_HISTORY_CONDITIONS_REAL_CLICK",
+  "at": "2026-12-27T00:34:04.267Z",
+  "scope": "Moine pur N1, historiques et âge dans les configurations documentées ; choix, acquisition, situations et sauvegarde/reprise. Les matrices de peuples et les parcours au clic ont leurs preuves séparées.",
+  "cases": [
+    {
+      "variant": "Moine",
+      "history": "courtier",
+      "rank": 3,
+      "name": "QA Situations Moine Courtisan R3",
+      "status": "PASS",
+      "steps": [
+        "choices-fit-mobile-viewport",
+        "one-profile-path-and-two-histories",
+        "sheet",
+        "save-reopen",
+        "profession-positive-negative",
+        "origin-positive-negative-ability:history:mountains:r2",
+        "origin-positive-negative-ability:history:mountains:r3",
+        "context-positive-negative-community",
+        "context-positive-negative-courtier_secrets",
+        "context-positive-negative-courtier_details",
+        "canonical-conditions-after-reopen"
+      ]
+    },
+    {
+      "variant": "Moine",
+      "history": "scholar",
+      "rank": 3,
+      "name": "QA Situations Moine Érudit R3",
+      "status": "PASS",
+      "steps": [
+        "choices-fit-mobile-viewport",
+        "one-profile-path-and-two-histories",
+        "sheet",
+        "save-reopen",
+        "profession-positive-negative",
+        "origin-positive-negative-ability:history:mountains:r2",
+        "origin-positive-negative-ability:history:mountains:r3",
+        "context-positive-negative-community",
+        "context-positive-negative-scholar_persuasion",
+        "canonical-conditions-after-reopen"
+      ]
+    },
+    {
+      "variant": "Moine",
+      "history": "expert",
+      "rank": 2,
+      "name": "QA Situations Moine Expert R2",
+      "status": "PASS",
+      "steps": [
+        "choices-fit-mobile-viewport",
+        "one-profile-path-and-two-histories",
+        "sheet",
+        "save-reopen",
+        "profession-positive-negative",
+        "origin-positive-negative-ability:history:mountains:r2",
+        "origin-positive-negative-ability:history:mountains:r3",
+        "origin-positive-negative-ability:history:mountains:r4",
+        "context-positive-negative-community",
+        "context-positive-negative-expert_work",
+        "canonical-conditions-after-reopen"
+      ]
+    },
+    {
+      "variant": "Moine",
+      "history": "wealthy",
+      "rank": 5,
+      "name": "QA Situations Moine Fortuné R5",
+      "status": "PASS",
+      "steps": [
+        "choices-fit-mobile-viewport",
+        "one-profile-path-and-two-histories",
+        "sheet",
+        "save-reopen",
+        "weekly-justice-difficulty-verified",
+        "profession-positive-negative",
+        "context-positive-negative-community",
+        "canonical-conditions-after-reopen"
+      ]
+    }
+  ],
+  "status": "PASS",
+  "passed": 4,
+  "failed": 0,
+  "profile": "Moine"
+}

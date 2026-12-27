@@ -1,7 +1,7 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-26T21:22:19.709Z",
-  "sourceCommit": "c68790e27a78e510ef4f5d3aeb84d9965e822bfc",
+  "generatedAt": "2026-12-27T00:39:03.700Z",
+  "sourceCommit": null,
   "indexSha256": "f2b40475355009949e0591d0870567d9330fad1d2ddd3ed1c5189235f8f810dd",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
@@ -16,9 +16,9 @@
     "profiles": 14,
     "completed": 9,
     "completionPercent": 64.3,
-    "criteriaPassed": 179,
+    "criteriaPassed": 184,
     "criteriaTotal": 224,
-    "criteriaPercent": 79.9
+    "criteriaPercent": 82.1
   },
   "activeProfile": {
     "id": "class:moine:cof2-lb-2024",
@@ -1212,8 +1212,9 @@
         {
           "id": "r3",
           "name": "Acquisition des cinq rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze acquisitions R1–R3 vérifiées dans vingt paires ordonnées, avec choix FOR/AGI et FOR/VOL et sauvegarde/reprise.",
+          "evidence": "QA/N1/moine-source-oracle.json"
         },
         {
           "id": "age",
@@ -1232,8 +1233,9 @@
         {
           "id": "derived",
           "name": "Calculs indépendants du livre",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "4800 situations : 1200 créations et 3600 refus attendus ; PV/DEF/INIT/PC/PM/DR et attaques à mains nues comparés aux formules du livre. Pacifisme et Mains d’énergie limitées sont séparés des totaux permanents.",
+          "evidence": "QA/N1/moine-source-oracle.json"
         },
         {
           "id": "r1effects",
@@ -1256,14 +1258,16 @@
         {
           "id": "gear",
           "name": "Armes, armures et maîtrises",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "106 situations : 41 armes officielles, 24 protections et 41 maîtrises supplémentaires refusées. Toutes les armes sauf poudre ; aucune armure ni bouclier. Sauvegarde/reprise et projection native.",
+          "evidence": "QA/N1/moine-equipment-source.json"
         },
         {
           "id": "history",
           "name": "Historiques, choix et effets",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "17 historiques aux huit peuples : 1152 situations dont 32 refus officiels, 126 choix, 360 contextes, professions et sept parcours mobiles sauvegardés/repris. Les capacités du Moine sont conservées dans la fiche.",
+          "evidence": "QA/N1/moine-history-people-cross.json"
         },
         {
           "id": "save",
@@ -1281,13 +1285,14 @@
         {
           "id": "click",
           "name": "Parcours réels au clic mobile",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Dix paires et 32 créations des huit peuples/âges : rangs achetés, choix de caractéristiques de combat, sauvegarde/reprise et valeurs de la fiche. Pacifisme : +5 DEF conditionnel, offensive et nouveau combat.",
+          "evidence": "QA/N1/moine-10-real-mobile-pairs.json"
         }
       ],
-      "passed": 7,
+      "passed": 12,
       "total": 16,
-      "percent": 43.8,
+      "percent": 75,
       "completed": false,
       "matrix": {
         "passed": 400,

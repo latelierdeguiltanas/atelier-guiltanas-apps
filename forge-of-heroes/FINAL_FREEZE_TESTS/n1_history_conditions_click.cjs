@@ -20,7 +20,7 @@ try{
    const choose=async(sel,part)=>{const el=page.locator(sel),option=await el.locator('option').evaluateAll((oo,v)=>oo.find(o=>o.textContent.toLowerCase().includes(v.toLowerCase()))?.value,part);assert.ok(option,sel+' missing '+part+' options '+(await el.locator('option').allTextContents()).join('; '));await el.selectOption(option);};
    const rec={variant:job.variant,history:job.key,rank:job.rank,name,status:'FAIL',steps:[]};report.cases.push(rec);
    try{
-    await page.goto('http://127.0.0.1:4173/forge-of-heroes/',{waitUntil:'domcontentloaded'});
+    await page.goto('http://127.0.0.1:'+String(process.env.FOH_QA_PORT||4173)+'/forge-of-heroes/',{waitUntil:'domcontentloaded'});
     await page.locator('#start-classic').tap();await page.locator('#mode-classic').tap();await page.locator('#hero-name').fill(name);
     await next();await page.locator('#rule-history').tap();if(job.rank>1)await page.locator('#rule-age').tap();await next();await next();await choose('#people-selector','Humain');await next();await choose('#profile-selector',job.variant);await next();
     for(const [n,key]of ['FOR','AGI','CON','PER','INT','VOL','CHA'].entries()){
@@ -29,7 +29,7 @@ try{
       assert.ok(opt,'Characteristic '+key+' '+value+' not allowed');await el.selectOption(opt);
     }
     await choose('#human-stat-final','CON');await next();await choose('#history-geo','montagnes');await page.locator('#history-pro').selectOption('history:'+job.key);if(job.rank>1)await page.locator('#age-category').selectOption('venerable');
-    const profession=page.locator('#history-human-profession');if(await profession.isVisible())await profession.fill('Charpentier');await next();await choose('#path-one',H.needle);
+    const profession=page.locator('#history-human-profession');if(await profession.isVisible())await profession.fill('Charpentier');await next();await choose('#path-one',H.selected==='Moine'?'énergie':H.needle);
     for(let n=1;n<job.rank;n++)await page.locator('button[data-rank-add="history:'+job.key+'"]').tap();
     for(let n=0;n<5-job.rank;n++)await page.locator('button[data-rank-add="history:mountains"]').tap();
     if(job.key==='scholar'){

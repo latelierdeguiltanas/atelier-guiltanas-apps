@@ -1,6 +1,6 @@
 {
   "schema": "FOH_N1_FINALIZATION_GUARD_V1",
-  "at": "2026-12-26T21:18:49.269Z",
+  "at": "2026-12-27T00:38:52.799Z",
   "status": "PASS",
   "cases": [
     {
@@ -513,6 +513,38 @@
     },
     {
       "name": "Wizard missing actual download removes PDF credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Monk failed arithmetic removes acquisition and derived credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Monk missing rank removes acquisition and derived credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Monk stale source removes acquisition and derived credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Monk powder mastery cannot keep equipment credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Monk failed equipment removes equipment credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Monk failed historical choice removes history credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Monk missing people-age witness removes click credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Monk missing conditional Pacifism witness removes click credit",
       "status": "PASS"
     }
   ]
