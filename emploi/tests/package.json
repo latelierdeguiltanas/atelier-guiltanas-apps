@@ -1,7 +1,8 @@
 {
   "private": true,
   "scripts": {
-    "test": "node dom.cjs && node browser.cjs && node recovery.cjs && node experience.cjs && node direct.cjs && node cv-start.cjs"
+    "test": "node dom.cjs && node browser.cjs && node recovery.cjs && node experience.cjs && node direct.cjs && node cv-start.cjs",
+    "test:salary": "node salary.cjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0",

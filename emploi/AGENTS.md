@@ -9,3 +9,5 @@ Décrire les contrôles réellement effectués ; distinguer publication, fonctio
 Les demandes de création ou de mise à jour de CV doivent aboutir dans l’application, sans fichier à récupérer dans le chat. Pour un brouillon privé, utiliser la réception locale direct-cv.js : données dans le fragment du lien, jamais dans le code public ni dans une requête serveur ; conserver les coordonnées et une version du CV remplacé. Ne pas créer de passerelle distante de profil privé.
 
 L’adresse habituelle doit présenter un CV de travail prérempli même sans import ni lien spécial. La base publique doit rester anonyme et réutilisable ; la personnalisation utilise les seules données présentes sur l’appareil. Toujours distinguer ce brouillon des informations personnelles effectivement importées et conserver les CV existants.
+
+Dans l’espace CV, présenter d’abord le PDF de candidature à un emploi salarié, sans argumentaire commercial d’une entreprise. Conserver les outils de composition existants dans une section repliée. Employer une mise en page lisible par les ATS sans promettre de taux de passage ; ne jamais inventer identité, diplôme, niveau ou expérience.
