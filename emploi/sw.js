@@ -1,5 +1,5 @@
-const CACHE='emploi-static-2026-12-28-01';
-const ASSETS=['./','./index.html','./personal.js?v=2026-12-28-01','./personal.css?v=2026-12-28-01','./manifest.webmanifest','./icon.svg','./formations.json','./offres.json','./vendor/pdf.min.js','./vendor/pdf.worker.min.js','./vendor/mammoth.browser.min.js','./vendor/jspdf.umd.min.js'];
+const CACHE='emploi-static-2026-12-28-02';
+const ASSETS=['./','./index.html','./personal.js?v=2026-12-28-02','./personal.css?v=2026-12-28-02','./manifest.webmanifest','./icon.svg','./formations.json','./competences.json','./metiers.json','./skills-v3.js?v=2026-12-28-02','./offres.json','./vendor/pdf.min.js','./vendor/pdf.worker.min.js','./vendor/mammoth.browser.min.js','./vendor/jspdf.umd.min.js'];
 const ALLOWED=new Set(ASSETS.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('emploi-static-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

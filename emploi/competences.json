@@ -1,0 +1,475 @@
+[
+  {
+    "id": "need",
+    "title": "Analyser un besoin utilisateur",
+    "phrases": [
+      "analyser un besoin",
+      "besoin utilisateur",
+      "comprendre le besoin",
+      "reformuler une demande",
+      "ce que le client veut",
+      "ce que les utilisateurs veulent"
+    ],
+    "related": [
+      "need",
+      "spec"
+    ],
+    "definition": "Transformer une demande en besoin clair et vérifiable."
+  },
+  {
+    "id": "spec",
+    "title": "Décrire des fonctions et critères de réussite",
+    "phrases": [
+      "cahier des charges",
+      "critère de réussite",
+      "critères de réussite",
+      "fonctionnalités attendues",
+      "résultat attendu",
+      "doit permettre"
+    ],
+    "related": [
+      "spec",
+      "coord"
+    ],
+    "definition": "Décrire ce qui doit fonctionner et comment le vérifier."
+  },
+  {
+    "id": "ux",
+    "title": "Évaluer la facilité d’utilisation",
+    "phrases": [
+      "ergonom",
+      "facile à utiliser",
+      "pas intuitif",
+      "trop compliqué",
+      "interface",
+      "lisibilité",
+      "questions incompréhensibles"
+    ],
+    "related": [
+      "ux",
+      "feedback"
+    ],
+    "definition": "Repérer ce qui empêche une personne d’utiliser un outil."
+  },
+  {
+    "id": "test",
+    "title": "Tester un parcours de bout en bout",
+    "phrases": [
+      "scénario de test",
+      "scénarios de test",
+      "tester",
+      "je teste",
+      "testais",
+      "vérifier le fonctionnement",
+      "sauvegarde et rechargement"
+    ],
+    "related": [
+      "test",
+      "quality"
+    ],
+    "definition": "Vérifier des étapes et comparer le résultat à ce qui est attendu."
+  },
+  {
+    "id": "bug",
+    "title": "Signaler une anomalie de façon exploitable",
+    "phrases": [
+      "anomalie",
+      "bug",
+      "résultat obtenu",
+      "reproduire",
+      "ne fonctionne pas",
+      "erreur affichée"
+    ],
+    "related": [
+      "test",
+      "quality"
+    ],
+    "definition": "Décrire une erreur avec les étapes et les éléments observés."
+  },
+  {
+    "id": "priority",
+    "title": "Prioriser les améliorations",
+    "phrases": [
+      "prioriser",
+      "priorité",
+      "priorités",
+      "plus urgent",
+      "ordre des tâches",
+      "avant de passer"
+    ],
+    "related": [
+      "coord",
+      "priority"
+    ],
+    "definition": "Choisir ce qui apporte le plus de valeur maintenant."
+  },
+  {
+    "id": "coord",
+    "title": "Coordonner la réalisation d’un outil",
+    "phrases": [
+      "coordonner",
+      "coordon",
+      "suivre les corrections",
+      "suivi de projet",
+      "planning",
+      "organiser les étapes"
+    ],
+    "related": [
+      "coord",
+      "info"
+    ],
+    "definition": "Faire avancer des étapes et suivre les décisions."
+  },
+  {
+    "id": "info",
+    "title": "Organiser l’information pour la retrouver",
+    "phrases": [
+      "classer",
+      "ranger les documents",
+      "organiser les documents",
+      "index",
+      "source de vérité",
+      "retrouver les informations"
+    ],
+    "related": [
+      "info",
+      "comm"
+    ],
+    "definition": "Structurer des informations pour les rendre utilisables."
+  },
+  {
+    "id": "ai",
+    "title": "Piloter une tâche avec une IA",
+    "phrases": [
+      "avec chatgpt",
+      "avec l’ia",
+      "avec l'ia",
+      "intelligence artificielle",
+      "consignes à l’ia",
+      "faire travailler l’ia"
+    ],
+    "related": [
+      "ai",
+      "quality"
+    ],
+    "definition": "Déléguer une production à l’IA, puis contrôler ce qui est obtenu."
+  },
+  {
+    "id": "comm",
+    "title": "Expliquer un problème et reformuler une demande",
+    "phrases": [
+      "expliquer",
+      "reformuler",
+      "clarifier",
+      "j’explique",
+      "j'explique",
+      "faire comprendre"
+    ],
+    "related": [
+      "comm",
+      "teach"
+    ],
+    "definition": "Adapter une explication pour être compris."
+  },
+  {
+    "id": "feedback",
+    "title": "Exploiter des retours d’utilisateurs",
+    "phrases": [
+      "retour utilisateur",
+      "retours utilisateurs",
+      "avis des utilisateurs",
+      "retours des joueurs",
+      "faire essayer",
+      "remarques des clients"
+    ],
+    "related": [
+      "feedback",
+      "ux"
+    ],
+    "definition": "Transformer les difficultés observées en améliorations à tester."
+  },
+  {
+    "id": "scope",
+    "title": "Définir le périmètre d’un projet",
+    "phrases": [
+      "périmètre",
+      "hors du projet",
+      "hors périmètre",
+      "sans modifier",
+      "séparer les projets",
+      "version suivante"
+    ],
+    "related": [
+      "coord",
+      "spec"
+    ],
+    "definition": "Distinguer ce qui est livré maintenant et ce qui viendra ensuite."
+  },
+  {
+    "id": "quality",
+    "title": "Contrôler la qualité d’un livrable",
+    "phrases": [
+      "preuve",
+      "preuves",
+      "contrôle qualité",
+      "conformité",
+      "valider le résultat",
+      "vérifier les résultats"
+    ],
+    "related": [
+      "quality",
+      "test"
+    ],
+    "definition": "Appliquer des critères concrets avant d’accepter une livraison."
+  },
+  {
+    "id": "prototype",
+    "title": "Concevoir un prototype avec assistance",
+    "phrases": [
+      "prototype",
+      "maquette",
+      "outil testable",
+      "première version",
+      "créer une application",
+      "concevoir une application"
+    ],
+    "related": [
+      "spec",
+      "ux"
+    ],
+    "definition": "Faire produire une première solution pour vérifier l’usage."
+  },
+  {
+    "id": "client",
+    "title": "Échanger avec une clientèle professionnelle",
+    "phrases": [
+      "client",
+      "clientèle",
+      "interlocuteur",
+      "intervention chez",
+      "chez les professionnels"
+    ],
+    "related": [
+      "client",
+      "comm"
+    ],
+    "definition": "Comprendre une demande et expliquer l’intervention ou la réponse."
+  },
+  {
+    "id": "diagnosis",
+    "title": "Rechercher la cause d’un problème",
+    "phrases": [
+      "diagnostic",
+      "diagnostiquer",
+      "rechercher la panne",
+      "cause du problème",
+      "chercher pourquoi"
+    ],
+    "related": [
+      "diagnosis",
+      "quality"
+    ],
+    "definition": "Examiner des indices et tester des causes possibles."
+  },
+  {
+    "id": "autonomy",
+    "title": "Organiser une intervention en autonomie",
+    "phrases": [
+      "itinérant",
+      "itinérante",
+      "autonomie",
+      "autonome",
+      "organisais ma tournée",
+      "organiser mon intervention"
+    ],
+    "related": [
+      "coord",
+      "autonomy"
+    ],
+    "definition": "Préparer et conduire son intervention dans son périmètre."
+  },
+  {
+    "id": "teach",
+    "title": "Accompagner la prise en main d’un outil",
+    "phrases": [
+      "former",
+      "formation des clients",
+      "montrer comment",
+      "apprendre à quelqu’un",
+      "expliquer comment",
+      "accompagner un débutant"
+    ],
+    "related": [
+      "teach",
+      "comm"
+    ],
+    "definition": "Aider une personne à comprendre et à refaire une action."
+  },
+  {
+    "id": "resin",
+    "title": "Préparer une impression 3D résine",
+    "phrases": [
+      "résine",
+      "lychee",
+      "chitubox",
+      "supports d’impression",
+      "post-traitement"
+    ],
+    "related": [
+      "resin",
+      "model3d"
+    ],
+    "definition": "Préparer une pièce, contrôler sa fabrication et son post-traitement."
+  },
+  {
+    "id": "editorial",
+    "title": "Structurer un contenu pour un public",
+    "phrases": [
+      "support pédagogique",
+      "cartes",
+      "deck",
+      "contenu pour",
+      "rédiger un guide",
+      "organiser les règles"
+    ],
+    "related": [
+      "editorial",
+      "comm"
+    ],
+    "definition": "Construire un support cohérent pour un usage et un public."
+  },
+  {
+    "id": "rights",
+    "title": "Identifier les droits à vérifier",
+    "phrases": [
+      "licence",
+      "droits de vente",
+      "droits commerciaux",
+      "autorisation de diffusion",
+      "droits d’auteur"
+    ],
+    "related": [
+      "rights",
+      "distribution"
+    ],
+    "definition": "Repérer les autorisations nécessaires avant une diffusion."
+  },
+  {
+    "id": "market",
+    "title": "Vérifier une demande solvable",
+    "phrases": [
+      "étude de marché",
+      "tester la demande",
+      "besoin client",
+      "acheteurs potentiels",
+      "interroger des clients"
+    ],
+    "related": [
+      "market",
+      "sales"
+    ],
+    "definition": "Vérifier que des personnes ont un besoin et sont prêtes à payer."
+  },
+  {
+    "id": "pricing",
+    "title": "Calculer un prix et un seuil de rentabilité",
+    "phrases": [
+      "marge",
+      "prix de revient",
+      "seuil de rentabilité",
+      "coût de production",
+      "coûts",
+      "rentabilité"
+    ],
+    "related": [
+      "pricing",
+      "finance"
+    ],
+    "definition": "Relier le prix, les coûts, le temps et le nombre de ventes nécessaire."
+  },
+  {
+    "id": "sales",
+    "title": "Présenter une offre et obtenir des ventes",
+    "phrases": [
+      "vendre",
+      "vente",
+      "prospect",
+      "commercialiser",
+      "argumentaire",
+      "client payant"
+    ],
+    "related": [
+      "sales",
+      "market"
+    ],
+    "definition": "Présenter une valeur utile et conduire une démarche de vente."
+  },
+  {
+    "id": "distribution",
+    "title": "Choisir un canal de vente adapté",
+    "phrases": [
+      "google play",
+      "boutique",
+      "ko-fi",
+      "kofi",
+      "canal de vente",
+      "distribution"
+    ],
+    "related": [
+      "distribution",
+      "sales"
+    ],
+    "definition": "Comparer où vendre et les conditions du canal retenu."
+  },
+  {
+    "id": "finance",
+    "title": "Suivre la trésorerie et les coûts",
+    "phrases": [
+      "trésorerie",
+      "budget",
+      "chiffre d’affaires",
+      "charges",
+      "prévisionnel",
+      "recettes"
+    ],
+    "related": [
+      "finance",
+      "pricing"
+    ],
+    "definition": "Distinguer recettes, dépenses, marge et argent disponible."
+  },
+  {
+    "id": "fdm",
+    "title": "Préparer et contrôler une impression FDM",
+    "phrases": [
+      "fdm",
+      "filament",
+      "orca slicer",
+      "prusaslicer",
+      "bambu studio",
+      "cura"
+    ],
+    "related": [
+      "fdm",
+      "model3d"
+    ],
+    "definition": "Préparer le tranchage puis contrôler une impression à filament."
+  },
+  {
+    "id": "model3d",
+    "title": "Modéliser un objet 3D original",
+    "phrases": [
+      "fusion 360",
+      "blender",
+      "modéliser",
+      "modélisation",
+      "conception 3d",
+      "dessiner en 3d"
+    ],
+    "related": [
+      "model3d",
+      "prototype"
+    ],
+    "definition": "Concevoir un modèle adapté à son usage et à sa fabrication."
+  }
+]

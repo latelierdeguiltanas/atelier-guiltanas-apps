@@ -25,3 +25,17 @@
 - Publication et exécution du workflow quotidien sont vérifiées séparément après commit. Une publication réussie ne valide pas la mise à jour d’une ancienne PWA installée.
 
 Recette reproductible : emploi/tests/README.md et trois scripts de tests locaux (données fictives uniquement).
+
+## Lot compétences V3
+
+- Dictée Web Speech testée avec un émetteur simulé dans Chromium : texte reçu, conservé, arrêt, puis propositions locales citant le récit. Micro réel et service de reconnaissance vocal du téléphone non testés.
+- Récit positif, souhaits d’apprentissage, négations, travail délégué à l’IA et planning confié à la hiérarchie contrôlés. Les règles ne constituent pas une analyse sémantique exhaustive ; elles peuvent manquer des compétences ou proposer une piste inexacte à rejeter.
+- Import de fiches fictives idempotent : aucun doublon ni écrasement des choix existants. Confirmation de maîtrise et plaisir d’usage séparés, sans niveau chiffré inventé.
+- Rapprochement expliqué avec des métiers, sans annonces en première vue ni pourcentage d’employabilité. Passage métier → formation → usage croisé testé en modales.
+- Filtres 3D/résine, certifications, notes publiées et informations PSE testés. Dix-huit pistes au catalogue ; les Cnam conditionnelles ne sont pas déclarées disponibles à distance.
+- Calcul exploratoire de marge et de point mort testé sur valeurs positives, négatives et marge insuffisante. Ce calcul ne remplace pas un prévisionnel fiscal.
+- Compétences confirmées choisies dans un brouillon de CV, vrai PDF créé puis réimporté : texte et exemples retrouvés.
+- Vue mobile 390×844 et bureau 1280×800 sans débordement horizontal global. Captures relues. La dictée et le partage doivent encore être essayés sur l’Android physique.
+- Régression : import DOCX, migration d’un ancien coffre sans le supprimer, reprise des notes de formation, sauvegarde chiffrée, restauration et retour sans connexion testés sous Chromium.
+- Les fiches personnelles réelles ne figurent pas dans les fixtures ni dans le code publié ; elles sont livrées en fichier privé à importer. Le transfert automatique par pont Supabase a été refusé par l’approbation automatique ; payload distant supprimé, table dédiée supprimée, endpoint rendu inerte sous vérification JWT. Aucun contournement de ce refus n’est utilisé par l’application.
+- Collecte automatique CEA suspendue (workflow manuel uniquement) pendant la phase d’exploration demandée ; anciennes offres conservées.

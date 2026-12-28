@@ -1,12 +1,6 @@
 name: Emploi - collecte des offres CEA
+# Collecte suspendue pendant l’exploration des métiers ; relance manuelle seulement.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'emploi/scripts/collect_offers.py'
-      - '.github/workflows/emploi-offres.yml'
-  schedule:
-    - cron: '17 6 * * *'
   workflow_dispatch:
 permissions:
   contents: write

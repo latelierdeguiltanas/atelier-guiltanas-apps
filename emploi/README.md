@@ -24,7 +24,7 @@ Douze fiches : IA, vente, Fusion, Blender, FDM, résine et gestion de projet. Us
 
 emploi/scripts/collect_offers.py lit le RSS officiel CEA PACA (20 dernières offres observées), conserve uniquement des métadonnées et accumule les liens sur 90 jours. Ce n’est pas tout le stock et une annonce conservée peut avoir expiré. Dernière présence dans le flux et date de collecte enregistrées. Les portails directs ITER, F4E, Assystem, Onet et Orano sont distingués ; aucune aspiration de ces portails n’est annoncée. France Travail et Indeed restent des recherches complémentaires. En panne réseau, la copie précédente et les offres personnelles sont conservées.
 
-Le workflow séparé .github/workflows/emploi-offres.yml collecte quotidiennement et relance pages.yml via workflow_dispatch. Il ne modifie que emploi/offres.json. Le workflow Pages existant reste inchangé. Le bouton Actualiser charge la dernière collecte publiée, sans déclencher le serveur.
+Le workflow séparé .github/workflows/emploi-offres.yml est désormais manuel : la collecte quotidienne est suspendue pendant l’exploration des métiers. Une relance manuelle peut republier via pages.yml. Il ne modifie que emploi/offres.json. Le workflow Pages existant reste inchangé. Le bouton Actualiser charge la dernière collecte publiée, sans déclencher le serveur.
 
 ## Dépendances locales
 
@@ -33,3 +33,15 @@ PDF.js 3.11.174 (Apache-2.0), Mammoth 1.8.0 (BSD-2-Clause), jsPDF 2.5.2 (MIT) co
 ## Périmètre
 
 Modifications de l’outil sous emploi/, nouveau workflow de collecte isolé et raccourci dans centre-synchronisation/index.html. Aucune modification de Forge, du budget ou des autres applications. Les contrôles et limitations sont consignés dans emploi/VALIDATION.md.
+
+## Parcours compétences V3 — 28/12/2026
+
+L’accueil CV propose récit oral, fiches de compétences, composition du CV et partage. Dictée via Web Speech quand disponible (peut utiliser le service du navigateur) ; sinon micro du clavier. Enregistrement audio privé séparé sans transcription automatique. Le repérage de compétences est une analyse locale par règles linguistiques avec extraits cités, pas une IA générative connectée. Aucun niveau n’est automatiquement validé. Une contribution déléguée à l’IA ne devient pas de la programmation personnelle. Les compétences sont confirmées et appréciées séparément.
+
+skills-v3.js apporte fiches en modales, intérêts, rapprochements expliqués avec sept pistes de métiers, formations intégrées au salarié et à l’Atelier, calcul exploratoire de rentabilité et démarche PSE. Les annonces restent secondaires. Les rapprochements ne sont pas un score d’employabilité ni une nomenclature officielle ROME. Seules les compétences confirmées entrent dans le générateur du CV.
+
+Le fichier privé emploi-skills-pack peut ajouter des propositions préparées par l’assistant et des repères PSE sans remplacer l’espace existant. Il n’est pas publié dans ce dépôt. Import idempotent : les choix déjà faits ne sont pas écrasés. Les montants PSE personnels ne figurent pas dans le code.
+
+Dix-huit pistes de formation documentées, dont des alternatives 3D supplémentaires et des pistes Cnam conditionnelles (session et modalité à confirmer). Les filtres distinguent certification RS, titre RNCP et attestation, distanciel confirmé, FDM et résine. Les notes sont celles d’organismes, datées et contextualisées ; aucun classement indépendant n’est annoncé. Un tarif sur devis n’est jamais converti en zéro. Marseille est exclue ; les lieux annoncés ailleurs ne constituent pas une modalité locale retenue.
+
+Un pont distant de préremplissage a été désactivé après refus automatique du contrôle de transfert de données : endpoint inerte sous JWT, dossier privé distant supprimé. L’application utilise uniquement l’import local et ne contacte pas ce pont.
