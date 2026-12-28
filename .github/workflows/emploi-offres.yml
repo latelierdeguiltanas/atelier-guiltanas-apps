@@ -1,0 +1,54 @@
+name: Emploi - collecte des offres CEA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'emploi/scripts/collect_offers.py'
+      - '.github/workflows/emploi-offres.yml'
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: emploi-offres
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Lire le flux officiel et conserver les résultats précédents
+        id: collect
+        continue-on-error: true
+        run: python emploi/scripts/collect_offers.py
+      - name: Enregistrer seulement la collecte publique Emploi
+        id: commit
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- emploi/offres.json
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            git commit -m 'emploi: actualiser les métadonnées du flux CEA'
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Republier avec le workflow Pages existant
+        if: steps.commit.outputs.changed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({owner: context.repo.owner, repo: context.repo.repo, workflow_id: 'pages.yml', ref: 'main'});
+      - name: Signaler une collecte indisponible
+        if: steps.collect.outcome == 'failure'
+        run: exit 1

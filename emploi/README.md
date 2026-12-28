@@ -1,47 +1,35 @@
-# Espace Emploi
+# Espace Emploi personnel
 
-Espace professionnel : suivi de reconversion, formations, Atelier et emploi salarié.
+Accès : https://latelierdeguiltanas.github.io/atelier-guiltanas-apps/emploi/
 
-## Accès
+## Parcours mobile
 
-https://latelierdeguiltanas.github.io/atelier-guiltanas-apps/emploi/
+Quatre onglets distincts : Mon CV, Mon emploi salarié, Mes compétences Atelier, Mes financements. Sous-rubriques courtes, listes de quatre éléments avec pagination. Aucun compte à créer. Aucune formation de programmation imposée.
 
-## Outils
+## Données et récupération
 
-- Capture des idées et trois priorités actives au maximum.
-- Formations, programmes, coûts, accords et pièces justificatives.
-- Réalisations et inventaire d’expériences pour préparer des CV ciblés.
-- Versions des CV, lettres de motivation, offres et candidatures.
-- Revenus réels et hypothèses distingués : emploi / reclassement et Atelier.
-- Annuaire de ressources et examen des exigences d’un poste.
+IndexedDB emploi-professionnel-vaults version 2 conserve les anciens coffres sans les modifier. Le nouvel espace utilise une clé AES-GCM locale, sauvegardée dans le magasin device. Il s’ouvre automatiquement : ce mode ne constitue pas un contrôle d’accès contre une personne utilisant le même navigateur. Aucun document privé n’est envoyé dans GitHub. Les anciennes données nécessitent leur ancien mot de passe une fois pour être récupérées ; l’ancien coffre reste intact.
 
-## Première utilisation
+Sauvegarde portable chiffrée avec un mot de passe choisi à l’export (12 caractères minimum). Restaurer une sauvegarde remplace seulement le nouvel espace après confirmation. Pas de synchronisation distante automatique. Effacer les données du navigateur sans sauvegarde fait perdre les données et la clé.
 
-1. Ouvrir le lien et créer son espace local avec un mot de passe.
-2. Charger le plan de départ depuis le tableau de bord.
-3. Restaurer une sauvegarde personnelle si elle existe, ou compléter son inventaire.
-4. Exporter régulièrement l’espace chiffré depuis Sauvegarde.
+## CV
 
-Le contenu personnel est chiffré sur cet appareil. Le mot de passe ne peut pas être récupéré. Une sauvegarde chiffrée permet de transférer le dossier vers un autre navigateur ou appareil. Aucune synchronisation distante n’est activée par défaut. Les connexions optionnelles exigent un service dédié configuré.
+Import local de PDF avec couche texte, DOCX et TXT. Extraction déterministe et propositions à relire ; pas d’OCR, pas d’inférence de compétences ni de diplôme. Les PDF scannés sont conservés sans prétendre en extraire le contenu. Avant intégration, une version antérieure du CV est archivée. Bibliothèque de missions sélectionnables. Création d’un vrai PDF local ; partage de fichier via Web Share si pris en charge, sinon téléchargement puis pièce jointe manuelle. L’outil n’envoie pas d’email automatiquement et mailto ne peut pas joindre un fichier. Aide IA : prépare un brief texte à transmettre volontairement, sans coordonnées directes.
 
-Le code de l’outil est public ; il ne contient ni CV, ni coordonnées, ni dossier de reclassement, ni revenus personnels. Ne jamais déposer de sauvegardes ou documents personnels dans ce dossier GitHub.
+## Formations
 
-## Installation et hors connexion
+Douze fiches : IA, vente, Fusion, Blender, FDM, résine et gestion de projet. Usages salarié / Atelier / communs ajustables. Sources, durée, tarif HT/TTC ou statut TVA, certificat exact et réserves visibles. Budget PSE inconnu tant que non renseigné. Aucun accord automatique : demande, accord écrit référencé, refus ou hors PSE distingués. CPF séparé, jamais présumé accepté après un refus PSE. Les tarifs publics ne sont pas additionnés avec des devis. Les montants approuvés ne comptent que pour les formations gardées ; contrôles de dépassement du devis.
 
-Le manifeste et le service worker sont limités au dossier emploi/. Après une première visite en ligne, l’interface peut être ouverte hors connexion. Les ressources et sites externes restent accessibles uniquement en ligne. L’installation sur l’écran d’accueil dépend du navigateur.
+## Offres
 
-## Publication isolée
+emploi/scripts/collect_offers.py lit le RSS officiel CEA PACA (20 dernières offres observées), conserve uniquement des métadonnées et accumule les liens sur 90 jours. Ce n’est pas tout le stock et une annonce conservée peut avoir expiré. Dernière présence dans le flux et date de collecte enregistrées. Les portails directs ITER, F4E, Assystem, Onet et Orano sont distingués ; aucune aspiration de ces portails n’est annoncée. France Travail et Indeed restent des recherches complémentaires. En panne réseau, la copie précédente et les offres personnelles sont conservées.
 
-Les fichiers ajoutés sont exclusivement sous emploi/. Aucun fichier ni réglage des applications existantes n’est modifié. La publication utilise le workflow Pages déjà présent.
+Le workflow séparé .github/workflows/emploi-offres.yml collecte quotidiennement et relance pages.yml via workflow_dispatch. Il ne modifie que emploi/offres.json. Le workflow Pages existant reste inchangé. Le bouton Actualiser charge la dernière collecte publiée, sans déclencher le serveur.
 
-## Parcours simplifié
+## Dépendances locales
 
-L’accueil propose une prochaine étape et une capture d’idées. La navigation quotidienne comporte seulement Mon cap, Mes formations et Mes dossiers. Les formations prioritaires portent sur l’usage de l’IA et la vente, sans objectif de programmation. Les suivis détaillés et données existantes restent disponibles dans Mes dossiers.
+PDF.js 3.11.174 (Apache-2.0), Mammoth 1.8.0 (BSD-2-Clause), jsPDF 2.5.2 (MIT) conservés sous vendor/. Ils ne contactent pas de service IA et traitent le fichier dans le navigateur. Les imports et PDF nécessitent une première visite en ligne pour le cache hors connexion.
 
-## Formations vérifiées le 26 décembre 2026
+## Périmètre
 
-Dix formations concrètes sont documentées dans formations.json et intégrées à l’interface hors connexion. Les tarifs gardent leur qualification HT, hors TVA ou non précisée par l’organisme. Les certifications RS sont distinguées des attestations. Les divergences entre une page commerciale et France compétences sont signalées ; aucune session ou prise en charge n’est présumée. Les statuts et notes personnels antérieurs sont conservés sans écrasement par les nouvelles données du catalogue.
-
-## Modalités et 3D
-
-Sélection à distance ou en présentiel Aix–Pertuis ; Formaltic identifié à Aix-les-Milles. Modélisation Fusion, Blender et impression FDM distinguées. Filtre 3D et FDM et filtre présentiel à Aix. Aucun lieu à Pertuis ni financement présumé. Les licences commerciales et les heures pratiques sur machine restent à confirmer au devis.
+Modifications de l’outil sous emploi/, nouveau workflow de collecte isolé et raccourci dans centre-synchronisation/index.html. Aucune modification de Forge, du budget ou des autres applications. Les contrôles et limitations sont consignés dans emploi/VALIDATION.md.
