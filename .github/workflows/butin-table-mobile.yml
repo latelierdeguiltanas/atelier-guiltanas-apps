@@ -250,6 +250,24 @@ jobs:
                 c=await state();assert.equal(c.funds.treasury,beforeRepeat-200);assert.equal(c.expensePresets.length,1);
                 await page.reload();c=await state();assert.equal(c.items.find(i=>i.name==='Potion médicale').qty,4);assert.equal(c.expensePresets[0].name,'Entretien');
                 console.log(width+'x'+height+' : V0.6 stock à zéro, achat, consommation groupée, historique, export, dépense habituelle : OK');
+                // V0.7 : troc atomique avec différence créditée.
+                await page.getByRole('button',{name:'▣ Objets',exact:true}).click();
+                await page.getByRole('button',{name:'Actions de butin',exact:true}).click();
+                await dialog.getByRole('button',{name:/Échange \/ troc/}).click();
+                await dialog.getByLabel('Échanger Batterie',{exact:true}).check();
+                await dialog.getByLabel('Quantité donnée 2',{exact:true}).fill('2');
+                await dialog.getByLabel('Valeur donnée 2',{exact:true}).fill('4');
+                await dialog.getByLabel('Nom de l’objet 1',{exact:true}).fill('Filtre');
+                await dialog.getByLabel('Valeur unitaire 1',{exact:true}).fill('3');
+                assert.match(await dialog.locator('#comfort-preview').innerText(),/À encaisser : 5 po/);
+                let beforeTrade=c.funds.treasury;
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.funds.treasury,beforeTrade+500);assert.equal(c.items.find(i=>i.name==='Batterie').qty,1);assert.equal(c.items.find(i=>i.name==='Filtre').qty,1);
+                await page.getByRole('button',{name:'◈ Butin',exact:true}).click();
+                await page.getByRole('button',{name:'↶ Annuler',exact:true}).click();
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.funds.treasury,beforeTrade);assert.equal(c.items.find(i=>i.name==='Batterie').qty,3);assert.equal(c.items.some(i=>i.name==='Filtre'),false);
+                console.log(width+'x'+height+' : V0.7 troc, compensation et annulation atomique : OK');
                 assert.deepEqual(errors,[]);
                 console.log(width+'x'+height+' : V0.5 achats, ventes, préparation, partage en valeur, dépense et consommable : OK');
                 await context.close();
