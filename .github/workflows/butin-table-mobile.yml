@@ -231,7 +231,7 @@ jobs:
                 await dialog.getByRole('button',{name:'Partager inventaire',exact:true}).click();
                 await dialog.locator('#submit').click();
                 const inventory=await dialog.getByLabel('Texte à partager').inputValue();
-                assert.match(inventory,/Potion médicale/);assert.doesNotMatch(inventory,/Batterie|Bravo|Charlie/);
+                assert.match(inventory,/Objet non identifié/);assert.doesNotMatch(inventory,/Potion médicale|Batterie|Bravo|Charlie/);
                 await dialog.getByRole('button',{name:'Fermer',exact:true}).first().click();
                 await page.getByRole('button',{name:'◈ Butin',exact:true}).click();
                 await page.getByRole('button',{name:'Dépenser',exact:true}).click();
