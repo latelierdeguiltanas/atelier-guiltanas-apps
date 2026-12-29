@@ -1,0 +1,90 @@
+name: Butin de Table - écran mobile et partage direct
+on:
+  push:
+    paths:
+      - 'coffre-de-table/index.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Tester en Chromium aux tailles d'écran de téléphone
+        run: |
+          python3 -m http.server 4173 --directory "$PWD" >/tmp/butin-http.log 2>&1 &
+          sleep 2
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              for(const [width,height] of [[360,640],[390,844],[412,915],[1280,800]]){
+                const context=await browser.newContext({viewport:{width,height},isMobile:width<600,hasTouch:width<600,deviceScaleFactor:1});
+                const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+                const state=()=>page.evaluate(()=>{let s=JSON.parse(localStorage.getItem('guiltanas.coffre.v1'));return s.campaigns.find(c=>c.id===s.active)});
+                await page.goto('http://localhost:4173/coffre-de-table/');
+                const dialog=page.locator('dialog');
+                for(let i=1;i<=6;i++){
+                  await page.getByRole('button',{name:'Ajouter un personnage',exact:true}).click();
+                  await dialog.getByLabel('Nom du personnage').fill('Joueur '+i);
+                  await dialog.getByLabel('Classe / rôle (facultatif)').fill('Éclaireur');
+                  await dialog.getByRole('button',{name:'Ajouter',exact:true}).click();
+                }
+                async function findCoins(n,route){
+                  await page.getByRole('button',{name:'Pièces trouvées',exact:true}).click();
+                  await dialog.getByLabel('Or (po)').fill(String(n));
+                  await dialog.locator('input[name=route][value="'+route+'"]').check();
+                  await dialog.locator('#submit').click();
+                  assert.equal(await dialog.isVisible(),false);
+                }
+                await findCoins(7,'pool');
+                await findCoins(25,'split');
+                let c=await state();
+                assert.equal(c.funds.pool,700);
+                assert.equal(c.funds.treasury,4);
+                assert.deepEqual(c.members.map(m=>m.balance),Array(6).fill(416));
+                await page.getByRole('button',{name:'Répartir',exact:true}).click();
+                assert.equal(await dialog.isVisible(),false);
+                c=await state();assert.equal(c.funds.pool,0);assert.equal(c.funds.treasury,8);assert.deepEqual(c.members.map(m=>m.balance),Array(6).fill(532));
+                await findCoins(10,'treasury');c=await state();assert.equal(c.funds.treasury,1008);
+                for(let i=1;i<=3;i++){await page.getByRole('button',{name:'Objet trouvé',exact:true}).click();await dialog.getByLabel('Nom de l’objet').fill('Objet '+i);await dialog.getByRole('button',{name:'Ajouter l’objet'}).click()}
+                const layout=await page.evaluate(()=>{const main=document.querySelector('#main'),p=document.querySelector('#party'),r=e=>{let b=e.getBoundingClientRect();return {top:b.top,bottom:b.bottom,left:b.left,right:b.right}};return {viewport:{height:innerHeight,width:innerWidth},body:document.body.scrollHeight,main:{height:main.clientHeight,scroll:main.scrollHeight},party:r(p),players:[...p.querySelectorAll('.mini-player')].map(r),actions:[...document.querySelectorAll('.fastactions button')].map(r),loot:[...document.querySelectorAll('.board-lootrow')].map(r),section:r(document.querySelector('.board-objects')),last:r(document.querySelector('.lastbar')),nav:r(document.querySelector('nav'))}});
+                console.log(width+'x'+height+' : '+JSON.stringify(layout));
+                assert.equal(layout.players.length,6);
+                assert.ok(layout.players.every(r=>r.top>=0&&r.bottom<=layout.viewport.height));
+                assert.ok(layout.actions.every(r=>r.top>=0&&r.bottom<=layout.nav.top));
+                assert.ok(layout.loot.every(r=>r.bottom<=layout.section.bottom+2),'Objets coupés');
+                assert.ok(layout.last.bottom<=layout.nav.top+2,'Dernière action sous la navigation');
+                assert.ok(layout.body<=layout.viewport.height+2,'Scroll de page');
+                assert.ok(layout.main.scroll<=layout.main.height+2,'Scroll dans l’accueil');
+                await page.screenshot({path:'butin-'+width+'x'+height+'.png'});
+                for(const name of ['▣ Objets','≡ Journal','⚙ Table','◈ Butin']){
+                  await page.getByRole('button',{name,exact:true}).click();
+                  assert.equal(await page.locator('#party .mini-player').count(),6);
+                  assert.ok(await page.locator('#party').isVisible());
+                }
+                await page.reload();assert.equal((await state()).funds.treasury,1008);assert.equal(await page.locator('.mini-player').count(),6);
+                assert.deepEqual(errors,[]);
+                if(width===390){await page.evaluate(()=>navigator.serviceWorker.ready);await context.setOffline(true);await page.reload();assert.equal((await state()).funds.treasury,1008);assert.equal(await page.locator('.mini-player').count(),6);await context.setOffline(false);console.log('Rechargement hors connexion réussi en Chromium')}
+                await context.close();
+              }
+              console.log('4 tailles, 6 personnages visibles, ajout et partage direct, caisse, navigation et persistance : OK');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures-reelles-butin
+          path: butin-*.png
+          if-no-files-found: ignore
