@@ -34,6 +34,15 @@ jobs:
                 const state=()=>page.evaluate(()=>{let s=JSON.parse(localStorage.getItem('guiltanas.coffre.v1'));return s.campaigns.find(c=>c.id===s.active)});
                 await page.goto('http://localhost:4173/coffre-de-table/');
                 const dialog=page.locator('dialog');
+                async function visualZones(expected){
+                  const zones=await dialog.locator('.tx-zone').evaluateAll(nodes=>nodes.map(n=>({role:n.dataset.zone,color:getComputedStyle(n.querySelector('.tx-head')).backgroundColor,symbol:n.querySelector('.tx-icon').textContent,heading:n.querySelector('h3').textContent})));
+                  assert.deepEqual(zones.map(z=>z.role),expected);
+                  assert.equal(new Set(zones.map(z=>z.color)).size,expected.length);
+                  assert.equal(new Set(zones.map(z=>z.symbol)).size,expected.length);
+                  assert.ok(zones.every(z=>z.heading.length>0));
+                  assert.ok(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+2),'Pas de défilement horizontal');
+                }
+
                 for(let i=1;i<=6;i++){
                   await page.getByRole('button',{name:'Ajouter un personnage',exact:true}).click();
                   await dialog.getByLabel('Nom du personnage').fill('Joueur '+i);
@@ -42,6 +51,7 @@ jobs:
                 }
                 async function findCoins(n,route){
                   await page.getByRole('button',{name:'Pièces trouvées',exact:true}).click();
+                  await visualZones(['in','dest','result']);
                   await dialog.getByLabel('Or (po)').fill(String(n));
                   await dialog.locator('input[name=route][value="'+route+'"]').check();
                   await dialog.locator('#submit').click();
@@ -135,7 +145,9 @@ jobs:
                 await dialog.getByLabel('Donner les objets à').selectOption({label:'Alpha'});
                 await dialog.getByLabel('Nom de l’objet 1',{exact:true}).fill('Potion médicale');
                 await dialog.getByLabel('Quantité objet 1',{exact:true}).fill('3');
+                await visualZones(['out','in','result']);
                 await dialog.getByLabel('Prix unitaire 1',{exact:true}).fill('5');
+                await page.screenshot({path:'butin-achat-'+width+'x'+height+'.png'});
                 assert.match(await dialog.locator('#comfort-preview').innerText(),/15 po/);
                 await dialog.locator('#submit').click();
                 c=await state();assert.equal(c.funds.treasury,8500);assert.equal(c.items[0].qty,3);assert.equal(c.items[0].owner,c.members[0].id);
@@ -151,11 +163,15 @@ jobs:
                 await page.getByRole('button',{name:'▣ Objets',exact:true}).click();
                 await page.getByRole('button',{name:'Actions de butin',exact:true}).click();
                 await dialog.getByRole('button',{name:/Vendre plusieurs objets/}).click();
+                await visualZones(['out','in','result']);
+                assert.equal(await dialog.locator('.sale-row').nth(1).locator('.sale-fields').isVisible(),false);
                 await dialog.locator('input[name=sale_1]').check();
+                assert.equal(await dialog.locator('.sale-row').nth(1).locator('.sale-fields').isVisible(),true);
                 await dialog.getByLabel('Quantité à vendre 1',{exact:true}).fill('1');
                 await dialog.locator('input[name=sale_2]').check();
                 await dialog.getByLabel('Destination des pièces').selectOption('split');
                 assert.match(await dialog.locator('#sale-total').innerText(),/75 po/);
+                await page.screenshot({path:'butin-vente-'+width+'x'+height+'.png'});
                 await dialog.locator('#submit').click();
                 c=await state();assert.equal(c.items.length,2);assert.equal(c.items.find(i=>i.name==='Épée').qty,1);assert.deepEqual(c.members.map(m=>m.balance),[2500,2500,2500]);assert.equal(c.funds.pool,20000);
                 await page.getByRole('button',{name:'◈ Butin',exact:true}).click();
@@ -184,7 +200,9 @@ jobs:
                 c=await state();assert.equal(c.funds.pool,2500);assert.equal(c.items.find(i=>i.name==='Épée').owner,c.members[0].id);let balances=c.members.map(m=>m.balance);
                 assert.equal(balances.reduce((a,b)=>a+b,0),27500);
                 await page.getByRole('button',{name:'Dépenser',exact:true}).click();
+                await visualZones(['out','result']);
                 await dialog.getByRole('button',{name:'Dépense collective',exact:true}).click();
+                await visualZones(['out','dest','result']);
                 await dialog.getByLabel('Or (po)').fill('9');
                 await dialog.locator('#submit').click();
                 c=await state();assert.deepEqual(c.members.map(m=>m.balance),balances.map(n=>n-300));
@@ -264,12 +282,20 @@ jobs:
                 await page.getByRole('button',{name:'▣ Objets',exact:true}).click();
                 await page.getByRole('button',{name:'Actions de butin',exact:true}).click();
                 await dialog.getByRole('button',{name:/Échange \/ troc/}).click();
+                await visualZones(['out','in','dest','result']);
                 await dialog.getByLabel('Échanger Batterie',{exact:true}).check();
                 await dialog.getByLabel('Quantité donnée 2',{exact:true}).fill('2');
                 await dialog.getByLabel('Valeur donnée 2',{exact:true}).fill('4');
                 await dialog.getByLabel('Nom de l’objet 1',{exact:true}).fill('Filtre');
                 await dialog.getByLabel('Valeur unitaire 1',{exact:true}).fill('3');
                 assert.match(await dialog.locator('#comfort-preview').innerText(),/À encaisser : 5 po/);
+                assert.ok(await dialog.locator('#comfort-preview .tx-total.tx-credit').isVisible());
+                await page.screenshot({path:'butin-troc-'+width+'x'+height+'.png'});
+                await dialog.getByLabel('Valeur unitaire 1',{exact:true}).fill('9');
+                assert.match(await dialog.locator('#comfort-preview').innerText(),/À payer : 1 po/);
+                assert.ok(await dialog.locator('#comfort-preview .tx-total.tx-debit').isVisible());
+                await dialog.getByLabel('Valeur unitaire 1',{exact:true}).fill('3');
+                console.log(width+'x'+height+' : V0.13 zones visuelles et signes de compensation : OK');
                 let beforeTrade=c.funds.treasury;
                 await dialog.locator('#submit').click();
                 c=await state();assert.equal(c.funds.treasury,beforeTrade+500);assert.equal(c.items.find(i=>i.name==='Batterie').qty,1);assert.equal(c.items.find(i=>i.name==='Filtre').qty,1);
