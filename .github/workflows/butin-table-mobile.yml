@@ -1,4 +1,4 @@
-name: Butin de Table - écran mobile et partage direct
+name: Butin de Table - recette mobile et actions de butin
 on:
   push:
     paths:
@@ -110,6 +110,95 @@ jobs:
                 await page.reload();assert.equal((await state()).funds.treasury,1008);assert.equal(await page.locator('.mini-player').count(),6);
                 assert.deepEqual(errors,[]);
                 if(width===390){await page.evaluate(()=>navigator.serviceWorker.ready);await context.setOffline(true);await page.reload();assert.equal((await state()).funds.treasury,1008);assert.equal(await page.locator('.mini-player').count(),6);await context.setOffline(false);console.log('Rechargement hors connexion réussi en Chromium')}
+                // A fresh table for all v0.5 shortcuts. Keep the v0.4 assertions above unchanged.
+                await page.getByRole('button',{name:'Nouvelle table',exact:true}).click();
+                await dialog.getByLabel('Nom de la campagne').fill('Recette V05');
+                await dialog.getByRole('button',{name:'Créer',exact:true}).click();
+                for(let name of ['Alpha','Bravo','Charlie']){
+                  await page.getByRole('button',{name:'Ajouter un personnage',exact:true}).click();
+                  await dialog.getByLabel('Nom du personnage').fill(name);
+                  await dialog.getByRole('button',{name:'Ajouter',exact:true}).click();
+                }
+                await findCoins(100,'treasury');await findCoins(200,'pool');
+                const openObject=()=>page.getByRole('button',{name:'Objet trouvé',exact:true}).click();
+                await openObject();await dialog.getByRole('button',{name:'Acheter',exact:true}).click();
+                await dialog.getByLabel('Donner les objets à').selectOption({label:'Alpha'});
+                await dialog.getByLabel('Nom de l’objet 1',{exact:true}).fill('Potion médicale');
+                await dialog.getByLabel('Quantité objet 1',{exact:true}).fill('3');
+                await dialog.getByLabel('Prix unitaire 1',{exact:true}).fill('5');
+                assert.match(await dialog.locator('#comfort-preview').innerText(),/15 po/);
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.funds.treasury,8500);assert.equal(c.items[0].qty,3);assert.equal(c.items[0].owner,c.members[0].id);
+                await openObject();await dialog.getByRole('button',{name:'Plusieurs',exact:true}).click();
+                await dialog.getByLabel('Nom de l’objet 1',{exact:true}).fill('Épée');
+                await dialog.getByLabel('Quantité objet 1',{exact:true}).fill('2');
+                await dialog.getByLabel('Valeur unitaire 1',{exact:true}).fill('50');
+                await dialog.getByRole('button',{name:'+ Ajouter une ligne',exact:true}).click();
+                await dialog.getByLabel('Nom de l’objet 2',{exact:true}).fill('Gemme');
+                await dialog.getByLabel('Valeur unitaire 2',{exact:true}).fill('25');
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.items.length,3);assert.equal(c.items[1].qty,2);
+                await page.getByRole('button',{name:'▣ Objets',exact:true}).click();
+                await page.getByRole('button',{name:'Actions de butin',exact:true}).click();
+                await dialog.getByRole('button',{name:/Vendre plusieurs objets/}).click();
+                await dialog.locator('input[name=sale_1]').check();
+                await dialog.getByLabel('Quantité à vendre 1',{exact:true}).fill('1');
+                await dialog.locator('input[name=sale_2]').check();
+                await dialog.getByLabel('Destination des pièces').selectOption('split');
+                assert.match(await dialog.locator('#sale-total').innerText(),/75 po/);
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.items.length,2);assert.equal(c.items.find(i=>i.name==='Épée').qty,1);assert.deepEqual(c.members.map(m=>m.balance),[2500,2500,2500]);assert.equal(c.funds.pool,20000);
+                await page.getByRole('button',{name:'◈ Butin',exact:true}).click();
+                await page.getByRole('button',{name:'Butins préparés',exact:true}).click();
+                await dialog.getByRole('button',{name:'+ Préparer',exact:true}).click();
+                await dialog.getByLabel('Nom du butin').fill('Caisse du cargo');
+                await dialog.getByLabel('Or (po)').fill('25');
+                await dialog.getByLabel('Bibliothèque / récents').selectOption({label:'Batterie'});
+                assert.equal(await dialog.getByLabel('Nom de l’objet 1',{exact:true}).inputValue(),'Batterie');
+                await dialog.getByLabel('Quantité objet 1',{exact:true}).fill('4');
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.funds.pool,20000);assert.equal(c.items.length,2);assert.equal(c.hoards[0].collected,false);
+                await page.getByRole('button',{name:'Butins préparés',exact:true}).click();
+                await dialog.getByRole('button',{name:'Récupérer',exact:true}).click();
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.funds.pool,22500);assert.equal(c.items.find(i=>i.name==='Batterie').qty,4);assert.equal(c.hoards[0].collected,true);
+                await page.getByRole('button',{name:'Butins préparés',exact:true}).click();
+                assert.equal(await dialog.getByRole('button',{name:'Récupérer',exact:true}).count(),0);
+                await dialog.getByRole('button',{name:'Fermer',exact:true}).first().click();
+                await page.getByRole('button',{name:'Partage personnalisé',exact:true}).click();
+                await dialog.getByRole('button',{name:'Équilibrer en valeur',exact:true}).click();
+                await dialog.getByLabel('Or (po)').fill('200');
+                await dialog.locator('select[name=fair_1]').selectOption({label:'Alpha'});
+                assert.match(await dialog.locator('#comfort-preview').innerText(),/Écart final/);
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.funds.pool,2500);assert.equal(c.items.find(i=>i.name==='Épée').owner,c.members[0].id);let balances=c.members.map(m=>m.balance);
+                assert.equal(balances.reduce((a,b)=>a+b,0),27500);
+                await page.getByRole('button',{name:'Dépenser',exact:true}).click();
+                await dialog.getByRole('button',{name:'Dépense collective',exact:true}).click();
+                await dialog.getByLabel('Or (po)').fill('9');
+                await dialog.locator('#submit').click();
+                c=await state();assert.deepEqual(c.members.map(m=>m.balance),balances.map(n=>n-300));
+                await page.getByRole('button',{name:'▣ Objets',exact:true}).click();
+                await page.locator('.itemlist-entry').filter({hasText:'Potion médicale'}).locator('.compact-listrow').click();
+                await dialog.getByRole('button',{name:'★ Épingler',exact:true}).click();
+                await dialog.getByRole('button',{name:'Utiliser −1',exact:true}).click();
+                c=await state();assert.equal(c.items.find(i=>i.name==='Potion médicale').qty,2);assert.equal(c.items.find(i=>i.name==='Potion médicale').pin,true);
+                await dialog.getByRole('button',{name:'Modifier',exact:true}).click();
+                await dialog.getByLabel('Statut',{exact:true}).selectOption('identify');
+                await dialog.getByLabel('Alerte de stock à (0 = désactivée)',{exact:true}).fill('2');
+                await dialog.locator('#submit').click();
+                await page.getByLabel('Emplacement',{exact:true}).selectOption('@low');
+                assert.equal(await page.locator('.itemlist-entry').count(),1);
+                await page.getByLabel('Emplacement',{exact:true}).selectOption('all');
+                await page.getByRole('button',{name:'Actions de butin',exact:true}).click();
+                await dialog.getByRole('button',{name:/Bibliothèque/}).click();
+                assert.ok(await dialog.getByText('Potion médicale',{exact:true}).isVisible());
+                await dialog.getByRole('button',{name:'Fermer',exact:true}).first().click();
+                await page.getByRole('button',{name:'◈ Butin',exact:true}).click();
+                assert.equal((await state()).hoards[0].collected,true);
+                await page.reload();c=await state();assert.equal(c.items.find(i=>i.name==='Potion médicale').qty,2);assert.equal(c.hoards[0].collected,true);
+                assert.deepEqual(errors,[]);
+                console.log(width+'x'+height+' : V0.5 achats, ventes, préparation, partage en valeur, dépense et consommable : OK');
                 await context.close();
               }
               console.log('4 tailles, 6 personnages visibles, partage direct égal, montants, pourcentages, caisse, navigation et persistance : OK');
