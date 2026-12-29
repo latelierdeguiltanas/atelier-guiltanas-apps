@@ -9,8 +9,8 @@ const nice=n=>Number(n||0).toLocaleString('fr-FR');
 const time=s=>{if(!s)return 'Aucune date';try{return new Date(s).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}catch{return 'Date inconnue'}};
 const repoFor=a=>model?.repos.find(r=>r.id===a.repo);
 const codePublic=a=>repoFor(a)?.visibility==='public';
-const names={overview:'Vue d’ensemble',projects:'Pilotage',applications:'Applications',repositories:'Dépôts GitHub',backend:'Supabase',usage:'Utilisation',devices:'Connexions'};
-const viewDescriptions={overview:'de ton écosystème',projects:'de l’Atelier',applications:'de l’Atelier',repositories:'& projets',backend:'& stockage',usage:'réelle des outils',devices:'& sauvegardes'};
+const names={business:'Entreprise',micro:'Micro-produits',overview:'Vue d’ensemble',projects:'Pilotage',applications:'Applications',repositories:'Dépôts GitHub',backend:'Supabase',usage:'Utilisation',devices:'Connexions'};
+const viewDescriptions={business:'de l’Atelier',micro:'commerciaux',overview:'de ton écosystème',projects:'de l’Atelier',applications:'de l’Atelier',repositories:'& projets',backend:'& stockage',usage:'réelle des outils',devices:'& sauvegardes'};
 const glossary={
 guide:{title:'Comprendre ton écosystème',content:'<p>Ton Atelier fonctionne comme une petite entreprise logicielle : <strong>GitHub conserve le code</strong>, <strong>GitHub Pages affiche les outils</strong>, <strong>Supabase partage les données</strong>, et les <strong>navigateurs gardent parfois des copies locales</strong>.</p><div class="story"><span>GitHub</span> → <span>Application web</span> ↔ <span>Supabase</span> ↔ <span>Autre appareil</span></div><p>Choisis ce que tu veux comprendre :</p><div class="guide-grid"><button data-term="repository">⌘ Dépôts & dossiers</button><button data-term="github">◈ Publication des sites</button><button data-term="supabase">◫ Base Supabase</button><button data-term="sync">⌁ Synchronisation</button><button data-term="session">▥ Mesurer les usages</button><button data-term="logs">▤ Journaux & erreurs</button><button data-term="access">◇ Identifiants & permissions</button><button data-term="privacy">♧ Public & commercial</button></div>'},
 
@@ -95,6 +95,7 @@ function setView(view,record=true){
  if(changed&&!routeRestoring)scrollTo({top:0,behavior:'smooth'});
  if(changed&&model)drawMap();
  if(changed&&record)pushRoute();
+ if(view==='business'||view==='micro')window.GuiltanasBusiness?.open(view);
 }
 
 function showHelp(which){currentHelpTopic=which;const d=glossary[which]||glossary.github;$('#term-title').textContent=d.title;$('#term-body').innerHTML=d.content;if(!$('#glossary').open)$('#glossary').showModal();pushRoute();}
@@ -779,6 +780,7 @@ async function load(){
   model=data;$('#locked').hidden=true;$('#content').hidden=false;$('#owner-logout').hidden=false;$('#owner-password-reset-open').hidden=false;
   $('#live-status').className='online ok';$('#live-status').innerHTML='<i></i> À jour';
   populate();await loadRegistry();
+  if(currentView==='business'||currentView==='micro')window.GuiltanasBusiness?.open(currentView);
   if(!routeRestoredOnce){routeRestoredOnce=true;if(history.state?.pilotage&&history.state?.route)restoreRoute(history.state.route)}
  }catch(e){
   $('#live-status').className='online bad';$('#live-status').innerHTML='<i></i> Indisponible';
