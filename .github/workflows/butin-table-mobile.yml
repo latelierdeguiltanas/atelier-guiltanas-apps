@@ -57,6 +57,40 @@ jobs:
                 assert.equal(await dialog.isVisible(),false);
                 c=await state();assert.equal(c.funds.pool,0);assert.equal(c.funds.treasury,8);assert.deepEqual(c.members.map(m=>m.balance),Array(6).fill(532));
                 await findCoins(10,'treasury');c=await state();assert.equal(c.funds.treasury,1008);
+                // Incoming 25 PO: 5 PO to a player, 20 PO in the shared loot.
+                await page.getByRole('button',{name:'Pièces trouvées',exact:true}).click();
+                await dialog.getByLabel('Or (po)').fill('25');
+                await dialog.locator('input[name=allocationMode][value=amount]').check();
+                await dialog.getByLabel('Montant pour Joueur 1',{exact:true}).fill('26');
+                assert.ok(await dialog.locator('#submit').isDisabled());
+                await dialog.getByLabel('Montant pour Joueur 1',{exact:true}).fill('5');
+                assert.match(await dialog.locator('#receive-preview').innerText(),/20 po/);
+                assert.ok(await dialog.locator('#submit').isEnabled());
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.funds.pool,2000);assert.equal(c.members[0].balance,1032);
+                // Split the remainder 80/20, refuse 110% before confirmation.
+                await page.getByRole('button',{name:'Partage personnalisé',exact:true}).click();
+                await dialog.locator('input[name=allocationMode][value=percent]').check();
+                await dialog.getByLabel('Pourcentage pour Joueur 2',{exact:true}).fill('80');
+                await dialog.getByLabel('Pourcentage pour Joueur 3',{exact:true}).fill('30');
+                assert.ok(await dialog.locator('#submit').isDisabled());
+                await dialog.getByLabel('Pourcentage pour Joueur 3',{exact:true}).fill('20');
+                assert.ok(await dialog.locator('#submit').isEnabled());
+                assert.match(await dialog.locator('#preview').innerText(),/16 po/);
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.funds.pool,0);assert.equal(c.members[1].balance,2132);assert.equal(c.members[2].balance,932);
+                // Incoming 25 PO directly split 80/20 without a second action.
+                await page.getByRole('button',{name:'Pièces trouvées',exact:true}).click();
+                await dialog.getByLabel('Or (po)').fill('25');
+                await dialog.locator('input[name=allocationMode][value=percent]').check();
+                await dialog.getByLabel('Pourcentage pour Joueur 1',{exact:true}).fill('80');
+                await dialog.getByLabel('Pourcentage pour Joueur 2',{exact:true}).fill('20');
+                assert.match(await dialog.locator('#receive-preview').innerText(),/20 po/);
+                assert.match(await dialog.locator('#receive-preview').innerText(),/5 po/);
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.funds.pool,0);assert.equal(c.members[0].balance,3032);assert.equal(c.members[1].balance,2632);assert.equal(c.funds.treasury,1008);
+                console.log(width+'x'+height+' : montant, 80/20, dépassements bloqués, validation unique : OK');
+
                 for(let i=1;i<=3;i++){await page.getByRole('button',{name:'Objet trouvé',exact:true}).click();await dialog.getByLabel('Nom de l’objet').fill('Objet '+i);await dialog.getByRole('button',{name:'Ajouter l’objet'}).click()}
                 const layout=await page.evaluate(()=>{const main=document.querySelector('#main'),p=document.querySelector('#party'),r=e=>{let b=e.getBoundingClientRect();return {top:b.top,bottom:b.bottom,left:b.left,right:b.right}};return {viewport:{height:innerHeight,width:innerWidth},body:document.body.scrollHeight,main:{height:main.clientHeight,scroll:main.scrollHeight},party:r(p),players:[...p.querySelectorAll('.mini-player')].map(r),actions:[...document.querySelectorAll('.fastactions button')].map(r),loot:[...document.querySelectorAll('.board-lootrow')].map(r),section:r(document.querySelector('.board-objects')),last:r(document.querySelector('.lastbar')),nav:r(document.querySelector('nav'))}});
                 console.log(width+'x'+height+' : '+JSON.stringify(layout));
@@ -78,7 +112,7 @@ jobs:
                 if(width===390){await page.evaluate(()=>navigator.serviceWorker.ready);await context.setOffline(true);await page.reload();assert.equal((await state()).funds.treasury,1008);assert.equal(await page.locator('.mini-player').count(),6);await context.setOffline(false);console.log('Rechargement hors connexion réussi en Chromium')}
                 await context.close();
               }
-              console.log('4 tailles, 6 personnages visibles, ajout et partage direct, caisse, navigation et persistance : OK');
+              console.log('4 tailles, 6 personnages visibles, partage direct égal, montants, pourcentages, caisse, navigation et persistance : OK');
             }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
