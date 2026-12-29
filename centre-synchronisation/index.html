@@ -2,16 +2,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#291548"><meta name="referrer" content="no-referrer">
 <title>Pilotage · Atelier de Guiltanas</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/pilotage-guiltanas-192.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="icons/pilotage-guiltanas-180.png?v=2"><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="stylesheet" href="pilotage.css?v=25"><link rel="stylesheet" href="business-panel.css?v=20261229-1">
-<style>
-.emploi-space-shortcut{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0;padding:20px;border:1px solid #cbd9ee;border-radius:20px;background:#f5f8ff;color:#18324e;text-decoration:none}.emploi-space-shortcut strong{display:block;font-size:1.15rem}.emploi-space-shortcut p{margin:6px 0 12px}.emploi-space-colors{display:flex;flex-wrap:wrap;gap:7px}.emploi-space-colors span{border-radius:8px;padding:5px 9px;font-weight:700;font-size:.8rem;background:var(--tint);color:var(--ink)}.emploi-space-open{padding:12px 16px;border-radius:12px;background:#2455bd;color:#fff;font-weight:700;white-space:nowrap}@media(max-width:600px){.emploi-space-shortcut{align-items:stretch;flex-direction:column}.emploi-space-open{text-align:center}}
-</style>
 </head><body>
 <div class="app">
 <aside class="rail" aria-label="Navigation">
   <div class="brand" title="L'Atelier de Guiltanas"><img class="brand-icon" src="icons/pilotage-guiltanas-192.png?v=2" alt="" aria-hidden="true"><div class="brand-label">ATELIER <em>GUILTANAS</em><small>POSTE DE PILOTAGE</small></div></div>
   <div class="rail-nav">
-<a class="navbtn" href="../emploi/" title="CV, emploi, formations et financements" style="text-decoration:none;color:inherit"><span class="navicon">▣</span><span>Mon espace Emploi</span></a>
-
     <button class="navbtn active" data-view="projects" title="Tes projets et créations"><span class="navicon">▦</span><span>Mes projets</span></button>
     <button class="navbtn business-nav" data-view="business" title="Suivi de l’entreprise"><span class="navicon">▣</span><span>Entreprise</span></button>
     <button class="navbtn business-nav" data-view="micro" title="Micro-produits commerciaux"><span class="navicon">◇</span><span>Micro-produits</span></button>
@@ -24,7 +19,7 @@
   <div class="rail-foot"><button id="open-guide" title="Comprendre l'écosystème">ⓘ <span>Comprendre</span></button><span class="rail-sub">v1 · cockpit</span></div>
 </aside>
 <div class="workspace">
-<header class="topbar"><div><div class="eyebrow">L’ATELIER DE GUILTANAS / PROJETS</div><h1 id="page-title">Pilotage <span class="slim">de l’Atelier</span></h1></div><div class="top-actions"><a class="backbtn" href="../emploi/" style="text-decoration:none;white-space:nowrap">Mon CV &amp; emploi</a><button class="backbtn" id="cockpit-back" aria-label="Retour à la vue précédente" title="Retour" hidden>‹</button><span class="online" id="live-status"><i></i> Connexion…</span><button class="installbtn" id="install-app" title="Installer le cockpit sur cet appareil"><span>⇩</span> Installer</button><button class="iconbtn" id="owner-password-reset-open" title="Changer ou réinitialiser mon mot de passe" aria-label="Réinitialiser mon mot de passe" hidden>🔑</button><button class="iconbtn" id="owner-logout" title="Se déconnecter de l’Atelier" hidden>⇥</button><button class="iconbtn" id="reload" title="Actualiser les données techniques" hidden>↻</button><button class="iconbtn" id="help" title="Lexique et fonctionnement">?</button></div></header>
+<header class="topbar"><div><div class="eyebrow">L’ATELIER DE GUILTANAS / PROJETS</div><h1 id="page-title">Pilotage <span class="slim">de l’Atelier</span></h1></div><div class="top-actions"><button class="backbtn" id="cockpit-back" aria-label="Retour à la vue précédente" title="Retour" hidden>‹</button><span class="online" id="live-status"><i></i> Connexion…</span><button class="installbtn" id="install-app" title="Installer le cockpit sur cet appareil"><span>⇩</span> Installer</button><button class="iconbtn" id="owner-password-reset-open" title="Changer ou réinitialiser mon mot de passe" aria-label="Réinitialiser mon mot de passe" hidden>🔑</button><button class="iconbtn" id="owner-logout" title="Se déconnecter de l’Atelier" hidden>⇥</button><button class="iconbtn" id="reload" title="Actualiser les données techniques" hidden>↻</button><button class="iconbtn" id="help" title="Lexique et fonctionnement">?</button></div></header>
 <section id="locked" class="lock owner-login" hidden>
 <div class="lockglyph"><img src="icons/pilotage-guiltanas-192.png?v=2" alt="" width="58" height="58"></div>
 <h2 id="auth-title">Connexion à Pilotage Guiltanas</h2>
@@ -64,8 +59,6 @@
 <div class="business-shortcuts" aria-label="Priorités de l’Atelier">
 <button type="button" class="business-shortcut" data-view-go="business"><span class="business-shortcut-symbol">▣</span><span><strong>Mon entreprise</strong><small>Banque · Urssaf · ventes · rappels</small></span><b>→</b></button>
 <button type="button" class="business-shortcut" data-view-go="micro"><span class="business-shortcut-symbol">◇</span><span><strong>Micro-produits commerciaux</strong><small>Idées · prix · validation · mise en vente</small></span><b>→</b></button></div>
-<a class="emploi-space-shortcut" href="../emploi/" aria-label="Ouvrir mon espace professionnel : CV, emploi, atelier et financements">
-<div><strong>Mon espace professionnel</strong><p>Un menu simple pour chaque étape de mon parcours.</p><div class="emploi-space-colors"><span style="--tint:#eaf1ff;--ink:#2455bd">CV</span><span style="--tint:#e5f5ee;--ink:#096c56">Emploi</span><span style="--tint:#fff0df;--ink:#995315">Atelier</span><span style="--tint:#f3ebfc;--ink:#7041a1">Financements</span></div></div><span class="emploi-space-open">Ouvrir mon espace →</span></a>
 <div class="project-simple-tools">
   <label for="project-search" class="visually-hidden">Trouver un projet</label>
   <input type="search" id="project-search" class="project-search-input" placeholder="⌕  Rechercher un projet…" />
