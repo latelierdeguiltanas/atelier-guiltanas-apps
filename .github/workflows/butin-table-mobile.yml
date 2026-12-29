@@ -97,6 +97,16 @@ jobs:
                 assert.equal(layout.players.length,6);
                 assert.ok(layout.players.every(r=>r.top>=0&&r.bottom<=layout.viewport.height));
                 assert.ok(layout.actions.every(r=>r.top>=0&&r.bottom<=layout.nav.top));
+                assert.equal(layout.actions.length,12,'Douze actions accessibles');
+                const direct=['Pièces trouvées','Objet trouvé','Acheter des objets','Courses prévues','Vendre plusieurs objets','Échange / troc','Stocks et raccourcis','Butins préparés','Bibliothèque d’objets','Partager inventaire','Toutes les actions'];
+                for(const name of direct){const b=page.getByRole('button',{name,exact:true});assert.equal(await b.count(),1,name);assert.ok(await b.isVisible(),name);}
+                await page.getByRole('button',{name:'Courses prévues',exact:true}).click();
+                assert.match(await dialog.innerText(),/Rien n’est débité/);
+                await dialog.getByRole('button',{name:'Fermer',exact:true}).first().click();
+                await page.getByRole('button',{name:'Toutes les actions',exact:true}).click();
+                assert.match(await dialog.innerText(),/Achats et échanges/);
+                await dialog.getByRole('button',{name:'Fermer',exact:true}).first().click();
+
                 assert.ok(layout.loot.every(r=>r.bottom<=layout.section.bottom+2),'Objets coupés');
                 assert.ok(layout.last.bottom<=layout.nav.top+2,'Dernière action sous la navigation');
                 assert.ok(layout.body<=layout.viewport.height+2,'Scroll de page');
@@ -366,6 +376,27 @@ jobs:
                 const collective=await dialog.getByLabel('Texte à partager').inputValue();assert.doesNotMatch(collective,/Boîtier|Batterie piégée|Secret du MJ/);
                 await dialog.getByRole('button',{name:'Fermer',exact:true}).first().click();
                 await page.reload();c=await state();assert.equal(c.items.find(i=>i.id===originalBattery).publicName,'Boîtier');
+                // V0.11 : stocks épinglés accessibles depuis l'accueil, réutilisation sans retour à l'inventaire.
+                await page.getByRole('button',{name:'◈ Butin',exact:true}).click();
+                await page.getByRole('button',{name:'Stocks et raccourcis',exact:true}).click();
+                const stock=dialog.locator('.stock-row').filter({hasText:'Potion médicale'});
+                assert.equal(await stock.count(),1);
+                const beforeQty=c.items.find(i=>i.name==='Potion médicale').qty;
+                await stock.getByRole('button',{name:'Utiliser une unité de Potion médicale',exact:true}).click();
+                c=await state();assert.equal(c.items.find(i=>i.name==='Potion médicale').qty,beforeQty-1);
+                assert.ok(await dialog.isVisible());assert.match(await dialog.locator('#modal-title').innerText(),/Stocks et raccourcis/);
+                await stock.getByRole('button',{name:'Ajuster Potion médicale',exact:true}).click();
+                await dialog.getByLabel('Quantité',{exact:true}).fill('2');
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.items.find(i=>i.name==='Potion médicale').qty,beforeQty+1);
+                await page.getByRole('button',{name:'Courses prévues',exact:true}).click();
+                await dialog.getByRole('button',{name:'+ Course',exact:true}).click();
+                await dialog.getByLabel('Nom de l’objet').fill('Rations');
+                await dialog.locator('#submit').click();
+                await dialog.getByRole('button',{name:'Fermer',exact:true}).first().click();
+                const course=page.getByRole('button',{name:'Courses prévues',exact:true});
+                assert.match(await course.innerText(),/1/);
+                console.log(width+'x'+height+' : V0.11 12 actions directes, stocks rapides, compteur courses : OK');
                 console.log(width+'x'+height+' : V0.10 fiche joueur, secret, historique et persistance : OK');
                 assert.deepEqual(errors,[]);
                 console.log(width+'x'+height+' : V0.5 achats, ventes, préparation, partage en valeur, dépense et consommable : OK');
