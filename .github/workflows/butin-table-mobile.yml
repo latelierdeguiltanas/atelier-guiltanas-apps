@@ -108,7 +108,7 @@ jobs:
                 assert.ok(layout.players.every(r=>r.top>=0&&r.bottom<=layout.viewport.height));
                 assert.ok(layout.actions.every(r=>r.top>=0&&r.bottom<=layout.nav.top));
                 assert.equal(layout.actions.length,12,'Douze actions accessibles');
-                const direct=['Pièces trouvées','Objet trouvé','Acheter des objets','Courses prévues','Vendre plusieurs objets','Échange / troc','Stocks et raccourcis','Butins préparés','Bibliothèque d’objets','Partager inventaire','Toutes les actions'];
+                const direct=['Pièces trouvées','Objet trouvé','Distribuer le butin','Acheter des objets','Courses prévues','Vendre plusieurs objets','Échange / troc','Stocks et raccourcis','Butins préparés','Bibliothèque d’objets','Partager inventaire','Toutes les actions'];
                 for(const name of direct){const b=page.getByRole('button',{name,exact:true});assert.equal(await b.count(),1,name);assert.ok(await b.isVisible(),name);}
                 await page.getByRole('button',{name:'Courses prévues',exact:true}).click();
                 assert.match(await dialog.innerText(),/Rien n’est débité/);
@@ -518,6 +518,63 @@ jobs:
                 c=await state();assert.equal(c.funds.pool,500);assert.equal(c.items.find(i=>i.name==='Batterie').location,'Soute');
                 await page.reload();c=await state();assert.equal(c.funds.pool,500);assert.equal(c.items.find(i=>i.name==='Rations'&&i.location==='Soute').qty,1);
                 console.log(width+'x'+height+' : V0.14 import en une opération, partage personnalisé, rangement partiel, filtre et butin préparé : OK');
+
+                // V0.15 : une seule distribution au lieu de cinq opérations séparées.
+                async function fullLootFixture(name){
+                  await page.getByRole('button',{name:'Nouvelle table',exact:true}).click();
+                  await dialog.getByLabel('Nom de la campagne').fill(name);
+                  await dialog.getByRole('button',{name:'Créer',exact:true}).click();
+                  for(const name of ['Nox','Mira']){
+                    await page.getByRole('button',{name:'Ajouter un personnage',exact:true}).click();
+                    await dialog.getByLabel('Nom du personnage').fill(name);
+                    await dialog.getByRole('button',{name:'Ajouter',exact:true}).click();
+                  }
+                  await page.getByRole('button',{name:'Objet trouvé',exact:true}).click();
+                  await dialog.getByRole('button',{name:'Coller une liste',exact:true}).click();
+                  await dialog.getByLabel('Liste de butin').fill('25 PO, 3 Rations, 2 Gemmes, 1 Épée, 1 Clé');
+                  await dialog.locator('#submit').click();
+                  assert.equal((await state()).funds.pool,2500);
+                }
+                await fullLootFixture('Recette V015');
+                const before=await state(),nox=before.members[0].id,mira=before.members[1].id;
+                const lot=name=>dialog.locator('.settle-lot').filter({has:page.getByText(name,{exact:true})});
+                await page.getByRole('button',{name:'Distribuer le butin',exact:true}).click();
+                await visualZones(['out','dest','result']);
+                await lot('Rations').locator('select').first().selectOption(nox);
+                await lot('Rations').locator('input[type=number]').first().fill('1');
+                await lot('Rations').getByRole('button',{name:'+ Autre destination',exact:true}).click();
+                await lot('Rations').locator('[data-settle-id]').last().locator('select').first().selectOption(mira);
+                await lot('Rations').locator('[data-settle-id]').last().locator('input[type=number]').fill('3');
+                assert.ok(await dialog.locator('#submit').isDisabled());
+                await lot('Rations').locator('[data-settle-id]').last().locator('input[type=number]').fill('2');
+                await lot('Gemmes').locator('select').first().selectOption('@sell');
+                assert.ok(await dialog.locator('#submit').isDisabled(),'Prix inconnu : pas de vente silencieuse');
+                await lot('Gemmes').getByLabel(/^Prix Gemmes/).fill('10');
+                await lot('Épée').locator('select').first().selectOption('treasury');
+                assert.match(await dialog.locator('#settle-total').innerText(),/45 po/);
+                assert.match(await dialog.locator('#settle-preview').innerText(),/22 po · 5 pa/);
+                assert.match(await dialog.locator('#settle-preview').innerText(),/1 objet\(s\)/);
+                assert.equal((await state()).history.length,before.history.length);
+                await page.screenshot({path:'butin-distribution-'+width+'x'+height+'.png'});
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.history.length,before.history.length+1);assert.deepEqual(c.members.map(m=>m.balance),[2250,2250]);assert.equal(c.funds.pool,0);assert.equal(c.items.find(i=>i.name==='Rations'&&i.owner===nox).qty,1);assert.equal(c.items.find(i=>i.name==='Rations'&&i.owner===mira).qty,2);assert.equal(c.items.find(i=>i.name==='Épée').owner,'treasury');assert.equal(c.items.find(i=>i.name==='Clé').owner,'pool');assert.ok(!c.items.some(i=>i.name==='Gemmes'));
+                await page.reload();assert.equal((await state()).history.length,before.history.length+1);
+                await page.getByRole('button',{name:'↶ Annuler',exact:true}).click();
+                await dialog.getByRole('button',{name:'Annuler l’opération',exact:true}).click();
+                c=await state();assert.equal(c.funds.pool,2500);assert.equal(c.items.length,4);assert.deepEqual(c.members.map(m=>m.balance),[0,0]);assert.equal(c.history.length,before.history.length);
+                console.log(width+'x'+height+' : V0.15 attribution par quantité, vente, répartition, preview, une seule validation et annulation : OK');
+                if(width===1280){
+                  // Mesure du nombre réel de validations et d’interactions de l’ancien chemin.
+                  await fullLootFixture('Recette ancien parcours');const old=await state();let oldActions=0,oldValidations=0;
+                  const click=async l=>{await l.click();oldActions++},select=async(l,v)=>{await l.selectOption(v);oldActions++},fill=async(l,v)=>{await l.fill(v);oldActions++},confirm=async()=>{await click(dialog.locator('#submit'));oldValidations++};
+                  await click(page.getByRole('button',{name:'Attribuer Rations',exact:true}));await confirm();
+                  await click(page.getByRole('button',{name:'Attribuer Rations',exact:true}));await fill(dialog.getByLabel(/Quantité parmi/),'2');await select(dialog.getByLabel('Donner à'),old.members[1].id);await confirm();
+                  await click(page.getByRole('button',{name:'Vendre Gemmes',exact:true}));await fill(dialog.getByLabel('Quantité à vendre 0'),'2');await fill(dialog.getByLabel('Prix de vente 0',{exact:true}),'10');await confirm();
+                  await click(page.getByRole('button',{name:'Attribuer Épée',exact:true}));await select(dialog.getByLabel('Donner à'),'treasury');await confirm();
+                  await click(page.getByRole('button',{name:'Répartir',exact:true}));oldValidations++;
+                  const done=await state();assert.equal(done.history.length,old.history.length+5);assert.deepEqual(done.members.map(m=>m.balance),[2250,2250]);assert.equal(done.items.find(i=>i.name==='Clé').owner,'pool');assert.equal(oldValidations,5);
+                  console.log('Ancien chemin réellement exécuté : '+oldActions+' interactions de contrôle (clic/sélection/saisie), '+oldValidations+' validations ; nouveau chemin : 1 validation, mêmes soldes et objets.');
+                }
 
                 console.log(width+'x'+height+' : V0.10 fiche joueur, secret, historique et persistance : OK');
                 assert.deepEqual(errors,[]);
