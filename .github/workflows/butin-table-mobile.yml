@@ -576,6 +576,81 @@ jobs:
                   console.log('Ancien chemin réellement exécuté : '+oldActions+' interactions de contrôle (clic/sélection/saisie), '+oldValidations+' validations ; nouveau chemin : 1 validation, mêmes soldes et objets.');
                 }
 
+                // V0.16 : routine de voyage, une seule validation pour 2 stocks et 2 dépenses.
+                await page.getByRole('button',{name:'Nouvelle table',exact:true}).click();
+                await dialog.getByLabel('Nom de la campagne').fill('Recette V016');
+                await dialog.getByRole('button',{name:'Créer',exact:true}).click();
+                for(const name of ['Nox','Mira']){
+                  await page.getByRole('button',{name:'Ajouter un personnage',exact:true}).click();
+                  await dialog.getByLabel('Nom du personnage').fill(name);
+                  await dialog.getByRole('button',{name:'Ajouter',exact:true}).click();
+                }
+                await page.getByRole('button',{name:'Objet trouvé',exact:true}).click();
+                await dialog.getByRole('button',{name:'Coller une liste',exact:true}).click();
+                await dialog.getByLabel('Liste de butin').fill('20 PO, 12 Rations, 6 Eau');
+                await dialog.getByLabel('Mettre les objets dans').selectOption('treasury');
+                await dialog.getByLabel('Destination des pièces').selectOption('treasury');
+                await dialog.locator('#submit').click();
+                const routineBefore=await state();
+                assert.equal(routineBefore.funds.treasury,2000);
+                assert.ok(routineBefore.items.every(i=>i.owner==='treasury'));
+                await page.getByRole('button',{name:'Routines de table',exact:true}).click();
+                await dialog.getByRole('button',{name:'+ Créer une routine',exact:true}).click();
+                await dialog.getByLabel('Nom de la routine').fill('Journée de voyage');
+                await dialog.getByLabel('Nom du stock',{exact:true}).fill('Rations');
+                await dialog.getByLabel('Calcul du stock',{exact:true}).selectOption('present');
+                await dialog.getByRole('button',{name:'+ Stock',exact:true}).click();
+                await dialog.getByLabel('Nom du stock',{exact:true}).last().fill('Eau');
+                await dialog.getByLabel('Calcul du stock',{exact:true}).last().selectOption('present');
+                await dialog.getByRole('button',{name:'+ Dépense',exact:true}).click();
+                await dialog.getByLabel('Motif de dépense',{exact:true}).fill('Auberge');
+                await dialog.getByLabel('Montant par routine',{exact:true}).fill('3');
+                await dialog.getByRole('button',{name:'+ Dépense',exact:true}).click();
+                await dialog.getByLabel('Motif de dépense',{exact:true}).last().fill('Péage');
+                await dialog.getByLabel('Montant par routine',{exact:true}).last().fill('1');
+                await dialog.getByLabel('Calcul de la dépense',{exact:true}).last().selectOption('present');
+                await dialog.getByRole('button',{name:'Enregistrer la routine',exact:true}).click();
+                let configured=await state();assert.equal(configured.routines.length,1);assert.deepEqual(configured.items,routineBefore.items);assert.deepEqual(configured.funds,routineBefore.funds);
+                await dialog.getByRole('button',{name:'Préparer Journée de voyage',exact:true}).click();
+                await dialog.getByLabel('Nombre de répétitions').fill('4');
+                assert.ok(await dialog.locator('#submit').isDisabled());
+                assert.match(await dialog.locator('#routine-preview').innerText(),/Stock insuffisant/);
+                await dialog.getByLabel('Nombre de répétitions').fill('2');
+                assert.ok(await dialog.locator('#submit').isEnabled());
+                await visualZones(['out','dest','result']);
+                assert.match(await dialog.locator('#routine-preview').innerText(),/12 → 8/);
+                assert.match(await dialog.locator('#routine-preview').innerText(),/6 → 2/);
+                assert.match(await dialog.locator('#routine-preview').innerText(),/20 po → 10 po/);
+                assert.equal((await state()).history.length,configured.history.length);
+                await page.screenshot({path:'butin-routine-'+width+'x'+height+'.png'});
+                await dialog.locator('#submit').click();
+                let after=await state();assert.equal(after.history.length,configured.history.length+1);assert.equal(after.funds.treasury,1000);assert.equal(after.items.find(i=>i.name==='Rations').qty,8);assert.equal(after.items.find(i=>i.name==='Eau').qty,2);
+                await page.reload();assert.equal((await state()).routines.length,1);
+                await page.getByRole('button',{name:'Routines de table',exact:true}).click();
+                await dialog.getByRole('button',{name:'Préparer Journée de voyage',exact:true}).click();
+                assert.match(await dialog.locator('#routine-preview').innerText(),/2 → 0/);
+                await dialog.getByRole('button',{name:'Annuler',exact:true}).click();
+                await page.getByRole('button',{name:'↶ Annuler',exact:true}).click();
+                await dialog.getByRole('button',{name:'Annuler l’opération',exact:true}).click();
+                let restored=await state();assert.deepEqual(restored.items,configured.items);assert.deepEqual(restored.funds,configured.funds);assert.equal(restored.history.length,configured.history.length);
+                if(width===1280){
+                  // Même scénario via consommation groupée et deux dépenses distinctes.
+                  await page.getByRole('button',{name:'Stocks et raccourcis',exact:true}).click();
+                  await dialog.getByRole('button',{name:'Consommer plusieurs',exact:true}).click();
+                  await dialog.getByLabel('Quantité consommée : Rations',{exact:true}).fill('4');
+                  await dialog.getByLabel('Quantité consommée : Eau',{exact:true}).fill('4');
+                  await dialog.locator('#submit').click();
+                  for(const [name,n] of [['Auberge',6],['Péage',4]]){
+                    await page.getByRole('button',{name:'Dépenser',exact:true}).click();
+                    await dialog.getByLabel('Or (po)').fill(String(n));
+                    await dialog.getByLabel('Motif (facultatif)').fill(name);
+                    await dialog.locator('#submit').click();
+                  }
+                  let old=await state();assert.deepEqual(old.items,after.items);assert.deepEqual(old.funds,after.funds);assert.equal(old.history.length,configured.history.length+3);
+                  console.log('Routine : ancien parcours exécuté = 3 validations ; routine prête = 1 validation, stocks et bourses identiques.');
+                }
+                console.log(width+'x'+height+' : V0.16 routine, pénurie bloquée, preview, une seule écriture, persistance et annulation : OK');
+
                 console.log(width+'x'+height+' : V0.10 fiche joueur, secret, historique et persistance : OK');
                 assert.deepEqual(errors,[]);
                 console.log(width+'x'+height+' : V0.5 achats, ventes, préparation, partage en valeur, dépense et consommable : OK');
