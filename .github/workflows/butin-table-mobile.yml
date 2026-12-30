@@ -457,6 +457,68 @@ jobs:
                 await page.reload();c=await state();assert.equal(c.items.find(i=>i.id===lamp.id).qty,1);assert.equal(c.items.find(i=>i.id===lamp.id).uses.current,3);
                 console.log(width+'x'+height+' : V0.12 compteur rechargeable, limite, zéro sans destruction, raccourci et historique : OK');
 
+
+                // V0.14 : liste collée, répartition, préparation, rangement partiel et filtre.
+                await page.getByRole('button',{name:'Nouvelle table',exact:true}).click();
+                await dialog.getByLabel('Nom de la campagne').fill('Recette V014');
+                await dialog.getByRole('button',{name:'Créer',exact:true}).click();
+                for(let name of ['Nox','Mira']){
+                  await page.getByRole('button',{name:'Ajouter un personnage',exact:true}).click();
+                  await dialog.getByLabel('Nom du personnage').fill(name);
+                  await dialog.getByRole('button',{name:'Ajouter',exact:true}).click();
+                }
+                await page.getByRole('button',{name:'Objet trouvé',exact:true}).click();
+                await dialog.getByRole('button',{name:'Coller une liste',exact:true}).click();
+                await visualZones(['in','dest','result']);
+                assert.ok(await dialog.locator('#submit').isDisabled());
+                await dialog.getByLabel('Liste de butin').fill('25 PO, 3 Rations, 2 Bandages, 1 Lampe');
+                assert.match(await dialog.locator('#import-preview').innerText(),/25 po/);
+                assert.match(await dialog.locator('#import-preview').innerText(),/6 objet.s. · 3 lot.s./);
+                await dialog.getByLabel('Mettre les objets dans').selectOption({label:'Nox'});
+                await dialog.getByLabel('Rangement (facultatif)',{exact:true}).fill('Sac');
+                await dialog.getByLabel('Destination des pièces').selectOption('split');
+                await dialog.locator('input[name=allocationMode][value=percent]').check();
+                await dialog.getByLabel('Pourcentage pour Nox',{exact:true}).fill('80');
+                await dialog.getByLabel('Pourcentage pour Mira',{exact:true}).fill('30');
+                assert.ok(await dialog.locator('#submit').isDisabled());
+                await dialog.getByLabel('Pourcentage pour Mira',{exact:true}).fill('20');
+                assert.ok(await dialog.locator('#submit').isEnabled());
+                assert.match(await dialog.locator('#import-route-preview').innerText(),/20 po/);
+                assert.match(await dialog.locator('#import-route-preview').innerText(),/5 po/);
+                assert.equal((await state()).items.length,0);
+                await page.screenshot({path:'butin-import-'+width+'x'+height+'.png'});
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.items.length,3);assert.deepEqual(c.members.map(m=>m.balance),[2000,500]);assert.ok(c.items.every(i=>i.location==='Sac'&&i.owner===c.members[0].id));
+                await page.getByRole('button',{name:'▣ Objets',exact:true}).click();
+                await page.getByLabel('Emplacement',{exact:true}).selectOption('@loc:sac');
+                assert.equal(await page.locator('.itemlist-entry').count(),3);
+                await page.locator('.compact-listrow').filter({hasText:'Rations'}).click();
+                await dialog.getByRole('button',{name:'Ranger cet objet',exact:true}).click();
+                await visualZones(['out','dest']);
+                await dialog.getByLabel('Choisir ou saisir un rangement').fill('Soute');
+                await dialog.getByLabel('Quantité à déplacer').fill('1');
+                await page.screenshot({path:'butin-rangement-'+width+'x'+height+'.png'});
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.items.length,4);assert.equal(c.items.find(i=>i.name==='Rations'&&i.location==='Sac').qty,2);
+                assert.equal(c.items.find(i=>i.name==='Rations'&&i.location==='Soute').qty,1);
+                await page.getByLabel('Emplacement',{exact:true}).selectOption('@loc:soute');
+                assert.equal(await page.locator('.itemlist-entry').count(),1);
+                assert.match(await page.locator('.itemlist-entry').innerText(),/Soute/);
+                await page.getByRole('button',{name:'◈ Butin',exact:true}).click();
+                await page.getByRole('button',{name:'Butins préparés',exact:true}).click();
+                await dialog.getByRole('button',{name:'Coller une liste',exact:true}).click();
+                await dialog.getByLabel('Liste de butin').fill('5 po\n2 × Batterie');
+                await dialog.getByLabel('Nom du butin').fill('Récompense du cargo');
+                await dialog.getByLabel('Rangement (facultatif)',{exact:true}).fill('Soute');
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.funds.pool,0);assert.equal(c.items.length,4);assert.equal(c.hoards[0].rows[0].location,'Soute');
+                await page.getByRole('button',{name:'Butins préparés',exact:true}).click();
+                await dialog.getByRole('button',{name:'Récupérer',exact:true}).click();
+                await dialog.locator('#submit').click();
+                c=await state();assert.equal(c.funds.pool,500);assert.equal(c.items.find(i=>i.name==='Batterie').location,'Soute');
+                await page.reload();c=await state();assert.equal(c.funds.pool,500);assert.equal(c.items.find(i=>i.name==='Rations'&&i.location==='Soute').qty,1);
+                console.log(width+'x'+height+' : V0.14 import en une opération, partage personnalisé, rangement partiel, filtre et butin préparé : OK');
+
                 console.log(width+'x'+height+' : V0.10 fiche joueur, secret, historique et persistance : OK');
                 assert.deepEqual(errors,[]);
                 console.log(width+'x'+height+' : V0.5 achats, ventes, préparation, partage en valeur, dépense et consommable : OK');
