@@ -1,0 +1,24 @@
+{
+  "schema": "FOH_PRETRE_OFFLINE_REPAIR_V1",
+  "at": "2026-12-30T10:14:44.184Z",
+  "status": "PASS",
+  "inputs": {
+    "fiches-personnages/install-sw.js": "ce98ec1461f5d1081309f0a75b53ee84b27b04294dde0b0a7a880315a72c3e10",
+    "fiches-personnages/updates.js": "db9ad2503c5cd1caca164e39b0f4b2bfa6b17c52a37527af6e35d71435f9feff",
+    "fiches-personnages/index.html": "0e3f285b5563bf96fad7da847a403f33ae035e0216e30e3c6226ab8ef57ea196",
+    "fiches-personnages/fiche/index.html": "539189e1630b2e7d1d64b4efa12b4bb722b4d4002113143e3dd30c0053c8a5d1",
+    "fiches-personnages/fiche/fiche.js": "49c7e71ef4821579cc4daf38bf3d75a091c32d7923eec4c955b25e0c49f3fb98",
+    "forge-of-heroes/ENGINE/pretre-source-repair.js": "5be3634b168f252b80c629af9ebe1167bac8cebd056c9bf1c26236079fff9af3"
+  },
+  "scope": "Real service worker installation followed by offline reload, old canonical priest metadata, direct and individual shells. Repair must load at its actual sheet URL without a network fallback.",
+  "rows": [
+    {
+      "individual": false,
+      "status": "PASS"
+    },
+    {
+      "individual": true,
+      "status": "PASS"
+    }
+  ]
+}

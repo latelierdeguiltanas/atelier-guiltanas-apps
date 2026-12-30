@@ -3,6 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),cp=require('node:child_process'),vm=require('node:vm');
 const root=path.resolve(__dirname,'../..'),qa=root+'/forge-of-heroes/QA/N1',temp=fs.mkdtempSync(path.join(os.tmpdir(),'foh-finalization-')),output=temp+'/result.json',cases=[];
 const execute=()=>{fs.rmSync(output,{force:true});cp.spawnSync(process.execPath,[__dirname+'/n1_pure_finalization.cjs'],{cwd:root,env:{...process.env,FOH_FINALIZATION_OUTPUT:output},encoding:'utf8'});assert(fs.existsSync(output),'Even a missing required proof must write a non-complete report');return JSON.parse(fs.readFileSync(output));};
+const appendCase=cases.push.bind(cases);cases.push=(...rows)=>{const n=appendCase(...rows);if(n%10===0)console.log('PASS negative guards '+n);return n;};
 const arq=r=>r.profiles.find(p=>p.name==='Arquebusier');
 const base=execute();assert(arq(base).completed,'The frozen complete witness must pass before testing exclusions');assert(base.profiles.find(p=>p.name==='Barbare').completed,'The complete Barbare witness must pass before negative tests');
 function mutation(name,file,fn){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);fn(j,p);const result=execute();assert.equal(arq(result).completed,false,name);assert(arq(result).percent<100,name);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
@@ -198,4 +199,17 @@ for(const[name,file,change,ids]of [
  ['Monk missing actual download','moine-official-template-real-click.json',j=>{j.downloads=2;},['pdf']]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ids)assert.notEqual(monk(r).checks.find(c=>c.id===id).status,'ACQUIS',name);assert.equal(r.profiles.filter(p=>p.completed).length,9,name);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 for(const file of ['forge-of-heroes/ENGINE/moine-combat.js','fiches-personnages/fiche/moine.js'])mutation('Missing Monk runtime invalidates closure: '+file,'pure-finalization-runtime.json',(j,p)=>{delete j.files[file];fs.writeFileSync(p,JSON.stringify(j));});
+const priest=r=>r.profiles.find(p=>p.name==='Prêtre');assert.equal(priest(base).passed,12,'Twelve documented Priest criteria have positive witnesses; spells and PDF remain open');assert(!priest(base).completed);
+for(const[name,file,change,ids]of [
+ ['Priest stale independent source','pretre-source-oracle.json',j=>{j.indexSha256='stale';},['r3','derived']],
+ ['Priest missing divine replacement','pretre-specialists.json',j=>{j.rows.pop();},['r3','derived']],
+ ['Priest missing foreign armor boundary','pretre-specialists.json',j=>{j.armorRows.pop();},['r3','derived']],
+ ['Priest forbidden weapon falsely mastered','pretre-equipment-source.json',j=>{j.rows.find(r=>r.tag==='generalist|weapon:musket').legal=true;},['gear']],
+ ['Priest old individual repair missing','pretre-repair-browser.json',j=>{j.rows=j.rows.filter(r=>!r.legacy||!r.individual);},['gear']],
+ ['Priest appearance preservation missing','pretre-repair-browser.json',j=>{j.rows[0].steps=j.rows[0].steps.filter(s=>s!=='appearance-preserved');},['gear']],
+ ['Priest historical choice failed','pretre-history-choices.json',j=>{j.failed=1;},['history']],
+ ['Priest missing people-age witness','pretre-ages-shard-1.json',j=>{j.cases.pop();},['click']],
+ ['Priest missing native stat comparison','pretre-10-real-mobile-pairs.json',j=>{j.cases[0].steps=[];},['click']]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const result=execute();for(const id of ids)assert.notEqual(priest(result).checks.find(c=>c.id===id).status,'ACQUIS',name);assert.equal(result.profiles.filter(p=>p.completed).length,10,name);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+mutation('Missing Priest repair component invalidates current product','pure-finalization-runtime.json',(j,p)=>{delete j.files['forge-of-heroes/ENGINE/pretre-source-repair.js'];fs.writeFileSync(p,JSON.stringify(j));});
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));

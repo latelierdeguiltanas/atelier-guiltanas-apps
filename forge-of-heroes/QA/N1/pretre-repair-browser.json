@@ -1,0 +1,66 @@
+{
+  "schema": "FOH_N1_PRETRE_REPAIR_BROWSER_V1",
+  "at": "2026-12-30T10:02:41.054Z",
+  "status": "PASS",
+  "scope": "New N1 and structurally legacy level3 priest metadata, direct and real individual shells, three blunt weapons. Only mastery repair certified at level3, not progression or priest spell actions.",
+  "rows": [
+    {
+      "legacy": true,
+      "individual": false,
+      "level": 3,
+      "status": "PASS",
+      "steps": [
+        "three-corrected-masteries",
+        "play-resources-and-personal-data-preserved",
+        "reload-idempotence",
+        "unrelated-profile-excluded",
+        "appearance-preserved"
+      ]
+    },
+    {
+      "legacy": true,
+      "individual": true,
+      "level": 3,
+      "status": "PASS",
+      "steps": [
+        "three-corrected-masteries",
+        "play-resources-and-personal-data-preserved",
+        "reload-idempotence",
+        "unrelated-profile-excluded",
+        "appearance-preserved"
+      ]
+    },
+    {
+      "legacy": false,
+      "individual": false,
+      "level": 1,
+      "status": "PASS",
+      "steps": [
+        "three-corrected-masteries",
+        "play-resources-and-personal-data-preserved",
+        "reload-idempotence",
+        "unrelated-profile-excluded",
+        "appearance-preserved"
+      ]
+    },
+    {
+      "legacy": false,
+      "individual": true,
+      "level": 1,
+      "status": "PASS",
+      "steps": [
+        "three-corrected-masteries",
+        "play-resources-and-personal-data-preserved",
+        "reload-idempotence",
+        "unrelated-profile-excluded",
+        "appearance-preserved"
+      ]
+    }
+  ],
+  "inputs": {
+    "forge-of-heroes/index.html": "da0f39c0dcdf455ceb625c8b7bd2d40a4f73fcef0109e461b095ea2ca74c75ab",
+    "forge-of-heroes/ENGINE/pretre-source-repair.js": "5be3634b168f252b80c629af9ebe1167bac8cebd056c9bf1c26236079fff9af3",
+    "fiches-personnages/fiche/fiche.js": "49c7e71ef4821579cc4daf38bf3d75a091c32d7923eec4c955b25e0c49f3fb98",
+    "fiches-personnages/fiche/index.html": "539189e1630b2e7d1d64b4efa12b4bb722b4d4002113143e3dd30c0053c8a5d1"
+  }
+}

@@ -8,7 +8,7 @@ const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.
 const server=http.createServer((req,res)=>{try{
  const url=new URL(req.url,base);let file=decodeURIComponent(url.pathname);if(file.endsWith('/'))file+='index.html';const full=path.resolve(root,'.'+file);if(!full.startsWith(root+path.sep))throw Error('Chemin interdit');
  let body;if(!published&&file==='/fiches-personnages/index.html')body=legacy.html;else if(!published&&file==='/fiches-personnages/app.js')body=legacy.app;else if(!published&&file==='/fiches-personnages/install-sw.js')body=legacy.worker;else body=fs.readFileSync(full);
- if(!published&&testOldMonk&&file==='/fiches-personnages/fiche/index.html')body=String(body).replace(require('../../forge-of-heroes/FINAL_FREEZE_TESTS/moine-ui-boundary.json').extraScripts,'');
+ if(!published&&testOldMonk&&file==='/fiches-personnages/fiche/index.html')body=String(body).replace(/<script src="(?:\.\.\/\.\.\/forge-of-heroes\/ENGINE\/moine-combat\.js|moine\.js)(?:\?[^"]*)?"><\/script>/g,'');
  if(!published&&file==='/fiches-personnages/fiche/fiche.js')body=String(body).replace(/<button class="pill" id="solo-level-up"[^>]*>Niveau \+<\/button>/,'').replace(/document\.getElementById\('solo-level-up'\)[^\n]*/,'');
  if(published&&file==='/fiches-personnages/install-sw.js')body=String(body)+'\n// QA worker edition '+workerEdition;
  res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(body);

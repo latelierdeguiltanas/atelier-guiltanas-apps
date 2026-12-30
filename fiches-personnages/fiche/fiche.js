@@ -281,6 +281,7 @@ const api={effectRank,owns:ability,rank,code,isAbility,inspect,state,reset,resol
 let D=window.BASTIDE_CHARACTER;let levelRevision=0,levelLoadError=false;
 if(!D){document.body.innerHTML='<p>Fiche de personnage indisponible.</p>';return}
 D=window.FOHWarriorSourceRepair?.repair(D)||D;
+D=window.FOHPriestSourceRepair?.repair(D)||D;
 async function apiItem(){}
 async function apiCompanion(){}
 function renderAtelier(){}

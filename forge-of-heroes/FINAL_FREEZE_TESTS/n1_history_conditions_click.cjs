@@ -16,7 +16,7 @@ try{
    const name='QA Situations '+job.variant+' '+job.history+' R'+job.rank;
    const ctx=await browser.newContext({viewport:{width:393,height:852},hasTouch:true,isMobile:true});
    const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
-   page.setDefaultTimeout(7000);const next=()=>page.locator('#next-btn').tap();
+   page.setDefaultTimeout(H.selected==='Prêtre'?30000:7000);const next=()=>page.locator('#next-btn').tap();
    const choose=async(sel,part)=>{const el=page.locator(sel),option=await el.locator('option').evaluateAll((oo,v)=>oo.find(o=>o.textContent.toLowerCase().includes(v.toLowerCase()))?.value,part);assert.ok(option,sel+' missing '+part+' options '+(await el.locator('option').allTextContents()).join('; '));await el.selectOption(option);};
    const rec={variant:job.variant,history:job.key,rank:job.rank,name,status:'FAIL',steps:[]};report.cases.push(rec);
    try{

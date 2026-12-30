@@ -1,0 +1,46 @@
+{
+  "schema": "FOH_PRETRE_CACHE_TARGETED_GUARD_V1",
+  "at": "2026-12-30T10:19:16.052Z",
+  "status": "PASS",
+  "scope": "Six targeted exclusions after an isolated new-asset precache URL fix; general negative suite kept separately with its original execution date, not relabeled as replayed.",
+  "generalGuardSha256": "4cc4029cefd79cceec30d0726a8572632f007774a6ef0d48c00cf6ef12044c87",
+  "cacheDelta": {
+    "file": "fiches-personnages/install-sw.js",
+    "old": "'../forge-of-heroes/ENGINE/pretre-source-repair.js?v=20261230-pretre-masteries-1'",
+    "next": "'../forge-of-heroes/ENGINE/pretre-source-repair.js'",
+    "beforeSha256": "b9ce64635eaafe932d143413521f51086557ea3c8b783f279b776e45639713a9",
+    "afterSha256": "ce98ec1461f5d1081309f0a75b53ee84b27b04294dde0b0a7a880315a72c3e10",
+    "scope": "Only align the new Priest repair precache URL with the actual sheet request. Rule data, actors, actions, CSS and other cache URLs are unchanged."
+  },
+  "cases": [
+    {
+      "name": "Wrong current worker fingerprint blocks all closures",
+      "status": "PASS"
+    },
+    {
+      "name": "Old Monk update worker hash removes effects",
+      "status": "PASS"
+    },
+    {
+      "name": "Old Magicien update worker hash removes effects",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing individual offline witness removes gear credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Stale offline worker hash removes gear credit",
+      "status": "PASS"
+    },
+    {
+      "name": "Failed offline witness removes gear credit",
+      "status": "PASS"
+    }
+  ],
+  "inputs": {
+    "fiches-personnages/install-sw.js": "ce98ec1461f5d1081309f0a75b53ee84b27b04294dde0b0a7a880315a72c3e10",
+    "forge-of-heroes/FINAL_FREEZE_TESTS/n1_pretre_progress.cjs": "b3803c8fa15b1d8e620a2ea47f084d82da17885c44b257543d7cd60004335867",
+    "forge-of-heroes/QA/N1/pretre-offline-browser.json": "2a59bb75b815664da9158e4c4a9756037a690223252a7304197b88e242c61238"
+  }
+}

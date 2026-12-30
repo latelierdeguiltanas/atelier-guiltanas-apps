@@ -1,0 +1,60 @@
+{
+  "before": {
+    "forge-of-heroes/index.html": "9bac79c06d186e286f6e8a0b2b54d37c1e111f6119444dd81302ca957ee86bff",
+    "fiches-personnages/fiche/fiche.js": "38f28c8af8cba5688d5087f77f48dd24a9d5001598143e15f88e9a0ddd652818",
+    "fiches-personnages/fiche/index.html": "91397d01a38f2471ddd56500661cb535a1f337bcb88ee4835a51f4137a617a0d",
+    "fiches-personnages/index.html": "f0d9570f317f39496ae96ef0e065d7e81e35a97397a45f4228aae517902583bd",
+    "fiches-personnages/updates.js": "4353df048f7428e2108f373bd360f98ca953a0a3ae47f5fce1337e4592a20aee",
+    "fiches-personnages/install-sw.js": "950bf49bad490a175ee4664f48b0ce179efbb66b830da6d60c79258a52c08109"
+  },
+  "edits": {
+    "forge-of-heroes/index.html": [
+      [
+        "{\"profileId\":\"class:pretre:cof2-lb-2024\",\"status\":\"N1_CERTIFIED\",\"source\":{\"bookId\":\"cof2-livre-base-2024\",\"edition\":\"Chroniques Oubliées Fantasy 2e édition\",\"printedPage\":121,\"chapter\":\"Profils\",\"section\":\"Prêtre - Armes & armures / Équipement de départ\"},\"masteries\":{\"weaponIds\":[\"weapon:mace\",\"weapon:warhammer\",\"weapon:iron-staff\"],\"armorMaxDef\":4,\"shields\":\"small\"},\"initialEquipment\":{\"requiredArmorId\":\"armor:chemise-de-mailles:cof2-lb-2024\",\"packages\":[{\"id\":\"mace\",\"weaponIds\":[\"weapon:mace\"],\"shieldId\":\"shield:petit:cof2-lb-2024\"},{\"id\":\"warhammer\",\"weaponIds\":[\"weapon:warhammer\"],\"shieldId\":\"shield:petit:cof2-lb-2024\"},{\"id\":\"staff\",\"weaponIds\":[\"weapon:iron-staff\"],\"shieldId\":\"shield:petit:cof2-lb-2024\"}]},\"priestModes\":[\"generalist\",\"specialist\"],\"specialistSource\":{\"bookId\":\"cof2-livre-base-2024\",\"edition\":\"Chroniques Oubliées Fantasy 2e édition\",\"printedPage\":121,\"chapter\":\"Profils\",\"section\":\"Prêtre spécialiste et tableau des religions pp. 121, 126-127\"},\"certificationScope\":\"SUPPORTED_FORGE_CATALOG_30_OF_30\",\"religionCatalog\":\"religions_n1\",\"excludedOfficialOptions\":[{\"name\":\"Arshran\",\"status\":\"EXCLUDED_BY_FORGE_PROJECT_SCOPE\"},{\"name\":\"Möndovaël\",\"status\":\"EXCLUDED_BY_FORGE_PROJECT_SCOPE\"}]}",
+        "{\"profileId\":\"class:pretre:cof2-lb-2024\",\"status\":\"N1_CERTIFIED\",\"source\":{\"bookId\":\"cof2-livre-base-2024\",\"edition\":\"Chroniques Oubliées Fantasy 2e édition\",\"printedPage\":121,\"chapter\":\"Profils\",\"section\":\"Prêtre - Armes & armures / Équipement de départ\"},\"masteries\":{\"weaponIds\":[\"weapon:mace\",\"weapon:warhammer\",\"weapon:iron-staff\",\"weapon:club\",\"weapon:hammer\",\"weapon:flail\"],\"armorMaxDef\":4,\"shields\":\"small\"},\"initialEquipment\":{\"requiredArmorId\":\"armor:chemise-de-mailles:cof2-lb-2024\",\"packages\":[{\"id\":\"mace\",\"weaponIds\":[\"weapon:mace\"],\"shieldId\":\"shield:petit:cof2-lb-2024\"},{\"id\":\"warhammer\",\"weaponIds\":[\"weapon:warhammer\"],\"shieldId\":\"shield:petit:cof2-lb-2024\"},{\"id\":\"staff\",\"weaponIds\":[\"weapon:iron-staff\"],\"shieldId\":\"shield:petit:cof2-lb-2024\"}]},\"priestModes\":[\"generalist\",\"specialist\"],\"specialistSource\":{\"bookId\":\"cof2-livre-base-2024\",\"edition\":\"Chroniques Oubliées Fantasy 2e édition\",\"printedPage\":121,\"chapter\":\"Profils\",\"section\":\"Prêtre spécialiste et tableau des religions pp. 121, 126-127\"},\"certificationScope\":\"SUPPORTED_FORGE_CATALOG_30_OF_30\",\"religionCatalog\":\"religions_n1\",\"excludedOfficialOptions\":[{\"name\":\"Arshran\",\"status\":\"EXCLUDED_BY_FORGE_PROJECT_SCOPE\"},{\"name\":\"Möndovaël\",\"status\":\"EXCLUDED_BY_FORGE_PROJECT_SCOPE\"}]}"
+      ]
+    ],
+    "fiches-personnages/fiche/fiche.js": [
+      [
+        "D=window.FOHWarriorSourceRepair?.repair(D)||D;",
+        "D=window.FOHWarriorSourceRepair?.repair(D)||D;\nD=window.FOHPriestSourceRepair?.repair(D)||D;"
+      ]
+    ],
+    "fiches-personnages/fiche/index.html": [
+      [
+        "<script src=\"../../forge-of-heroes/ENGINE/guerrier-source-repair.js?v=20261228-moine-effects-1\"></script>",
+        "<script src=\"../../forge-of-heroes/ENGINE/guerrier-source-repair.js?v=20261228-moine-effects-1\"></script>\n<script src=\"../../forge-of-heroes/ENGINE/pretre-source-repair.js\"></script>"
+      ],
+      [
+        "20261228-moine-effects-1",
+        "20261230-pretre-masteries-1"
+      ]
+    ],
+    "fiches-personnages/index.html": [
+      [
+        "20261228-moine-effects-1",
+        "20261230-pretre-masteries-1"
+      ]
+    ],
+    "fiches-personnages/updates.js": [
+      [
+        "20261228-moine-effects-1",
+        "20261230-pretre-masteries-1"
+      ]
+    ],
+    "fiches-personnages/install-sw.js": [
+      [
+        "'../forge-of-heroes/ENGINE/guerrier-source-repair.js?v=20261228-moine-effects-1'",
+        "'../forge-of-heroes/ENGINE/guerrier-source-repair.js?v=20261228-moine-effects-1','../forge-of-heroes/ENGINE/pretre-source-repair.js'"
+      ],
+      [
+        "20261228-moine-effects-1",
+        "20261230-pretre-masteries-1"
+      ],
+      [
+        "guiltanas-player-v71-moine-effects",
+        "guiltanas-player-v72-pretre-masteries"
+      ]
+    ]
+  }
+}
