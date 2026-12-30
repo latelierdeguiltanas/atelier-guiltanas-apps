@@ -18,7 +18,7 @@ async function api(body){
  const r=await fetch(ENDPOINT,{method:body?'POST':'GET',cache:'no-store',headers:{'Content-Type':'application/json',...Owner.headers()},body:body?JSON.stringify(body):undefined});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Service momentanément indisponible.');return j;
 }
-function row(item){
+function row(item,compact=false){
  const id=esc(item.id),company=item.section==='company',done=company&&item.done,rem=item.reminder;
  const label=esc(item.title),safeLink=/^https:\/\//.test(item.url||'')?'<a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">Ouvrir ↗</a>':'';
  let controls='';
@@ -28,8 +28,19 @@ function row(item){
  controls='<label>Étape <select data-field="stage">'+options(stages.map((s,i)=>[i,s]),item.stage)+'</select></label><label>Prix indicatif <input type="number" class="business-price" data-field="price_cents" min="0" max="2" step="0.01" value="'+(item.price_cents/100).toFixed(2)+'"> €</label><label><input type="checkbox" data-field="kofi_live"'+checked(item.kofi_live)+'> Ko-fi publié</label><label><input type="checkbox" data-field="play_live"'+checked(item.play_live)+'> Google Play publié</label>';
  }
  const priority='<label>Priorité <select data-field="priority">'+options([[1,'Urgent'],[2,'À faire'],[3,'À étudier']],item.priority)+'</select></label>';
- return '<article class="business-row '+(company?'':'business-micro ')+(item.priority===1?'urgent ':'')+(done?'complete':'')+'" data-business-id="'+id+'"><div class="business-item-title"><h3>'+label+'</h3>'+(company?'<label><input data-field="done" type="checkbox"'+checked(done)+'> Fait</label>':'<span class="business-label">'+esc(priorities[item.priority])+'</span>')+'</div><p>'+esc(item.description)+'</p><div class="business-controls">'+controls+priority+'</div><details class="business-notes"><summary>Notes et preuves'+(item.notes?' · enregistrées':'')+'</summary><label class="visually-hidden" for="note-'+id+'">Notes pour '+label+'</label><textarea id="note-'+id+'" rows="2" maxlength="1000" placeholder="Réponse, date, preuve…">'+esc(item.notes)+'</textarea><button type="button" class="smallbutton" data-save-note>Enregistrer la note</button></details></article>';
+ return '<article class="business-row '+(company?'':'business-micro ')+(item.priority===1?'urgent ':'')+(done?'complete':'')+(compact?' launch-row':'')+'" data-business-id="'+id+'"><div class="business-item-title"><h3>'+label+'</h3>'+(company?'<label><input data-field="done" type="checkbox"'+checked(done)+'> Fait</label>':'<span class="business-label">'+esc(priorities[item.priority])+'</span>')+'</div><p>'+esc(item.description)+'</p>'+(compact?'':'<div class="business-controls">'+controls+priority+'</div>')+'<details class="business-notes"><summary>'+(compact?'Rappel, priorité et preuves':'Notes et preuves')+(item.notes?' · enregistrées':'')+'</summary>'+(compact?'<div class="business-controls">'+controls+priority+'</div>':'')+'<label class="visually-hidden" for="note-'+id+'">Notes pour '+label+'</label><textarea id="note-'+id+'" rows="2" maxlength="1000" placeholder="Réponse, date, preuve…">'+esc(item.notes)+'</textarea><button type="button" class="smallbutton" data-save-note>Enregistrer la note</button></details></article>';
 }
+
+const launchGroups=[["1. Préparer l’entreprise","À démarrer immédiatement : le développement peut avancer en parallèle.",["urssaf-check","pro-bank","paypal-business","kofi-payments","receipts-ledger"]],["2. Finaliser les deux formats","Valider le produit sans ajouter de fonctionnalités.",["launch-product","launch-host","launch-apk","android-pilot"]],["3. Préparer et ouvrir la vente","Le feu vert du propriétaire reste indispensable.",["launch-legal","launch-listing","launch-delivery","launch-publish"]],["4. Après la mise en vente","Les déclarations Urssaf restent dues à leur échéance, même sans vente.",["launch-first-sale","urssaf-report"]]];
+const launchIds=new Set(launchGroups.flatMap(g=>g[2]));
+function launchPanel(filtered){
+ const byId=new Map(filtered.map(x=>[x.id,x]));
+ const all=launchGroups.flatMap(g=>g[2].map(id=>byId.get(id)).filter(Boolean));
+ if(!all.length)return '';
+ const expected=launchIds.size,complete=all.filter(x=>x.done).length,next=all.find(x=>!x.done);
+ return '<section class="launch-panel" aria-label="Checklist du premier micro-produit"><div class="launch-heading"><div><h2>Lancement · micro-produit n°1</h2><p>Gestionnaire de butin · nom provisoire</p></div><strong class="launch-count">'+complete+'/'+expected+'</strong></div><progress value="'+complete+'" max="'+expected+'" aria-label="Étapes de lancement terminées"></progress><p class="launch-next">'+(all.length<expected?'Certaines étapes sont indisponibles. Actualise le suivi.':next?'Prochaine priorité : '+esc(next.title):'Parcours de lancement terminé.')+'</p>'+launchGroups.map(([title,sub,ids])=>{const rows=ids.map(id=>byId.get(id)).filter(Boolean);if(!rows.length)return '';const done=rows.filter(x=>x.done).length;return '<section class="launch-phase"><div class="launch-phase-head"><div><h3>'+esc(title)+'</h3><small>'+esc(sub)+'</small></div><span class="launch-phase-count">'+done+'/'+ids.length+'</span></div><div class="launch-phase-rows">'+rows.map(x=>row(x,true)).join('')+'</div></section>'}).join('')+'</section>';
+}
+
 function render(v){
  const filtered=items.filter(x=>x.section===kind(v)).sort((a,b)=>a.priority-b.priority||a.title.localeCompare(b.title,'fr'));
  const list=$('#business-items-'+v),sum=$('#business-summary-'+v);if(!list||!sum)return;
@@ -40,7 +51,8 @@ function render(v){
  const own=filtered.filter(x=>x.stage===4).length,kofi=filtered.filter(x=>x.kofi_live).length,play=filtered.filter(x=>x.play_live).length;
  sum.innerHTML=metric(own+'/'+filtered.length,'Prêts pour vente')+metric(kofi,'Publiés Ko-fi')+metric(play,'Publiés Google Play')+'<div class="business-progress"><small>Prix et étapes déclarés par le propriétaire ; une idée n’est pas une application prête. Les circuits de vente restent indépendants. Passe un produit en vente seulement après validation réelle.</small></div>';
  }
- list.innerHTML=filtered.length?filtered.map(row).join(''):'<p class="business-empty">Aucun élément. Ajoute une démarche ou une idée.</p>';
+ const other=v==='business'?filtered.filter(x=>!launchIds.has(x.id)):filtered;
+ list.innerHTML=(v==='business'?launchPanel(filtered)+(other.length?'<h2 class="launch-other">Autres démarches de l’Atelier</h2>':''):'')+(other.length?other.map(x=>row(x)).join(''):filtered.length?'':'<p class="business-empty">Aucun élément. Ajoute une démarche ou une idée.</p>');
 }
 async function load(v){
  if(v!=='business'&&v!=='micro')return;
