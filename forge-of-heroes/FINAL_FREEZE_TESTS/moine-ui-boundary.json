@@ -1,0 +1,57 @@
+{
+  "before": {
+    "fiches-personnages/fiche/fiche.js": "e3ec17695fc28c0d6b44c04d5dc348ad61ec6a3d80303c2b2a6ff6b2c408b135",
+    "fiches-personnages/fiche/index.html": "754c5f6b59ffdcf84ee9643f8d73f48f7aea26f01100946db7e63bdd4a265fa7",
+    "fiches-personnages/index.html": "6fcb716c8222b89268a9ddb22cc646ee65e45a8a1933f9b24426b0c84a8cd324",
+    "fiches-personnages/install-sw.js": "e4dbf5cc67e28c5e92bc44c04b59475b29b9649ab86c920da48788f8f236ec8a",
+    "fiches-personnages/updates.js": "7fe9e5a39edc2e0c21bbea6a8b52240f3f14b4c988d2018c2da21932c4ec45d3"
+  },
+  "changes": [
+    [
+      "function abilityHtml(a,options={}){",
+      "function abilityHtml(a,options={}){if(window.FOHMoineCombat?.active(D)&&window.FOHMoineCombat.code(a))return '<article class=\"ability\"><h3>'+esc(a.name)+'</h3><p>'+esc(a.text)+'</p><button class=\"mini-button primary\" type=\"button\" data-monk-open=\"'+window.FOHMoineCombat.code(a)+'\">Résoudre cette capacité</button></article>';"
+    ],
+    [
+      "function updateAfterAction(){",
+      "function updateAfterAction(){if(window.FOHMoineCombat?.active(D))S.conditions=window.FOHMoineCombat.cleanConditions(D,S,protectionNow());"
+    ],
+    [
+      "if(t.dataset.reset==='round'){",
+      "if(t.dataset.reset==='round'){if(window.FOHMoineCombat?.active(D))S=window.FOHMoineCombat.reset(D,S,'round');"
+    ],
+    [
+      "}if(t.dataset.reset){",
+      "}if(t.dataset.reset){if(window.FOHMoineCombat?.active(D))S=window.FOHMoineCombat.reset(D,S,t.dataset.reset);"
+    ],
+    [
+      "if(t.hasAttribute('data-pacifism-offense'))S.pacifismBroken=true;else{if(!confirm('Un nouveau combat a-t-il commencé ?'))return;S.pacifismBroken=false;}",
+      "if(t.hasAttribute('data-pacifism-offense')){S.pacifismBroken=true;if(window.FOHMoineCombat?.active(D))S.moine={...window.FOHMoineCombat.state(S),hasAttacked:true};}else{if(!confirm('Un nouveau combat a-t-il commencé ?'))return;S.pacifismBroken=false;if(window.FOHMoineCombat?.active(D))S=window.FOHMoineCombat.reset(D,S,'combat');}"
+    ],
+    [
+      "if(!t||!hasHealingTrance())return;",
+      "if(!t||!hasHealingTrance())return;if(window.FOHMoineCombat?.active(D)){const card=t.closest('.healing-trance-card');try{S=window.FOHMoineCombat.resolve(D,S,'meditation:2','trance',{tenMinutes:card?.querySelector('[data-healing-trance-ten]')?.checked,damageRoll:card?.querySelector('[data-healing-trance-roll]')?.value},{...warriorContext(),maxHp:max.hp}).play;updateAfterAction();}catch(e){toast(e.message);}return;}"
+    ],
+    [
+      "renderAll();\nactivatePage(",
+      "const monkSheet=window.FOHMoineSheet?.install({character:D,getPlay:()=>S,getContext:()=>({...warriorContext(),magic:finalValue('magic'),maxHp:max.hp}),commit:next=>{S=next;updateAfterAction();}});\nif(monkSheet){S.conditions=window.FOHMoineCombat.cleanConditions(D,S,protectionNow());const previousMonkRender=renderPlay;renderPlay=function(){previousMonkRender();monkSheet.render();};}\nrenderAll();\nactivatePage("
+    ],
+    [
+      "<button type=\"button\" class=\"mini-button primary\" data-healing-trance-use ",
+      "<button type=\"button\" class=\"mini-button\" data-healing-trance-rest>Récupération rapide terminée, sans dépenser de DR</button><button type=\"button\" class=\"mini-button primary\" data-healing-trance-use "
+    ],
+    [
+      "La récupération rapide dépensant 1 DR réarme cette capacité ; maximum 3 usages par jour.",
+      "Le repos rapide réarme cette capacité ; dépenser un DR pour regagner des PV est indépendant. Maximum 3 usages par jour."
+    ],
+    [
+      "function renderAll(){",
+      "document.addEventListener('click',e=>{const t=e.target.closest?.('[data-healing-trance-rest]');if(!t||!hasHealingTrance())return;if(!confirm('Une récupération rapide complète est-elle terminée ? Aucun DR ne sera dépensé.'))return;if(window.FOHMoineCombat?.active(D))S=window.FOHMoineCombat.reset(D,S,'rapid');else S.healingTrance={...healingTranceState(),needsRapid:false};updateAfterAction();});\nfunction renderAll(){"
+    ]
+  ],
+  "extraScripts": "<script src=\"../../forge-of-heroes/ENGINE/moine-combat.js?v=20261228-moine-effects-1\"></script><script src=\"moine.js?v=20261228-moine-effects-1\"></script>",
+  "extraAssets": "'../forge-of-heroes/ENGINE/moine-combat.js?v=20261228-moine-effects-1','./fiche/moine.js?v=20261228-moine-effects-1',",
+  "versionBefore": "20261226-magicien-effects-1",
+  "versionAfter": "20261228-moine-effects-1",
+  "cacheBefore": "guiltanas-player-v70-magicien-effects",
+  "cacheAfter": "guiltanas-player-v71-moine-effects"
+}

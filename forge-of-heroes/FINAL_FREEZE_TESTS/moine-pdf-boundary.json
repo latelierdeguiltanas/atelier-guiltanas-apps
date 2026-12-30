@@ -1,0 +1,26 @@
+{
+  "block": "/* Pure Moine N1 PDF summaries and retained choices, supplied COF2 pp118-121. */\nfunction monkPdfAbility(a,s){const rows={\n'voie-de-l-energie-vitale':['À son tour (L) : attaque à mains nues +rang+2. Toujours : mains nues magiques ; peut remplacer FOR par VOL aux DM.','À 20 m (L) : attaque magique contre DEF, 1d4°+VOL DM (2d4° au R4). Aucun PM.','DM élémentaires (feu, froid, foudre, acide), poisons et maladies divisés par 2. Au R5 seulement : immunité aux effets/DM des poisons et maladies.'],\n'voie-de-la-maitrise':['Acrobaties et esquive : +rang+2 ; DEF +2 (+3 R4). Se relever devient une action gratuite.','Mains nues : un 1 au dé de DM devient le maximum du dé. Peut infliger des DM tranchants ou perforants au lieu de contondants.','Mains nues : seuil critique diminué de 1 (ex. 19-20). Un critique rend aussi la cible affaiblie pendant 1 round.'],\n'voie-de-la-meditation':['Sans offensive dans ce combat : DEF +5 et DM des attaques subies divisés par 2. Empathie, apaiser et convaincre de renoncer à la violence : +rang+2.','Après 10 min : soigne 1d4°+VOL PV (+1d4° par voie de moine R4). Récupération rapide entre deux transes ; maximum 3/jour.','Bonus permanents déjà intégrés : +VOL aux PV maximum et à l’Initiative ; DEF +2 (+3 R5).'],\n'voie-du-poing':['Mains nues : peut remplacer FOR par AGI à l’attaque ; DM létaux 1d6+FOR, 1d8 R2, 1d10 R3 (1d12 R4, 2d6 R5).','DEF +2 (+3 R5) et tous les DM temporaires subis divisés par 2.','1/round (G) : dévie un projectile (flèche, javelot…). Impossible contre un critique ou un projectile d’arme à poudre.'],\n'voie-du-vent':['Peut partager son déplacement avant et après l’attaque, distance totale normale. Initiative +3 ; saut, course et escalade : +rang+2.','DEF +1 et déplacement de 15 m/action M (+2 DEF et 20 m au R5).','Eau, neige, feuillage ou mur : départ et arrivée sur une surface normale obligatoires. Ignore les terrains difficiles ; immunité à Immobilisé.']},pid=String(a.path_id||a.pathId||''),key=Object.keys(rows).find(k=>pid==='classpath:'+k+':class-moine:cof2-lb-2024'),text=key&&rows[key][Number(a.rank)-1];if(!text)return a;const bag=s.persistentChoices?.[a.id]||s.characterState?.persistentChoices?.[a.id]||{};const owned=(s.acquiredAbilities||[]).some(x=>x.id===a.id);let choice='';if(owned&&key==='voie-de-l-energie-vitale'&&Number(a.rank)===1)choice=(bag.unarmedDamageStat?'Choix conservé : ':'Choix automatique : ')+(bag.unarmedDamageStat||(Number(s.caracs?.vol||0)>Number(s.caracs?.for||0)?'VOL':'FOR'))+' aux DM.';if(owned&&key==='voie-du-poing'&&Number(a.rank)===1)choice=(bag.unarmedAttackStat?'Choix conservé : ':'Choix automatique : ')+(bag.unarmedAttackStat||(Number(s.caracs?.agi||0)>Number(s.caracs?.for||0)?'AGI':'FOR'))+' à l’attaque.';return{...a,playSummary:text+(choice?' '+choice:''),desc:String(a.desc||'')+(choice?'\\n\\n'+choice:'')};}\nfunction monkPdfAttackSpecial(a,s,critical){if(s.profileId!=='class:moine:cof2-lb-2024'||s.equipmentRules?.masteryProfiles?.length!==1||a?.weaponId!=='weapon:unarmed')return'';return(critical&&Number(a.criticalThreshold)<20?' · Crit '+a.criticalThreshold+'-20':'')+' · DM létaux/temporaires';}\n",
+  "hook": "if(s.profileId==='class:moine:cof2-lb-2024'&&s.equipmentRules?.masteryProfiles?.length===1)a=monkPdfAbility(a,s);",
+  "before": {
+    "forge-of-heroes/index.html": "f2b40475355009949e0591d0870567d9330fad1d2ddd3ed1c5189235f8f810dd",
+    "forge-of-heroes/progression/official-pdf-engine.js": "0221d19efadeca322fa779d7003168fe9334a518c2d6aa13c40a44f1c360fdc8"
+  },
+  "changes": {
+    "forge-of-heroes/index.html": [
+      [
+        "+(a.magazine?' · Chargeur '+a.magazine.current+'/'+a.magazine.capacity:'')",
+        "+(a.magazine?' · Chargeur '+a.magazine.current+'/'+a.magazine.capacity:'')+monkPdfAttackSpecial(a,s,true)"
+      ]
+    ],
+    "forge-of-heroes/progression/official-pdf-engine.js": [
+      [
+        "+(a.magazine?' · Chargeur '+a.magazine.current+'/'+a.magazine.capacity:'')",
+        "+(a.magazine?' · Chargeur '+a.magazine.current+'/'+a.magazine.capacity:'')+monkPdfAttackSpecial(a,s,false)"
+      ],
+      [
+        "+(a.nonLethal||(a.properties||[]).includes('temporary_damage')?' · DM temporaires':'')",
+        "+(a.nonLethal||(a.properties||[]).includes('temporary_damage')?(monkPdfAttackSpecial(a,s,false)?'':' · DM temporaires'):'')"
+      ]
+    ]
+  }
+}

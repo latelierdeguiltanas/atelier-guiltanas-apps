@@ -1,23 +1,25 @@
 {
   "schema": "FOH_N1_MAGICIEN_INSTALLED_UPDATE_V1",
-  "at": "2026-12-26T22:07:24.140Z",
+  "at": "2026-12-28T15:45:54.302Z",
   "status": "PASS",
-  "version": "20261226-magicien-effects-1",
+  "version": "20261228-moine-effects-1",
   "scope": "Actual old direct and individual installations upgraded with all stored data preserved, plus eighteen new-profile transfer witnesses. The installed Magicien shell explicitly opens its three owned N1 spell controls.",
   "inputs": {
-    "fiches-personnages/updates.js": "7fe9e5a39edc2e0c21bbea6a8b52240f3f14b4c988d2018c2da21932c4ec45d3",
-    "fiches-personnages/install-sw.js": "e4dbf5cc67e28c5e92bc44c04b59475b29b9649ab86c920da48788f8f236ec8a",
-    "fiches-personnages/index.html": "6fcb716c8222b89268a9ddb22cc646ee65e45a8a1933f9b24426b0c84a8cd324",
-    "fiches-personnages/fiche/index.html": "754c5f6b59ffdcf84ee9643f8d73f48f7aea26f01100946db7e63bdd4a265fa7",
-    "fiches-personnages/fiche/fiche.js": "e3ec17695fc28c0d6b44c04d5dc348ad61ec6a3d80303c2b2a6ff6b2c408b135",
+    "fiches-personnages/updates.js": "4353df048f7428e2108f373bd360f98ca953a0a3ae47f5fce1337e4592a20aee",
+    "fiches-personnages/install-sw.js": "950bf49bad490a175ee4664f48b0ce179efbb66b830da6d60c79258a52c08109",
+    "fiches-personnages/index.html": "f0d9570f317f39496ae96ef0e065d7e81e35a97397a45f4228aae517902583bd",
+    "fiches-personnages/fiche/index.html": "91397d01a38f2471ddd56500661cb535a1f337bcb88ee4835a51f4137a617a0d",
+    "fiches-personnages/fiche/fiche.js": "38f28c8af8cba5688d5087f77f48dd24a9d5001598143e15f88e9a0ddd652818",
     "forge-of-heroes/ENGINE/magicien-combat.js": "8312a8c5ec063897fb3af6e2c96a6b1e338fd374ba6ad693426bbaf30b98ab96",
     "fiches-personnages/fiche/magicien.js": "c23b0e442546bb9f281642e3a4b483a9fb7fac080cb8e83b4d59646711f0eaad"
   },
-  "deviceReportSha256": "eadb7a142eac8752c1cc0a430920bb2fdf3d22e59cfb7e2860f1ed2be5c2611a",
+  "deviceReportSha256": "a38f32906fb78f74c1d376f580537c1fbdb51ec24b5959fcf44297dbbed4f0bd",
   "results": [
     {
       "individual": false,
       "characters": 3,
+      "oldMonkControls": false,
+      "oldMonkResourcesPreserved": false,
       "oldShellUpgraded": true,
       "playPreserved": true,
       "cloudOptIn": true,
@@ -29,6 +31,8 @@
     {
       "individual": true,
       "characters": 3,
+      "oldMonkControls": false,
+      "oldMonkResourcesPreserved": false,
       "oldShellUpgraded": true,
       "playPreserved": true,
       "cloudOptIn": true,

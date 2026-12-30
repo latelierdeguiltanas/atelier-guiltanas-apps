@@ -152,7 +152,7 @@ for(const[name,file,change,ids]of [
  ['Wizard missing shared malformed-choice witness removes gear','extra-mastery-guard.json',j=>{j.rows.pop();},['gear']],
  ['Wizard failed history choice removes history','magicien-history-choices.json',j=>{j.failed=1;},['history']],
  ['Wizard missing people-age creation removes click','magicien-ages-shard-0.json',j=>{j.cases.pop();},['click']]
-]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ids)assert(mage(r).checks.find(c=>c.id===id).status!=='ACQUIS',name);assert(r.profiles.filter(p=>p.completed).length===8,'Previous closures remain completed');cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ids)assert(mage(r).checks.find(c=>c.id===id).status!=='ACQUIS',name);assert(r.profiles.filter(p=>p.completed).length===9,'Other closures remain completed');cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 
 for(const[name,file,change]of [
  ['Wizard failed effect removes spell-effect criteria','magicien-effects-n1.json',j=>{j.rows[0].status='FAIL';}],
@@ -162,7 +162,7 @@ for(const[name,file,change]of [
  ['Wizard missing R1/R2 control removes spell-effect criteria','magicien-native-browser.json',j=>{j.cases[0].steps=j.cases[0].steps.filter(s=>s!=='native-rank1-rank2-targets-and-resources');}],
  ['Wizard stale installed update removes spell-effect criteria','magicien-installed-update.json',j=>{j.version='old';}],
  ['Wizard missing installed update witness removes spell-effect criteria','magicien-installed-update.json',j=>{j.results.pop();}]
-]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ['r1effects','r2effects','r3effects'])assert(mage(r).checks.find(c=>c.id===id).status!=='ACQUIS',name);assert(r.profiles.filter(p=>p.completed).length===8);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ['r1effects','r2effects','r3effects'])assert(mage(r).checks.find(c=>c.id===id).status!=='ACQUIS',name);assert(r.profiles.filter(p=>p.completed).length===9);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 for(const[name,file,change]of [
  ['Wizard missing PDF path removes PDF credit','magicien-official-pdf.json',j=>{j.exports.pop();}],
  ['Wizard stale PDF exporter removes PDF credit','magicien-official-pdf.json',j=>{j.sharedExporterSha256='stale';}],
@@ -170,8 +170,8 @@ for(const[name,file,change]of [
  ['Wizard missing widget appearance removes PDF credit','magicien-pdf-widget-audit.json',j=>{j.widgets--;}],
  ['Wizard mismatched visual PDF removes PDF credit','magicien-pdf-visual.json',j=>{j.pdfHashes[0]='stale';}],
  ['Wizard missing actual download removes PDF credit','magicien-official-template-real-click.json',j=>{j.downloads=2;}]
-]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert.notEqual(mage(r).checks.find(c=>c.id==='pdf').status,'ACQUIS',name);assert(!mage(r).completed,name);assert.equal(r.profiles.filter(p=>p.completed).length,8);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
-const monk=r=>r.profiles.find(p=>p.name==='Moine');assert.equal(monk(base).passed,12,'Twelve Monk criteria require their own positive witnesses');assert(!monk(base).completed,'Effects and official PDF remain open');
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();assert.notEqual(mage(r).checks.find(c=>c.id==='pdf').status,'ACQUIS',name);assert(!mage(r).completed,name);assert.equal(r.profiles.filter(p=>p.completed).length,9);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+const monk=r=>r.profiles.find(p=>p.name==='Moine');assert.equal(monk(base).passed,16,'Sixteen Monk criteria require their own positive witnesses');assert(monk(base).completed,'Scoped Monk recipe is complete');
 for(const[name,file,change,ids]of [
  ['Monk failed arithmetic removes acquisition and derived credit','moine-source-oracle.json',j=>{j.status='FAIL';},['r3','derived']],
  ['Monk missing rank removes acquisition and derived credit','moine-source-oracle.json',j=>{j.covered.pop();},['r3','derived']],
@@ -182,4 +182,20 @@ for(const[name,file,change,ids]of [
  ['Monk missing people-age witness removes click credit','moine-ages-shard-0.json',j=>{j.cases.pop();},['click']],
  ['Monk missing conditional Pacifism witness removes click credit','moine-10-real-mobile-pairs.json',j=>{const c=j.cases.find(c=>[c.first,c.second].includes('meditation'));c.steps=c.steps.filter(s=>s!=='pacifism-conditional-defense-offense-new-combat');},['click']]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ids)assert.notEqual(monk(r).checks.find(c=>c.id===id).status,'ACQUIS',name);assert.equal(r.profiles.filter(p=>p.completed).length,9);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+for(const[name,file,change,ids]of [
+ ['Monk failed effect','moine-effects-n1.json',j=>{j.rows[0].status='FAIL';},['r1effects','r2effects','r3effects']],
+ ['Monk missing effect coverage','moine-effects-n1.json',j=>{j.covered.pop();},['r1effects','r2effects','r3effects']],
+ ['Monk stale engine','moine-effects-n1.json',j=>{j.inputs['forge-of-heroes/ENGINE/moine-combat.js']='stale';},['r1effects','r2effects','r3effects']],
+ ['Monk missing old actor','moine-native-browser.json',j=>{j.cases=j.cases.filter(c=>!c.legacy);},['r1effects','r2effects','r3effects']],
+ ['Monk missing saved state','moine-native-browser.json',j=>{j.cases[0].steps=[];},['r1effects','r2effects','r3effects']],
+ ['Monk missing shared rest','moine-shared-rest.json',j=>{j.rows.pop();},['r1effects','r2effects','r3effects']],
+ ['Monk missing installed old controls','moine-installed-update.json',j=>{j.results[0].oldMonkControls=false;},['r1effects','r2effects','r3effects']],
+ ['Monk stale installed version','moine-installed-update.json',j=>{j.version='stale';},['r1effects','r2effects','r3effects']],
+ ['Monk missing PDF exporter','moine-official-pdf.json',j=>{j.exports.pop();},['pdf']],
+ ['Monk stale PDF exporter','moine-official-pdf.json',j=>{j.sharedExporterSha256='stale';},['pdf']],
+ ['Monk missing PDF widget','moine-pdf-widget-audit.json',j=>{j.rows.pop();},['pdf']],
+ ['Monk mismatched visual hash','moine-pdf-visual.json',j=>{j.pdfHashes[0]='stale';},['pdf']],
+ ['Monk missing actual download','moine-official-template-real-click.json',j=>{j.downloads=2;},['pdf']]
+]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ids)assert.notEqual(monk(r).checks.find(c=>c.id===id).status,'ACQUIS',name);assert.equal(r.profiles.filter(p=>p.completed).length,9,name);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
+for(const file of ['forge-of-heroes/ENGINE/moine-combat.js','fiches-personnages/fiche/moine.js'])mutation('Missing Monk runtime invalidates closure: '+file,'pure-finalization-runtime.json',(j,p)=>{delete j.files[file];fs.writeFileSync(p,JSON.stringify(j));});
 fs.writeFileSync(qa+'/pure-finalization-guard.json',JSON.stringify({schema:'FOH_N1_FINALIZATION_GUARD_V1',at:new Date().toISOString(),status:'PASS',cases},null,2)+'\n');fs.rmSync(temp,{recursive:true,force:true});console.log(JSON.stringify({status:'PASS',cases:cases.length}));

@@ -1,12 +1,12 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-29T09:20:07.351Z",
-  "sourceCommit": "697b69d06379f31c0ccccfe50d09c30c2ec38eae",
-  "indexSha256": "f2b40475355009949e0591d0870567d9330fad1d2ddd3ed1c5189235f8f810dd",
+  "generatedAt": "2026-12-30T08:16:52.926Z",
+  "sourceCommit": null,
+  "indexSha256": "9bac79c06d186e286f6e8a0b2b54d37c1e111f6119444dd81302ca957ee86bff",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
     "beforeSha256": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
-    "afterSha256": "f2b40475355009949e0591d0870567d9330fad1d2ddd3ed1c5189235f8f810dd",
+    "afterSha256": "9bac79c06d186e286f6e8a0b2b54d37c1e111f6119444dd81302ca957ee86bff",
     "changed": "Reject extra mastery choices for profiles without that entitlement before inspecting its optional limits. Ordinary creation and exporter code exactly reconstruct the prior source. Mobile navigation places the same live-hero button between Back and Next in normal flow; no fixed control can cover navigation. Pure Warrior PDF summaries and stored choices are explicit; the shared exporter is exactly restored when those isolated additions are removed. UI lists selected pure-profile R1 choices independently of invalid starting gear; acquired ranks and final equipment validation remain unchanged. Resilient now emits its rank bonus against stunned/weakened in canonical creation and exports. Warrior powder mastery excluded (COF2 p187). Its Specialisation uses the same canonical preferred-category and thrown-dagger test as attack and critical; fixes lance-pierre/couteaux-de-lancer substring matches and missing thrown dagger damage. Applies to any owner of that Warrior ability, including grants. Other class rules and PDF exporter unchanged. Native sheet repairs canonical legacy Warrior preference/powder records at load, preserving actor identity and all play data. Old common Warrior matrices use swords/dagger/shield with swords preference; fresh equipment witnesses cover changed cases.",
     "preservedProfiles": "Profils non affectés par chaque étape exacte ; témoins antérieurs conservés, pas réétiquetés comme nouvelles exécutions."
   },
@@ -14,15 +14,15 @@
   "interpretation": "Le pourcentage indique les critères documentés acquis, jamais une probabilité d’absence de bug. Un profil n’est terminé que lorsque ses seize critères sont acquis sur le produit contrôlé.",
   "summary": {
     "profiles": 14,
-    "completed": 9,
-    "completionPercent": 64.3,
-    "criteriaPassed": 184,
+    "completed": 10,
+    "completionPercent": 71.4,
+    "criteriaPassed": 188,
     "criteriaTotal": 224,
-    "criteriaPercent": 82.1
+    "criteriaPercent": 83.9
   },
   "activeProfile": {
-    "id": "class:moine:cof2-lb-2024",
-    "name": "Moine"
+    "id": "class:pretre:cof2-lb-2024",
+    "name": "Prêtre"
   },
   "profiles": [
     {
@@ -1112,21 +1112,21 @@
           "id": "r1effects",
           "name": "Effets et conditions des rangs 1",
           "status": "ACQUIS",
-          "detail": "Quinze sorts natifs : 29 contrôles mécaniques, cinq voies R1–R3 jouées dans dix fiches mobiles anciennes/nouvelles, DEF/INIT en direct, PM/durées/cibles et sauvegarde ; vingt témoins de mise à jour des installations en v70.",
+          "detail": "Quinze sorts natifs : 29 contrôles mécaniques, cinq voies R1–R3 jouées dans dix fiches mobiles anciennes/nouvelles, DEF/INIT en direct, PM/durées/cibles et sauvegarde ; vingt témoins de mise à jour des installations dans la version courante.",
           "evidence": "QA/N1/magicien-effects-n1.json"
         },
         {
           "id": "r2effects",
           "name": "Effets et conditions des rangs 2",
           "status": "ACQUIS",
-          "detail": "Quinze sorts natifs : 29 contrôles mécaniques, cinq voies R1–R3 jouées dans dix fiches mobiles anciennes/nouvelles, DEF/INIT en direct, PM/durées/cibles et sauvegarde ; vingt témoins de mise à jour des installations en v70.",
+          "detail": "Quinze sorts natifs : 29 contrôles mécaniques, cinq voies R1–R3 jouées dans dix fiches mobiles anciennes/nouvelles, DEF/INIT en direct, PM/durées/cibles et sauvegarde ; vingt témoins de mise à jour des installations dans la version courante.",
           "evidence": "QA/N1/magicien-effects-n1.json"
         },
         {
           "id": "r3effects",
           "name": "Effets et conditions des rangs 3",
           "status": "ACQUIS",
-          "detail": "Quinze sorts natifs : 29 contrôles mécaniques, cinq voies R1–R3 jouées dans dix fiches mobiles anciennes/nouvelles, DEF/INIT en direct, PM/durées/cibles et sauvegarde ; vingt témoins de mise à jour des installations en v70.",
+          "detail": "Quinze sorts natifs : 29 contrôles mécaniques, cinq voies R1–R3 jouées dans dix fiches mobiles anciennes/nouvelles, DEF/INIT en direct, PM/durées/cibles et sauvegarde ; vingt témoins de mise à jour des installations dans la version courante.",
           "evidence": "QA/N1/magicien-effects-n1.json"
         },
         {
@@ -1240,20 +1240,23 @@
         {
           "id": "r1effects",
           "name": "Effets et conditions des rangs 1",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités : 25 contrôles mécaniques, dix fiches mobiles anciennes/nouvelles, sauvegarde/reprise, deux contrôles du repos partagé et vingt témoins de mise à jour.",
+          "evidence": "QA/N1/moine-effects-n1.json"
         },
         {
           "id": "r2effects",
           "name": "Effets et conditions des rangs 2",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités : 25 contrôles mécaniques, dix fiches mobiles anciennes/nouvelles, sauvegarde/reprise, deux contrôles du repos partagé et vingt témoins de mise à jour.",
+          "evidence": "QA/N1/moine-effects-n1.json"
         },
         {
           "id": "r3effects",
           "name": "Effets et conditions des rangs 3",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "Quinze capacités : 25 contrôles mécaniques, dix fiches mobiles anciennes/nouvelles, sauvegarde/reprise, deux contrôles du repos partagé et vingt témoins de mise à jour.",
+          "evidence": "QA/N1/moine-effects-n1.json"
         },
         {
           "id": "gear",
@@ -1279,8 +1282,9 @@
         {
           "id": "pdf",
           "name": "PDF officiel et annexes",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "32 PDF privés sur modèle officiel, deux exporteurs et choix FOR/AGI et FOR/VOL, 4992 apparences, six pages inspectées et quatre téléchargements mobile/ordinateur.",
+          "evidence": "QA/N1/moine-official-pdf.json"
         },
         {
           "id": "click",
@@ -1290,17 +1294,17 @@
           "evidence": "QA/N1/moine-10-real-mobile-pairs.json"
         }
       ],
-      "passed": 12,
+      "passed": 16,
       "total": 16,
-      "percent": 75,
-      "completed": false,
+      "percent": 100,
+      "completed": true,
       "matrix": {
         "passed": 400,
         "saved": 400,
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-moine.json"
       },
-      "status": "EN_COURS"
+      "status": "TERMINE"
     },
     {
       "id": "class:pretre:cof2-lb-2024",
@@ -1420,7 +1424,7 @@
         "transferred": 400,
         "evidence": "QA/N1/pure-profile-sample-pretre.json"
       },
-      "status": "EN_ATTENTE"
+      "status": "EN_COURS"
     },
     {
       "id": "class:rodeur:cof2-lb-2024",

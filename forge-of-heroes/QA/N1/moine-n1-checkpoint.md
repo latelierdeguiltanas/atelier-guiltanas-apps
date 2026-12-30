@@ -1,6 +1,6 @@
-# Moine pur N1 — 12/16 critères acquis (75 %)
+# Moine pur N1 — 16/16 critères acquis (100 % du périmètre documenté)
 
-Le suivi calculé faisant foi est `centre-synchronisation/forge-n1/pure-finalization.json`. Les neuf profils précédents restent clos. Le Moine reste le seul profil actif ; effets de combat et PDF officiel sont encore ouverts. Les pourcentages comptent des critères documentés, pas une probabilité d’absence de bug.
+Le suivi calculé faisant foi est `centre-synchronisation/forge-n1/pure-finalization.json`. Les neuf profils précédents restent clos. Dix profils sur quatorze sont terminés ; le Prêtre devient le profil actif. Le suivi global compte 188/224 critères (83,9 %). Les pourcentages comptent des critères documentés, pas une probabilité d’absence de bug.
 
 ## Calculs et acquisitions
 
@@ -24,12 +24,24 @@ Sept parcours mobiles avec historiques vérifient les choix avant/après reprise
 
 Dix paires de voies humaines et32 configurations couvrant les huit peuples officiels et quatre âges sont jouées dans Chromium mobile393px. Les achats de rangs, choix de caractéristiques de combat disponibles, sauvegarde/reprise, capacités acquises et valeurs de la fiche sont contrôlés. Les choix raciaux sont représentatifs, pas un produit cartésien de toutes les options.
 
-La DEF permanente de Forge et la DEF conditionnelle de la fiche sont distinguées : avec Pacifisme, +5 tant qu’aucune offensive n’a été déclarée ; le bouton d’offensive retire le bonus et le nouveau combat le rétablit. Cette vérification ne suffit pas à certifier les quinze effets contextuels du profil.
+La DEF permanente de Forge et la DEF conditionnelle de la fiche sont distinguées : avec Pacifisme, +5 tant qu’aucune offensive n’a été déclarée ; le bouton d’offensive retire le bonus et le nouveau combat le rétablit. Les effets contextuels disposent également de leurs preuves dédiées ci-dessous.
 
-## Encore ouvert
+## Effets R1–R3 et données existantes
 
-Les trois critères d’effets R1/R2/R3 nécessitent leur recette mécanique complète et leurs parcours de jeu, notamment les immunités, réductions de dommages, guérison, déplacements et parades. Le PDF officiel nécessite ses propres exports, apparences de champs, choix imprimés, inspection visuelle et téléchargements réels. Aucun100% du Moine n’est déclaré avant ces preuves. Les niveaux supérieurs, hybrides et prestiges restent séparés.
+Les quinze capacités sont couvertes par 25 contrôles mécaniques indépendants et dix parcours réels dans des fiches mobiles anciennes et nouvelles (cinq voies). Attaque limitée, projection, résistance sans immunité prématurée, griffes, critique, pacifisme, transe, parade, déplacements et compétences sont joués et sauvegardés/repris. Les dommages temporaires possèdent un compteur distinct des PV, récupération comprise. Les ressources déjà dépensées, quotas de transe, notes, inventaire et apparence restent conservés.
+
+La récupération rapide réarme la transe sans imposer de dépense de DR. Le bouton commun bénéficie à tout détenteur de cette capacité ; deux témoins hors résolveur Moine N1 contrôlent uniquement ce mécanisme partagé, sans certifier leur progression ni leurs combats.
+
+Vingt témoins de mise à jour couvrent deux anciennes installations (fiche directe et individuelle), avec ancien Moine joué après mise à jour, et dix-huit transferts futurs. Les autres profils ne reçoivent pas la console du Moine.
+
+## PDF officiel
+
+32 PDF privés : vingt exports des cinq voies avec choix FOR/FOR et AGI/VOL, dans les deux exporteurs, et douze historiques Érudit/Courtisan. Les 4992 apparences de champs sont rapprochées des valeurs indépendamment. Six pages rendues sont inspectées : valeurs, résumés, annexes et choix acquis. Quatre téléchargements effectifs après import du modèle officiel couvrent 393 et 1280 px. Les PDF et le modèle fournis ne sont pas publiés dans le dépôt ; seules les métadonnées des preuves le sont.
+
+## Périmètre et limites
+
+La clôture concerne les seize critères N1 documentés du profil pur intégré, combat standard à mains nues. Les armes ordinaires sont contrôlées dans le critère équipement. La variante optionnelle de substitution d’arme au combat à mains nues, les niveaux supérieurs, les hybrides, prestiges et toutes les interactions raciales ne sont pas certifiés par cette recette. Le pourcentage n’est jamais une promesse d’absence de bug.
 
 ## Reproduction
 
-Le workflow `forge-pure-moine-n1.yml` relance les oracles et les49 parcours mobiles. Les scripts ne dépendent pas du nom ou de l’identifiant d’un personnage réel. Aucun fichier de règle ni moteur de calcul n’est modifié dans cette étape de validation.
+Le workflow `forge-pure-moine-n1.yml` relance les oracles, les 49 créations mobiles, les effets natifs et les anciennes installations. Les gates PDF vérifient les métadonnées privées enregistrées ; régénérer les PDF nécessite le modèle fourni via `FOH_OFFICIAL_TEMPLATE`. Les gardes négatives retirent les crédits si une preuve est absente, périmée ou en échec. Aucun nom ni identifiant de personnage réel ne conditionne le runtime.

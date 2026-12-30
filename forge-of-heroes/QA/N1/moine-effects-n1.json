@@ -1,0 +1,157 @@
+{
+  "schema": "FOH_N1_MOINE_EFFECTS_V1",
+  "at": "2026-12-28T15:47:50.635Z",
+  "status": "PASS",
+  "source": "Supplied COF2 pp118–121,219–220",
+  "scope": "Pure human Moine N1 standard unarmed paths; physical dice, targets, permanent and contextual values separated, reductions, temporary damage, trance, skills, parry and movement. Saved legacy play keys preserved. No higher level, hybrid or weapon-substitution variant certification.",
+  "covered": [
+    "energy:1",
+    "energy:2",
+    "energy:3",
+    "master:1",
+    "master:2",
+    "master:3",
+    "meditation:1",
+    "meditation:2",
+    "meditation:3",
+    "fist:1",
+    "fist:2",
+    "fist:3",
+    "wind:1",
+    "wind:2",
+    "wind:3"
+  ],
+  "inputs": {
+    "forge-of-heroes/index.html": "9bac79c06d186e286f6e8a0b2b54d37c1e111f6119444dd81302ca957ee86bff",
+    "forge-of-heroes/ENGINE/moine-combat.js": "ab249a5c165789293580030ed203a1c974f45836b61c458d4731bf00a9781a28",
+    "forge-of-heroes/native-progression.js": "a8ad18e2d46a66997001bce784118ca980f68ce6d8b7e553f9288e64c6f20ecf",
+    "fiches-personnages/library.js": "cba478c5eca03ec8e58fb1d1ce777b79ac36197badee8ade510e955532e09c53"
+  },
+  "rows": [
+    {
+      "key": "energy:1",
+      "name": "Limited rank+2, magic, chosen VOL and no PM cost",
+      "status": "PASS"
+    },
+    {
+      "key": "energy:1",
+      "name": "Limited attacks refuse armor, shield, slow, outside turn and unconscious",
+      "status": "PASS"
+    },
+    {
+      "key": "energy:2",
+      "name": "Projection 20m uses physical d4 and VOL, critical doubles, PM unchanged",
+      "status": "PASS"
+    },
+    {
+      "key": "energy:2",
+      "name": "Weakened uses lower d20, miss is still offensive",
+      "status": "PASS"
+    },
+    {
+      "key": "energy:3",
+      "name": "R3 halves fire, cold, electricity, acid, poison and disease; no immunity",
+      "status": "PASS"
+    },
+    {
+      "key": "energy:3",
+      "name": "RD before halves and Pacifism stacks; attacks retain minimum one",
+      "status": "PASS"
+    },
+    {
+      "key": "master:1",
+      "name": "Acrobatics and dodge rank+2, unrelated skill refused",
+      "status": "PASS"
+    },
+    {
+      "key": "master:1",
+      "name": "Stand up is free and preserves other conditions",
+      "status": "PASS"
+    },
+    {
+      "key": "master:2",
+      "name": "Tiger replaces 1 with max of actual unarmed die and changes damage type",
+      "status": "PASS"
+    },
+    {
+      "key": "master:3",
+      "name": "Critical at 19, tiger die max, double DM, target weakened one round",
+      "status": "PASS"
+    },
+    {
+      "key": "meditation:1",
+      "name": "Pacifism halves attacks but not environment; offense and new combat",
+      "status": "PASS"
+    },
+    {
+      "key": "meditation:1",
+      "name": "Empathy, appeasement, nonviolence bonuses",
+      "status": "PASS"
+    },
+    {
+      "key": "meditation:2",
+      "name": "Ten minute trance heals d4+VOL, capped, consumes no DR or PM",
+      "status": "PASS"
+    },
+    {
+      "key": "meditation:2",
+      "name": "Old spent quota and rapid-rest gate persist; complete rest renews",
+      "status": "PASS"
+    },
+    {
+      "key": "meditation:3",
+      "name": "Ki mastery is already included; never adds permanent values twice",
+      "status": "PASS"
+    },
+    {
+      "key": "fist:1",
+      "name": "Rank3 die d10 and explicit AGI choice persist; nonlethal remains optional",
+      "status": "PASS"
+    },
+    {
+      "key": "fist:2",
+      "name": "Temporary DM subtract FOR, then RD, then half, accumulate separately",
+      "status": "PASS"
+    },
+    {
+      "key": "fist:2",
+      "name": "Temporary threshold and one point/minute also work in six round ticks",
+      "status": "PASS"
+    },
+    {
+      "key": "fist:3",
+      "name": "Projectile quota once per round, no critical or powder, failure does not consume quota",
+      "status": "PASS"
+    },
+    {
+      "key": "wind:1",
+      "name": "Jump, run and climb rank+2",
+      "status": "PASS"
+    },
+    {
+      "key": "wind:1",
+      "name": "Before/after attack share a move budget; next round resets it",
+      "status": "PASS"
+    },
+    {
+      "key": "wind:2",
+      "name": "R2 covers 15m; difficult terrain still costs double",
+      "status": "PASS"
+    },
+    {
+      "key": "wind:3",
+      "name": "Air steps require normal departure/arrival; ignores terrain and immobilized",
+      "status": "PASS"
+    },
+    {
+      "key": "wind:3",
+      "name": "Unowned abilities, other levels/profiles and hybrid sheets refuse console",
+      "status": "PASS"
+    },
+    {
+      "key": "meditation:2",
+      "name": "All actions preserve private play fields and spent resources through JSON save",
+      "status": "PASS"
+    }
+  ]
+}

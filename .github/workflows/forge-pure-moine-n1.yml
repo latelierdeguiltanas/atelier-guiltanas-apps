@@ -1,4 +1,4 @@
-name: Forge - Moine pur N1 calculs équipement historiques et créations
+name: Forge - Moine pur N1 recette et effets
 on:
   workflow_dispatch:
   push:
@@ -9,7 +9,9 @@ on:
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_moine*.cjs'
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_history*.cjs'
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_arq_history_people_cross.cjs'
-      - 'fiches-personnages/fiche/**'
+      - 'fiches-personnages/**'
+      - 'forge-of-heroes/ENGINE/moine-combat.js'
+      - 'forge-of-heroes/progression/official-pdf-engine.js'
 permissions:
   contents: read
 concurrency:
@@ -53,4 +55,35 @@ jobs:
         if: always()
         with:
           name: moine-n1-calculs-equipement-historiques-creations
+          path: forge-of-heroes/QA/N1/moine-*.json
+  effects-and-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NODE_PATH: /tmp/forge-monk-effects/node_modules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/forge-monk-effects --no-package-lock playwright@1.55.0 jsdom@26.1.0
+      - run: node forge-of-heroes/scripts/build-universal-progression.cjs
+      - name: Périmètres exacts et contrôles mécaniques
+        run: |
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_moine_scope.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_moine_pdf_scope.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_moine_effects.cjs
+      - name: Anciennes et nouvelles fiches, repos partagé et installations
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/run-local-browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_moine_shared_rest_browser.cjs forge-of-heroes/FINAL_FREEZE_TESTS/n1_moine_native_browser.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_moine_install_proof.cjs
+      - name: Refuser effets ou PDF sans preuves
+        run: |
+          node -e "if(!require('./forge-of-heroes/FINAL_FREEZE_TESTS/n1_moine_effect_checks.cjs').effects)process.exit(1)"
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_moine_pdf_checks.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moine-n1-effets-installations
           path: forge-of-heroes/QA/N1/moine-*.json
