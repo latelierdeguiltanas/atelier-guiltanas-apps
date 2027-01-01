@@ -5,5 +5,5 @@
 - Réservations et état de paiement, projection dans l'agenda, échéances et détection de chevauchements.
 - Listes, notes, sauvegardes locales de test.
 - Manifeste PWA et mise en cache du shell.
-- 21 scénarios unitaires passés ; 10 scénarios Chromium écrits, non exécutés (binaire navigateur manquant dans l'environnement).
+- 21 scénarios unitaires et 10 scénarios Chromium passés via GitHub Actions. Tests Android réels à faire.
 - Vision, backlog, matrice de recette et architecture de confidentialité.

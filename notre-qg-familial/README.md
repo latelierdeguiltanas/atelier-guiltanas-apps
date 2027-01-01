@@ -10,7 +10,7 @@ Prototype local, sans compte, sans serveur, sans synchronisation. Ne pas utilise
 - Réservations intégrées à l'agenda sans double saisie ; montants en centimes, état de confirmation, solde, échéance.
 - Listes de tâches attribuables à des catégories locales et notes.
 - Sauvegarde/restauration JSON local, contrôle de structure, icônes et manifeste PWA, service worker de mise en cache du code.
-- **Pas encore livré** : authentification, invitations, synchronisation entre appareils, notifications système, vraie confidentialité par membre, documents, import ICS, validation navigateur, déploiement privé.
+- **Pas encore livré** : authentification, invitations, synchronisation entre appareils, notifications système, vraie confidentialité par membre, documents, import ICS, tests Android réels, déploiement privé de l'instance réelle.
 
 ## Essayer sur un ordinateur
 
@@ -28,11 +28,14 @@ Ouvrir http://localhost:8080. Ne pas exposer ce serveur de développement à Int
 npm test
 ```
 
+**Recette GitHub Actions : 21 tests unitaires et 10 parcours navigateur réussis** ([preuve](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53127379360)).
+
 Node 20+ ; aucun paquet tiers nécessaire pour le code ni les tests unitaires. Pour le parcours Chromium, installer Playwright dans un environnement de test : `npm install --no-save --ignore-scripts playwright@1.62.1`, puis `npx playwright install chromium` et `npm run test:browser`. La CI dédiée distingue les tests unitaires des tests navigateur, sans déploiement volontaire.
 
 ## Pilotage
 
 - [Vision et périmètre](docs/VISION.md)
+- [Suivi GitHub et tickets (23)](docs/GITHUB_TRACKING.md)
 - [Feuille de route et critères d'acceptation](docs/ROADMAP.md)
 - [Tickets prêts pour GitHub Issues](docs/ISSUES.json)
 - [Matrice de tests et preuves](docs/TESTS.md)

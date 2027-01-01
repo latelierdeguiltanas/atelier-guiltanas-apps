@@ -2,7 +2,7 @@
 
 Date : 1er janvier 2027. Suivi des usages du projet QG familial, tickets identifiés QG-01 à QG-23. Aucun contenu personnel réel. La version publique est une démonstration seulement.
 
-**États :** « implémenté localement » = code présent, recette navigateur encore requise. « partiel » = une partie du besoin existe. « à faire » = pas implémenté. « bloqué » = obstacle identifié. Un ticket validé exige les preuves détaillées dans TESTS.md.
+**États :** « validé — prototype local » = critères du ticket validés pour le prototype ; « implémenté localement » = code présent et tests de parcours réussis mais critères additionnels à vérifier. « partiel » = une partie du besoin existe. « à faire » = pas implémenté. « bloqué » = obstacle identifié. Un ticket validé exige les preuves détaillées dans TESTS.md.
 
 ## Ordre de livraison
 
@@ -15,7 +15,7 @@ Date : 1er janvier 2027. Suivi des usages du projet QG familial, tickets identif
 
 | Ticket | Priorité | Domaine | Usage | État | Tests |
 |---|---|---|---|---|---|
-| QG-01 | P0 | Socle | Gouvernance du code et séparation du projet | Partiel | GIT-01; CI-01 |
+| QG-01 | P0 | Socle | Gouvernance du code et séparation du projet | Validé — code public | GIT-01; CI-01 |
 | QG-02 | P0 | Agenda | Agenda et catégories configurables | Implémenté localement | CAL-01..04; UI-01,02,07 |
 | QG-03 | P0 | Agenda | Récurrences et exceptions | Implémenté localement | REC-01..06; UI-03; TZ-01 à créer |
 | QG-04 | P0 | Agenda | Chevauchements et recherche | Partiel | CAL-05; RES-04; recherche et affectation réelle à créer |
@@ -25,7 +25,7 @@ Date : 1er janvier 2027. Suivi des usages du projet QG familial, tickets identif
 | QG-08 | P0 | Notifications | Rappels système et événements modifiés | À faire | NOTIF-01..08 à créer |
 | QG-09 | P0 | Données | Sauvegarde, restauration et mode hors connexion | Partiel | DATA-01..04; UI-08,09; sauvegardes backend à créer |
 | QG-10 | P0 | Migration | Transition progressive depuis TimeTree | À faire | MIG-01..07 à créer |
-| QG-11 | P1 | Réservations | Réservations, paiements et agenda lié | Implémenté localement | RES-01..04; DATA-04; UI-04 |
+| QG-11 | P1 | Réservations | Réservations, paiements et agenda lié | Validé — prototype local | RES-01..04; DATA-04; UI-04 |
 | QG-12 | P1 | Voyages | Dossiers de séjour et transition | À faire | TRIP-01..08 à créer |
 | QG-13 | P1 | Rendez-vous | Logistique des rendez-vous récurrents et accompagnement | Partiel | REC-04,05; RES-04; RDV-01..06 à créer |
 | QG-14 | P1 | Enfants | École, activités et qui dépose/récupère | À faire | KIDS-01..06 à créer |
@@ -36,7 +36,7 @@ Date : 1er janvier 2027. Suivi des usages du projet QG familial, tickets identif
 | QG-19 | P2 | Documents | Pièces jointes et contacts privés | À faire | DOC-01..08 à créer |
 | QG-20 | P2 | Budget | Budget familial et échéances hors réservations | À faire | BUD-01..06 à créer |
 | QG-21 | P2 | Maison | Entretien maison et véhicules | À faire | HOME-01..05 à créer |
-| QG-22 | P0 | Recette | Qualité mobile et accessibilité | Bloqué | UI-01..10; AND-01..06 à créer |
+| QG-22 | P0 | Recette | Qualité mobile et accessibilité | Partiel | UI-01..10; AND-01..06 à créer |
 | QG-23 | P0 | Mise en service | Déploiement instance privée et récupération | À faire | DEP-01..08 à créer |
 
 ## Critères d’acceptation détaillés
@@ -169,7 +169,7 @@ Tâches récurrentes, dates, garanties, rendez-vous, historique et coûts; optio
 
 ### QG-22 — Qualité mobile et accessibilité
 
-Exécuter navigateur et tests Android réels; tailles, texte lisible, contraste, contrôles tactiles, installation, fonctionnement offline.
+Les 10 parcours Chromium sont réussis. Poursuivre les tests Android réels, tailles, contraste, contrôles tactiles, installation et accessibilité.
 
 **Acceptation** : 10 scénarios Chromium réussis; deux appareils testés, clavier et accessibilité de base; aucune erreur JS.
 

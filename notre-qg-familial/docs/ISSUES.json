@@ -4,7 +4,7 @@
     "priority": "P0",
     "area": "Socle",
     "title": "Gouvernance du code et séparation du projet",
-    "state": "Partiel",
+    "state": "Validé — code public",
     "description": "Isoler le code de démonstration public dans un dossier dédié, organiser le suivi et protéger les données réelles.",
     "acceptance": "Code et tickets sans informations personnelles; chemin dédié; historique versionné; aucune instance réelle exposée.",
     "tests": "GIT-01; CI-01"
@@ -104,7 +104,7 @@
     "priority": "P1",
     "area": "Réservations",
     "title": "Réservations, paiements et agenda lié",
-    "state": "Implémenté localement",
+    "state": "Validé — prototype local",
     "description": "Statuts, dates, lieu, référence, montant total, payé, échéance, solde, détection événements concomitants.",
     "acceptance": "Une seule source dans l'agenda, calcul au centime, statut annulé exclu, échéance projetée, validation dates/paiements.",
     "tests": "RES-01..04; DATA-04; UI-04"
@@ -214,8 +214,8 @@
     "priority": "P0",
     "area": "Recette",
     "title": "Qualité mobile et accessibilité",
-    "state": "Bloqué",
-    "description": "Exécuter navigateur et tests Android réels; tailles, texte lisible, contraste, contrôles tactiles, installation, fonctionnement offline.",
+    "state": "Partiel",
+    "description": "Les 10 parcours Chromium sont réussis. Poursuivre les tests Android réels, tailles, contraste, contrôles tactiles, installation et accessibilité.",
     "acceptance": "10 scénarios Chromium réussis; deux appareils testés, clavier et accessibilité de base; aucune erreur JS.",
     "tests": "UI-01..10; AND-01..06 à créer"
   },
