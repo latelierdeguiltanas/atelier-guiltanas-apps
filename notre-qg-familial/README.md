@@ -2,7 +2,7 @@
 
 Application personnelle de coordination du foyer. **Code de démonstration public, dans un dossier autonome.** Les données réelles resteront privées dans une instance distincte. Nom de travail : Notre QG familial.
 
-## État de la version 0.4.0
+## État de la version 0.4.1
 
 Interface familiale colorée : cartes de personnes avec prénom, rôle et âge déclaré facultatif ; couleurs des calendriers, pictogrammes associés aux catégories, grands raccourcis et navigation explicite. La vue « Voir avec les enfants » présente aujourd'hui et demain, ainsi que le prochain séjour, sans modifier les données ni afficher le budget. Elle filtre les calendriers famille, enfants, anniversaires et voyages (ce n'est pas une protection d'accès ; ne pas diffuser d'informations sensibles dans ces calendriers).
 

@@ -1,11 +1,17 @@
 # Changelog
 
+## 0.4.1 — accès au foyer et thème Android
+- Accueil initial : choisir explicitement son espace familial ou les exemples fictifs.
+- Lien `?setup=1` ouvre directement l’import ou le déverrouillage local.
+- Déclaration des deux schémas de couleur avec palette claire explicite ; simulation Chromium du mode sombre automatique. La validation Android réelle reste nécessaire.
+- Cache PWA versionné et 3 nouveaux parcours navigateur.
+
 ## 0.4.0 — expérience familiale visuelle
 - Palette saturée par usage, cartes très arrondies, illustrations pictographiques, libellés lisibles et navigation simplifiée.
 - Profils avec relation familiale et âge déclaré facultatif.
 - Vue « Voir avec les enfants » en lecture seule : aujourd’hui, demain et prochain séjour ; sans budget et sans rendez-vous adultes, selon les calendriers.
 - Import de mise à jour des profils correspondants sans remplacer les autres données privées.
-- 32/32 unitaires locaux ; 20 parcours Chromium prévus en CI.
+- 32/32 unitaires et 20/20 parcours Chromium réussis en CI.
 
 ## 0.3.1 — correctif visuel
 - Corrige le compte à rebours du prochain séjour, avec assertion de non-régression.

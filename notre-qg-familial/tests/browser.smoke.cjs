@@ -24,7 +24,14 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  const select=async(name,value)=>page.locator('#editor').locator('[name="'+name+'"]').selectOption(value);
  const check=(id)=>{passed.push(id);console.log('PASS '+id)};
  const evidence=async(label)=>{if(!process.env.CI)return;const data=(await page.screenshot({type:'jpeg',quality:45,fullPage:false})).toString('base64');for(let i=0;i<data.length;i+=850)console.log('QG_VISUAL_'+label+' '+data.slice(i,i+850));};
- await page.goto(url);await waitHeading('Notre QG familial');assert.equal(await page.locator('.notice').innerText().then(x=>x.includes('Démo publique')),true);
+ await page.goto(url);await waitHeading('Notre QG familial');
+ await page.getByRole('heading',{name:'Mon espace familial',exact:true}).waitFor();assert.equal(await page.getByText('Camille',{exact:true}).count(),0);
+ await click('Importer ma famille →');await page.locator('input[name=seed]').waitFor();await click('Fermer');
+ await click('Voir la démonstration');await page.locator('.notice').waitFor();assert.equal(await page.locator('.notice').innerText().then(x=>x.includes('Démo publique')),true);check('UI-21 choix explicite espace privé ou démo');
+ const deep=await ctx.newPage();await deep.goto(url+'/?setup=1');await deep.locator('input[name=seed]').waitFor();assert.equal(new URL(deep.url()).search,'');await deep.close();check('UI-22 lien direct vers import privé');
+ await page.emulateMedia({colorScheme:'dark'});assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'light dark');
+ const cdp=await ctx.newCDPSession(page);await cdp.send('Emulation.setAutoDarkModeOverride',{enabled:true});await nav('Famille');await evidence('ANDROID_DARK');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await cdp.send('Emulation.setAutoDarkModeOverride',{enabled:false});await page.emulateMedia({colorScheme:'light'});await nav('Accueil');check('UI-23 mode sombre simulé, aucun débordement');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.locator('.member-chip').filter({hasText:'Camille'}).waitFor();
  await page.locator('.today-card').getByRole('button',{name:/Activité des enfants/}).waitFor();assert.match(await page.locator('.trip-caption').innerText(),/Dans 12 jours/);
@@ -83,6 +90,6 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  await page.locator('.mode-action').click();await click('Voir la démonstration');assert.equal(await page.getByText('Nouveau nom fictif',{exact:true}).count(),0);
  check('UI-17 sauvegarde chiffrée et cloisonnement de la démo');
  assert.deepEqual(errors,[]);check('UI-10 aucune erreur JavaScript non gérée');
- console.log('RESULTAT '+passed.length+'/20 scénarios navigateur');
+ console.log('RESULTAT '+passed.length+'/23 scénarios navigateur');
  }finally{if(ctx)await ctx.close();if(browser)await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
