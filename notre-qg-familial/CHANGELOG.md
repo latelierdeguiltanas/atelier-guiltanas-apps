@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2 — accès direct au foyer
+- Invitation privée autoportante, sans import manuel ni phrase à saisir.
+- Initialisation chiffrée, fragment effacé, appareil mémorisé par clé non exportable ; verrouillage réversible avec le lien personnel.
+- Réouverture sans perte, rejet d’une invitation incompatible. Trois tests unitaires et quatre nouveaux parcours navigateur.
+
 ## 0.4.1 — accès au foyer et thème Android
 - Accueil initial : choisir explicitement son espace familial ou les exemples fictifs.
 - Lien `?setup=1` ouvre directement l’import ou le déverrouillage local.

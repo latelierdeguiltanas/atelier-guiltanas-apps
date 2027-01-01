@@ -25,6 +25,7 @@ export async function makeVault(storage,password,data){
  if(typeof password!=='string'||password.length<12)throw Error('Choisissez une phrase secrète de 12 caractères minimum.');
  if(hasVault(storage))throw Error('Un espace privé existe déjà sur cet appareil.');
  const salt=bytes(16),key=await derive(password,salt),sealed=await seal(data,key,salt);
+ if(hasVault(storage))throw Error('Un espace privé a été créé dans un autre onglet.');
  storage.setItem(KEY,JSON.stringify(sealed));
  return {key,salt,revision:JSON.stringify(sealed)};
 }
@@ -50,4 +51,37 @@ export async function restoreVault(storage,password,envelope,validate){
  let key,data;try{key=await derive(password,salt);data=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(e.iv)},key,un64(e.ciphertext))))}catch{throw Error('Phrase secrète incorrecte ou sauvegarde endommagée.')}
  data=validate(data);const raw=JSON.stringify(e);if(hasVault(storage))throw Error('Un espace privé existe déjà sur cet appareil.');
  storage.setItem(KEY,raw);return {session:{key,salt,revision:raw},data};
+}
+
+// Appareil mémorisé : clé WebCrypto non exportable dans IndexedDB, jamais dans
+// le lien courant, localStorage ou le code public. Ce mode privilégie l'accès
+// immédiat sur un appareil déjà déverrouillé ; « Verrouiller » retire la clé.
+const DEVICE_DB='qg-device-v1', DEVICE_STORE='device';
+function deviceDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(DEVICE_DB,1);
+  req.onupgradeneeded=()=>req.result.createObjectStore(DEVICE_STORE);
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Stockage de l’appareil indisponible.'));
+ });
+}
+async function deviceOp(mode,operation){
+ const db=await deviceDB();
+ try{return await new Promise((resolve,reject)=>{
+  const tx=db.transaction(DEVICE_STORE,mode),request=operation(tx.objectStore(DEVICE_STORE));
+  tx.oncomplete=()=>resolve(request.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Stockage interrompu.'));
+ })}finally{db.close()}
+}
+export async function rememberDevice(session){
+ if(session.key.extractable||session.key.algorithm.name!=='AES-GCM')throw Error('Clé d’appareil invalide.');
+ await deviceOp('readwrite',store=>store.put({key:session.key,salt:b64(session.salt)},'active'));
+}
+export async function forgetDevice(){await deviceOp('readwrite',store=>store.delete('active'))}
+export async function resumeDevice(storage){
+ const raw=storage.getItem(KEY);if(!raw)return null;
+ try{
+  const e=validateEnvelope(JSON.parse(raw)),device=await deviceOp('readonly',store=>store.get('active'));
+  if(!device||device.salt!==e.salt||device.key.extractable)return null;
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(e.iv)},device.key,un64(e.ciphertext));
+  return {session:{key:device.key,salt:un64(e.salt),revision:raw},data:JSON.parse(dec.decode(plain))};
+ }catch{return null}
 }

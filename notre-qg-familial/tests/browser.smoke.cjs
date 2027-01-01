@@ -89,7 +89,35 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  await nav('Famille');const backupP=page.waitForEvent('download');await click('Sauvegarde chiffrée');const backup=await backupP;assert.match(backup.suggestedFilename(),/^qg-coffre-.*\.json$/);const backupText=await readFile(await backup.path(),'utf8');assert(!backupText.includes('Nouveau nom fictif'));assert(JSON.parse(backupText).ciphertext);
  await page.locator('.mode-action').click();await click('Voir la démonstration');assert.equal(await page.getByText('Nouveau nom fictif',{exact:true}).count(),0);
  check('UI-17 sauvegarde chiffrée et cloisonnement de la démo');
+ // Invite with exclusively fictitious data. Independent browser, no import or password.
+ const {makeInvite}=await import('../src/invite.js');
+ const linkSeed=structuredClone(seed);linkSeed.members[0].name='Foyer invité fictif';linkSeed.calendars.find(c=>c.id===linkSeed.members[0].calendarId).name='Foyer invité fictif';
+ const token=await makeInvite(linkSeed),link=url+'/#qg='+token;
+ const invited=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'fr-FR'});
+ try{
+  const ip=await invited.newPage();ip.on('pageerror',e=>errors.push(e.message));
+  await ip.goto(link);await ip.locator('.member-chip').filter({hasText:'Foyer invité fictif'}).waitFor();
+  assert.equal(new URL(ip.url()).hash,'');assert.equal(await ip.locator('#dialog').isVisible(),false);
+  assert.match(await ip.locator('.notice').innerText(),/Appareil mémorisé/);
+  assert.equal(await ip.evaluate(()=>JSON.stringify(localStorage).includes('Foyer invité fictif')),false);
+  assert.equal(await ip.evaluate(p=>JSON.stringify(localStorage).includes(p),token.split('.')[1]),false);
+  check('UI-24 lien familial : ouverture directe sans import, fragment supprimé');
+  await ip.locator('.topbar [data-action=add-event]').click();await ip.locator('#editor [name=title]').fill('Événement créé après invitation');
+  await ip.getByRole('button',{name:'Enregistrer',exact:true}).click();
+  await ip.locator('.today-card').getByRole('button',{name:/Événement créé après invitation/}).waitFor();
+  await ip.close();const ip2=await invited.newPage();await ip2.goto(url);
+  await ip2.locator('.member-chip').filter({hasText:'Foyer invité fictif'}).waitFor();
+  await ip2.locator('.today-card').getByRole('button',{name:/Événement créé après invitation/}).waitFor();
+  check('UI-25 ouverture de l’adresse normale et modifications conservées après fermeture');
+  await ip2.locator('.mode-action').click();await ip2.getByRole('heading',{name:'Votre QG familial',exact:true}).waitFor();
+  await ip2.reload();await ip2.getByRole('heading',{name:'Votre QG familial',exact:true}).waitFor();assert.equal(await ip2.getByText('Foyer invité fictif',{exact:true}).count(),0);
+  await ip2.goto(link);await ip2.locator('.today-card').getByRole('button',{name:/Événement créé après invitation/}).waitFor();
+  check('UI-26 verrouillage réel puis réouverture avec le même lien sans écraser');
+  const unrelated=await makeInvite(linkSeed);await ip2.goto(url+'/#qg='+unrelated);await ip2.locator('#toast').filter({hasText:'Rien n’a été écrasé'}).waitFor();await ip2.reload();await ip2.locator('.member-chip').filter({hasText:'Foyer invité fictif'}).waitFor();
+  await ip2.locator('.today-card').getByRole('button',{name:/Événement créé après invitation/}).waitFor();
+  check('UI-27 autre invitation ne remplace pas un coffre existant');
+ }finally{await invited.close()}
  assert.deepEqual(errors,[]);check('UI-10 aucune erreur JavaScript non gérée');
- console.log('RESULTAT '+passed.length+'/23 scénarios navigateur');
+ console.log('RESULTAT '+passed.length+'/27 scénarios navigateur');
  }finally{if(ctx)await ctx.close();if(browser)await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
