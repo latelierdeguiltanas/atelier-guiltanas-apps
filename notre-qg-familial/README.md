@@ -2,7 +2,9 @@
 
 Application personnelle de coordination du foyer. **Code de démonstration public, dans un dossier autonome.** Les données réelles resteront privées dans une instance distincte. Nom de travail : Notre QG familial.
 
-## État de la version 0.4.2
+## État de la version 0.5.0
+
+Les événements peuvent concerner plusieurs membres (identifiants de profil stables). La catégorie reste distincte. Sélection visuelle, raccourcis « Toute la famille », badges sur le mois, la semaine, le jour et les listes, filtres individuels, exceptions de récurrence et détection de chevauchements par personne. Les anciens agendas personnels gardent leur association implicite ; une ancienne catégorie ne reçoit pas de participants inventés.
 
 Une invitation personnelle au format fragment `#qg=v1.…` permet d’ouvrir directement un foyer privé. Le contenu compressé est chiffré AES-GCM ; le fragment comprend aussi sa clé et constitue donc un accès à garder strictement privé. Aucun de ces éléments ne figure dans le dépôt. Le fragment est retiré immédiatement de l’URL. Un coffre existant est ouvert avec la clé correspondante, jamais réinitialisé. La clé WebCrypto non exportable mémorisée dans IndexedDB sur invitation permet l’ouverture automatique de l’adresse normale ; verrouiller retire cette possibilité. Une personne utilisant le navigateur déverrouillé ou un script disposant du même origin pourrait accéder aux données. Pas de synchronisation entre appareils.
 

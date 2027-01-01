@@ -48,3 +48,41 @@ test('KID-01 vue à regarder ensemble : activités famille/enfants et vacances, 
  const {familyViewItems}=await import('../src/core.js');const s=demoState('2027-01-01');s.events.push({...s.events[0],id:'adult-event',title:'Rendez-vous adulte fictif',calendarId:'parent1'});
  const list=familyViewItems(s,'2027-01-01','2027-02-28');assert(list.some(e=>e.title==='Sortie au parc'));assert(list.some(e=>e.source==='booking'));assert(!list.some(e=>e.calendarId==='appointments'||e.calendarId==='parent1'||e.source==='task'||e.title.startsWith('Solde :')));
 });
+
+test('PEOPLE-01 sélection multiple de membres, sauvegarde et validation stricte',async()=>{
+ const s=emptyState();const ids=[s.members[1].id,s.members[2].id];s.events=[e({participantIds:ids})];
+ const storage=store();saveState(storage,s);assert.deepEqual(loadState(storage).events[0].participantIds,ids);
+ assert.throws(()=>validateState({...s,events:[e({participantIds:['inconnu']})]}),/Personnes/);
+ assert.throws(()=>validateState({...s,events:[e({participantIds:[ids[0],ids[0]]})]}),/Personnes/);
+ assert.throws(()=>validateState({...s,events:[e({participantIds:'m-adult1'})]}),/Personnes/);
+});
+test('PEOPLE-02 anciens agendas individuels, sélection vide explicite et catégorie non attribuée',async()=>{
+ const {participantIdsFor}=await import('../src/core.js');const s=emptyState();
+ assert.deepEqual(participantIdsFor(e({calendarId:'parent2'}),s.members),[s.members[1].id]);
+ assert.deepEqual(participantIdsFor(e({calendarId:'parent2',participantIds:[]}),s.members),[]);
+ assert.deepEqual(participantIdsFor(e(),s.members),[]);
+ // Ne met pas à jour l'ancien événement sur lecture.
+ const old=e({calendarId:'parent2'});assert.deepEqual(validateState({...s,events:[old]}).events,[old]);
+});
+test('PEOPLE-03 événement commun visible sur deux agendas personnels sans doublon',()=>{
+ const s=emptyState();const appointment=e({calendarId:'appointments',participantIds:[s.members[1].id,s.members[2].id]});
+ assert.equal(occurrences([appointment],[],'2027-01-04','2027-01-04',['parent2'],s.members).length,1);
+ assert.equal(occurrences([appointment],[],'2027-01-04','2027-01-04',['child1'],s.members).length,1);
+ assert.equal(occurrences([appointment],[],'2027-01-04','2027-01-04',['parent1'],s.members).length,0);
+ assert.equal(occurrences([appointment],[],'2027-01-04','2027-01-04',['parent2','child1','appointments'],s.members).length,1);
+});
+test('PEOPLE-04 exception de série peut avoir d’autres participants sans modifier la série',()=>{
+ const s=emptyState(),a=s.members[0].id,b=s.members[1].id;
+ const x=patchOccurrence(e({repeat:'weekly',participantIds:[a]}),'2027-01-11',{participantIds:[b]});s.events=[x];validateState(s);
+ const items=occurrences([x],[],'2027-01-04','2027-01-11');assert.deepEqual(items.map(i=>i.participantIds),[[a],[b]]);
+ assert.equal(occurrences([x],[],'2027-01-04','2027-01-11',['parent2'],s.members).length,1);
+});
+test('PEOPLE-05 chevauchements par personne entre catégories, pas entre personnes différentes',()=>{
+ const s=emptyState(),a=s.members[0].id,b=s.members[1].id;
+ const items=occurrences([e({participantIds:[a]}),e({id:'b',calendarId:'appointments',participantIds:[a,b]}),e({id:'c',participantIds:[b]})],[],'2027-01-04','2027-01-04');
+ assert.deepEqual(conflicts(items,s.members).map(pair=>pair.map(x=>x.id)),[['a','b'],['b','c']]);
+});
+test('PEOPLE-06 vue enfants ne divulgue pas un rendez-vous par simple affectation d’un enfant',async()=>{
+ const {familyViewItems}=await import('../src/core.js');const s=emptyState();s.events=[e({calendarId:'appointments',participantIds:[s.members[2].id]})];
+ assert.equal(familyViewItems(s,'2027-01-04','2027-01-04').length,0);
+});

@@ -46,7 +46,28 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  check('UI-18 rôles, âges et vue famille en lecture seule');
  await page.setViewportSize({width:320,height:740});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  assert.equal(await page.locator('.member-chip').count(),4);await page.setViewportSize({width:390,height:844});check('UI-19 largeur 320 et 390 px, profils lisibles sans débordement');
- await nav('Famille');page.once('dialog',d=>d.accept());await click('Vider le prototype');await nav('Accueil');
+ // Pièces fictives : une catégorie, plusieurs personnes, sans duplication.
+ await nav('Calendrier');await click('＋ Événement');await field('title','Rendez-vous partagé fictif');
+ const checks=page.locator('#editor input[name=participantIds]');
+ assert.equal(await checks.count(),4);await click('Toute la famille');assert.equal(await page.locator('#editor input[name=participantIds]:checked').count(),4);
+ await click('Tout décocher');assert.equal(await page.locator('#editor input[name=participantIds]:checked').count(),0);
+ await page.locator('#editor input[value=m-adult2]').check();await page.locator('#editor input[value=m-child1]').check();await select('calendarId','appointments');await evidence('PEOPLE_FORM');await save();
+ const shared=()=>page.locator('.day-summary .event-row').filter({hasText:'Rendez-vous partagé fictif'});
+ await shared().waitFor();assert.equal(await shared().locator('.person-badge').count(),2);assert.match(await shared().innerText(),/Maman/);assert.match(await shared().innerText(),/Nina/);
+ const mark=page.locator('.month-event').filter({hasText:'Rendez-vous partagé fictif'});assert.equal(await mark.locator('.mini-person').count(),2);await evidence('PEOPLE_MONTH');
+ check('UI-28 sélection multiple, toute la famille et badges dans le mois et le détail');
+ await page.reload();await nav('Calendrier');await shared().waitFor();await shared().click();assert.equal(await page.locator('#editor input[value=m-adult2]').isChecked(),true);assert.equal(await page.locator('#editor input[value=m-child1]').isChecked(),true);assert.equal(await page.locator('#editor input:checked[name=participantIds]').count(),2);await click('Annuler');
+ await page.locator('.people-filters [data-id=m-adult2]').click();await shared().waitFor();assert.equal(await shared().count(),1);
+ await page.locator('.people-filters [data-id=m-child1]').click();await shared().waitFor();
+ await page.locator('.people-filters [data-id=m-adult1]').click();assert.equal(await shared().count(),0);
+ await click('Tout afficher');await shared().waitFor();
+ check('UI-29 réouverture et filtres individuels toutes catégories sans doublon');
+ await page.setViewportSize({width:320,height:740});await shared().click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('#dialog').scrollWidth<=document.querySelector('#dialog').clientWidth+1),true);await click('Annuler');
+ await page.setViewportSize({width:390,height:844});await shared().click();await select('repeat','weekly');await save();
+ await shared().click();await page.locator('#editor input[value=m-child1]').uncheck();await save();assert.equal(await shared().locator('.person-badge').count(),1);
+ await click('Semaine');await page.getByRole('button',{name:'Période suivante'}).click();const nextWeek=page.locator('.week .event-row').filter({hasText:'Rendez-vous partagé fictif'});await nextWeek.waitFor();assert.equal(await nextWeek.locator('.person-badge').count(),2);
+ check('UI-30 participants d’une occurrence modifiables sans affecter la série, écran 320 px');
+ await page.getByRole('button',{name:"Aujourd'hui",exact:true}).click();await click('Mois');await nav('Famille');page.once('dialog',d=>d.accept());await click('Vider le prototype');await nav('Accueil');
  await page.locator('.topbar').getByRole('button',{name:'＋ Événement',exact:true}).click();await field('title','Événement test');await field('time','11:00');await field('endTime','12:00');await save();
  await page.locator('.today-card').getByRole('button',{name:/Événement test/}).waitFor();
  await page.reload();await page.locator('.today-card').getByRole('button',{name:/Événement test/}).waitFor();await nav('Calendrier');await page.locator('.day-summary').getByRole('button',{name:/Événement test/}).waitFor();check('UI-02 création et persistance après rechargement');
@@ -118,6 +139,6 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   check('UI-27 autre invitation ne remplace pas un coffre existant');
  }finally{await invited.close()}
  assert.deepEqual(errors,[]);check('UI-10 aucune erreur JavaScript non gérée');
- console.log('RESULTAT '+passed.length+'/27 scénarios navigateur');
+ console.log('RESULTAT '+passed.length+'/30 scénarios navigateur');
  }finally{if(ctx)await ctx.close();if(browser)await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

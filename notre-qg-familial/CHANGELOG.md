@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 — événements multi-personnes
+- Choix d’un ou plusieurs membres avec cases colorées, sélection de toute la famille.
+- Badges nominatifs dans les listes et initiales colorées dans le mois, filtres individuels toutes catégories.
+- Participants conservés en modification, récurrences et coffre; chevauchements par personne, anciens événements compatibles sans migration destructive.
+- Six tests unitaires et trois parcours navigateur supplémentaires.
+
 ## 0.4.2 — accès direct au foyer
 - Invitation privée autoportante, sans import manuel ni phrase à saisir.
 - Initialisation chiffrée, fragment effacé, appareil mémorisé par clé non exportable ; verrouillage réversible avec le lien personnel.
