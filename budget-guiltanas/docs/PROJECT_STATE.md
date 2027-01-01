@@ -54,7 +54,7 @@ Une épargne peut maintenant contenir :
 - historique importé.
 
 ## Synchronisation
-La synchronisation Supabase reste préparée mais pas encore activée.
+La synchronisation Supabase est configurée sur le projet familial, dans la table privée dédiée `budget_sync_states`.
 Ne pas réutiliser le projet Supabase `ile-aux-tempetes-hub`.
 
 ## Déploiement
@@ -71,3 +71,7 @@ GitHub Pages :
 
 ## Installation
 PWA autonome avec manifeste, icônes PNG et service worker dédié. L’installation ne change pas la clé de stockage des données.
+
+## Synchronisation du budget partagé
+
+Sur le premier téléphone, connectez ou créez le compte du foyer depuis le bouton de synchronisation. Sur le second, utilisez la même adresse email et le même mot de passe. Le budget partagé est lu et enregistré dans la table `budget_sync_states`, isolée des autres applications. La session est conservée sur chaque appareil ; les écritures sont suivies par une révision serveur, les modifications indépendantes fusionnent, et les conflits nécessitent un choix explicite précédé d’une sauvegarde locale. Le mécanisme utilise Realtime, un contrôle périodique et une reprise au retour du réseau. Les données bancaires ne sont ni intégrées au dépôt GitHub ni mises en cache par le service worker. Des tests synthétiques sont disponibles dans `tests/`. Aucun fichier Excel personnel n’est inclus.

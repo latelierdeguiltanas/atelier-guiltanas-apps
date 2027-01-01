@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),E=require('../sync-engine.js');
+const base={currentAccounts:{lcl:{months:{'2027-01':{entries:[],budgets:[{id:"b",name:"Budget",planned:10}]}},currentMonthKey:"2027-01"},credit_agricole:{months:{'2027-01':{entries:[]}}}},savings:[{id:"s",balance:10,name:"Test"}],version:3};
+const a=E.clone(base),b=E.clone(base);
+a.currentAccounts.lcl.months["2027-01"].entries.push({id:"a",amount:5});
+b.currentAccounts.lcl.months["2027-01"].entries.push({id:"b",amount:9});
+b.savings[0].balance=20;
+let m=E.merge(base,a,b);assert.equal(m.conflicts.length,0);assert.equal(m.value.currentAccounts.lcl.months["2027-01"].entries.length,2);assert.equal(m.value.savings[0].balance,20);
+a.savings[0].balance=11;m=E.merge(base,a,b);assert.equal(m.conflicts.length,1);assert.equal(E.merge(base,a,b,"local").value.savings[0].balance,11);assert.equal(E.merge(base,a,b,"remote").value.savings[0].balance,20);assert.equal(E.merge(base,a,b,"remote").value.currentAccounts.lcl.months["2027-01"].entries.length,2);
+const deleted=E.clone(base);deleted.savings=[];m=E.merge(base,deleted,b);assert.equal(m.conflicts.length,1);assert.equal(E.merge(base,deleted,b,"local").value.savings.length,0);
+const first=E.clone(base);first.currentAccounts.lcl.months['2027-02']={base:23,baseAuto:true,entries:[]};first.currentAccountId="lcl";let snap=E.snapshot(first);assert(!('currentMonthKey' in snap.currentAccounts.lcl));assert(!('base' in snap.currentAccounts.lcl.months['2027-02']));assert(E.valid(snap));assert(E.meaningful(snap));
+console.log("PASS independent concurrent edits, merge on both phones, conflicts, deletion/edit, navigation and derived balances excluded.");

@@ -120,3 +120,6 @@ footer{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:9;
 .savingHistoryRow{display:grid;grid-template-columns:72px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:#fff8e8;border:1px solid #ead5b0;font-size:.74rem}
 .savingHistoryRow span{color:var(--muted);white-space:nowrap}.savingHistoryRow strong{min-width:0}.savingHistoryRow b{white-space:nowrap;color:var(--ok)}.savingHistoryRow b.negative{color:var(--danger)}
 @media(max-width:390px){.savingHistoryRow{grid-template-columns:64px 1fr}.savingHistoryRow b{grid-column:2}}
+
+/* Shared budget controls */
+#syncQuickBtn{border:1px solid var(--line);cursor:pointer}#authDialog [hidden]{display:none!important}#authConnected,#syncIssuePanel{display:grid;gap:10px}#authConnected .secondary,#authConnected .primary,#authConnected .danger{width:100%;margin:0}

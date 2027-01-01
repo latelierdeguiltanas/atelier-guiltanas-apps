@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8a2d26">
 <title>Budget du foyer — Atelier de Guiltanas</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 
 <!-- PWA Budget Guiltanas -->
 <link rel="icon" type="image/svg+xml" href="../guiltanas-install/budget.svg?v=1">
@@ -31,7 +31,7 @@
     <button data-account="credit_agricole"><span>Crédit Agricole</span><small>Compte courant</small></button>
   </section>
   <section id="viewHome">
-    <div class="statusRow"><span class="pill"><span class="dot" id="syncDot"></span><span id="syncLabel">Mode local</span></span><button class="textBtn" id="reconcileBtn">Contrôler le solde</button></div>
+    <div class="statusRow"><button type="button" class="pill" id="syncQuickBtn" aria-label="Connexion et état de la synchronisation"><span class="dot" id="syncDot"></span><span id="syncLabel">Mode local</span></button><button class="textBtn" id="reconcileBtn">Contrôler le solde</button></div>
     <section class="monthNavigator" aria-label="Navigation mensuelle">
       <button class="monthArrow" id="prevMonthBtn" aria-label="Mois précédent">‹</button>
       <div class="monthSelectWrap">
@@ -101,14 +101,14 @@
     <section class="head"><div><p class="eyebrow">Données</p><h2>Import & sauvegarde</h2></div></section>
     <div class="card" style="display:grid;gap:12px">
       <h3>Importer un fichier de comptes</h3>
-      <p class="notice">L'application reconnaît automatiquement le fichier LCL ou Crédit Agricole. Le fichier CA importe aussi l'onglet EPARGNE et met à jour les épargnes LCL/Crédit Agricole qu'il contient. Le classeur reste lu localement sur ce téléphone et n'est pas envoyé sur GitHub.</p>
+      <p class="notice">L'application reconnaît automatiquement le fichier LCL ou Crédit Agricole. Le fichier CA importe aussi l'onglet EPARGNE et met à jour les épargnes LCL/Crédit Agricole qu'il contient. Le classeur reste lu sur ce téléphone. Une fois connecté, les comptes et les épargnes importés sont synchronisés dans votre budget privé, jamais sur GitHub.</p>
       <label class="fileLabel">Importer Excel (.xlsx) ou une sauvegarde JSON<input id="importFile" type="file"></label>
       <p class="importSummary" id="importSummary">Aucun import lancé sur cet appareil.</p>
       <button class="secondary" id="exportBtn">Exporter une sauvegarde JSON</button>
     </div>
     <div class="card" style="margin-top:12px;display:grid;gap:10px">
       <h3>Synchronisation des deux téléphones</h3>
-      <div class="syncBox"><p><strong id="syncStateTitle">Pas encore connectée</strong></p><p class="subtitle" id="syncStateText">Le code est prêt pour une base privée dédiée. Tant que le projet Supabase n'est pas créé, vos données restent sur ce téléphone.</p></div>
+      <div class="syncBox"><p><strong id="syncStateTitle">Pas encore connectée</strong></p><p class="subtitle" id="syncStateText">Connectez le même compte du foyer sur vos deux téléphones.</p></div>
       <button class="secondary" id="authBtn" disabled>Connexion au foyer</button>
     </div>
   </section>
@@ -196,20 +196,34 @@
 </form></dialog>
 
 <dialog id="authDialog"><form id="authForm">
-  <div class="dialogHead"><div><p class="eyebrow">Synchronisation privée</p><h2>Compte du foyer</h2></div><button type="button" class="icon close">✕</button></div>
-  <p class="notice">Utilisez le même compte sur vos deux téléphones. Les données sont protégées par votre connexion et ne sont pas stockées dans GitHub.</p>
-  <label>Email<input id="authEmail" type="email" autocomplete="email" required placeholder="votre@email.fr"></label>
-  <label>Mot de passe<input id="authPassword" type="password" autocomplete="current-password" required minlength="8"></label>
-  <div class="row"><button type="button" class="secondary" id="signUpBtn">Créer le compte</button><button class="primary" id="signInBtn">Se connecter</button></div>
-  <button type="button" class="danger hidden" id="signOutBtn">Se déconnecter</button>
+  <div class="dialogHead"><div><p class="eyebrow">Synchronisation privée</p><h2>Budget partagé du foyer</h2></div><button type="button" class="icon close">✕</button></div>
+  <div id="authFields">
+    <p class="notice">Sur le premier téléphone, crée un compte ou connecte-toi. Sur le deuxième, utilise exactement le même email et le même mot de passe. Tu n’as pas à te reconnecter à chaque ouverture.</p>
+    <label>Email<input id="authEmail" type="email" autocomplete="email" placeholder="votre@email.fr"></label>
+    <label>Mot de passe<input id="authPassword" type="password" autocomplete="current-password" minlength="8"></label>
+    <div class="row"><button type="button" class="secondary" id="signUpBtn">Créer le compte</button><button type="submit" class="primary" id="signInBtn">Se connecter</button></div>
+  </div>
+  <div id="authConnected" hidden>
+    <p class="notice" id="authConnectedStatus"></p>
+    <button type="button" class="secondary" id="syncNowBtn">Synchroniser maintenant</button>
+    <div class="syncBox" id="syncIssuePanel" hidden>
+      <p class="notice" id="syncIssueText"></p>
+      <button type="button" class="primary" id="syncKeepLocal">Envoyer le budget local</button>
+      <button type="button" class="secondary" id="syncKeepRemote">Récupérer le budget partagé</button>
+      <button type="button" class="secondary" id="syncExportBtn">Exporter mes données locales</button>
+    </div>
+    <button type="button" class="secondary" id="syncRecoveryBtn" hidden>Télécharger la copie de sécurité précédente</button>
+    <button type="button" class="danger hidden" id="signOutBtn">Se déconnecter sur cet appareil</button>
+  </div>
   <p class="subtitle" id="authMessage"></p>
 </form></dialog>
 
-<script src="app-core.js"></script>
+<script src="app-core.js?v=2"></script>
 <script src="accounts.js"></script>
 <script src="reconciliation.js"></script>
 <script src="excel-import.js"></script>
-<script src="sync.js"></script>
-<script src="app-init.js"></script>
+<script src="sync-engine.js?v=1"></script>
+<script src="sync.js?v=2"></script>
+<script src="app-init.js?v=2"></script>
 </body>
 </html>

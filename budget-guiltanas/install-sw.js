@@ -1,11 +1,11 @@
 // Cache exclusivement les ressources publiques statiques de Budget Guiltanas.
-const CACHE = 'guiltanas-budget-pwa-v1';
+const CACHE = 'guiltanas-budget-pwa-v2';
 const PREFIX = 'guiltanas-budget-pwa-';
 const root = self.registration.scope;
 const urls = paths => paths.map(path => new URL(path, root).href);
 const SHELL = urls([
-  './', './index.html', './styles.css', './app-core.js', './accounts.js',
-  './reconciliation.js', './excel-import.js', './sync.js', './app-init.js',
+  './', './index.html', './styles.css?v=2', './app-core.js?v=2', './accounts.js',
+  './reconciliation.js', './excel-import.js', './sync-engine.js?v=1', './sync.js?v=2', './app-init.js?v=2',
   './pwa-install.js?v=1', './index.install.webmanifest',
   '../guiltanas-install/install.css?v=1', '../guiltanas-install/budget.svg?v=1',
   '../guiltanas-install/budget-192.png', '../guiltanas-install/budget-192.png?v=1',

@@ -1,6 +1,6 @@
 "use strict";
 var KEY="guiltanas-budget-v02", OLD_KEY="guiltanas-budget-v01";
-var SYNC_CONFIG={url:"",publishableKey:""};
+var SYNC_CONFIG={url:"https://bsmhxfwckuqwnkodigow.supabase.co",publishableKey:"sb_publishable_OjNEjdJgcqiuQKxh_zmN6A_BNewaX6q"};
 var euro=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"});
 var monthFmt=new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric"});
 var dateFmt=new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric"});
