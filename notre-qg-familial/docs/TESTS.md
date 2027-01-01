@@ -2,7 +2,7 @@
 
 ## Version 0.3 — démo peuplée, mobile et coffre
 - 29/29 tests unitaires réussis localement, dont VAULT-01..03 (AES-GCM, écriture, mauvaise phrase, conflit, sauvegarde, restauration, intégrité).
-- UI-01 démarrage avec exemples fictifs, UI-15 création profil, UI-16 import fictif local, verrouillage et persistance, UI-17 export chiffré et séparation de la démo : CI à vérifier.
+- UI-01 démarrage avec exemples fictifs, UI-15 création profil, UI-16 import fictif local, verrouillage et persistance, UI-17 export chiffré et séparation de la démo : 17/17 parcours Chromium réussis dans GitHub Actions (commit `03f607d8b7a04697e390f9e49c4e303fca5e8071`, [preuve navigateur](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53131188524/job/164527845733), [unitaires](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53131188524/job/164527845387), [Pages](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53131188427)). Test supplémentaire J−12 dans UI-01 après vérification de la page publiée.
 - Tentative locale Chromium impossible : binaire absent ; recette GitHub Actions requise.
 - Pas de validation matérielle Android, pas de synchronisation ou audit de sécurité complet.
 

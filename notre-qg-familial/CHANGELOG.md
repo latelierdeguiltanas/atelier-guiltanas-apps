@@ -1,11 +1,14 @@
 # Changelog
 
+## 0.3.1 — correctif visuel
+- Corrige le compte à rebours du prochain séjour, avec assertion de non-régression.
+
 ## 0.3.0 — expérience mobile & coffre privé
 - Interface lumineuse lavande, pêche et blancs, contraste et densité mobile retravaillés.
 - Démo préremplie avec profils anonymes fictifs, planning et deux séjours.
 - Import d’un fichier familial privé hors dépôt, coffre local chiffré avec phrase secrète, enregistrement et sauvegarde chiffrés.
 - Toujours sans synchronisation, sans compte serveur, ni données personnelles dans GitHub.
-- 29/29 tests unitaires locaux (dont trois crypto) ; 17 parcours navigateur à vérifier en CI.
+- 29/29 tests unitaires et 17/17 parcours navigateur réussis en CI ; déploiement Pages réussi.
 
 ## 0.2.0 — expérience familiale
 - Accueil quotidien, semaine rapide, accès direct par profil familial, actions rapides et navigation simplifiée.

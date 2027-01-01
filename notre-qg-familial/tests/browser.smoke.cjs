@@ -26,7 +26,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  await page.goto(url);await waitHeading('Notre QG familial');assert.equal(await page.locator('.notice').innerText().then(x=>x.includes('Démo publique')),true);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.locator('.member-chip').filter({hasText:'Camille'}).waitFor();
- await page.locator('.today-card').getByRole('button',{name:/Activité des enfants/}).waitFor();
+ await page.locator('.today-card').getByRole('button',{name:/Activité des enfants/}).waitFor();assert.match(await page.locator('.trip-caption').innerText(),/J−12/);
  await nav('Séjours');assert.equal(await page.locator('.booking').count(),2);await nav('Accueil');
  if(process.env.SCREENSHOT)await page.screenshot({path:process.env.SCREENSHOT,fullPage:true});
  check('UI-01 démo préremplie / largeur mobile 390px');
