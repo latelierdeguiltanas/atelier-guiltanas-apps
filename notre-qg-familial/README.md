@@ -2,7 +2,11 @@
 
 Application personnelle de coordination du foyer. **Code de démonstration public, dans un dossier autonome.** Les données réelles resteront privées dans une instance distincte. Nom de travail : Notre QG familial.
 
-## État de la version 0.7.0
+## État de la version 0.8.0
+
+**Scanner une liste de courses.** Dans À faire, photographier une liste imprimée ou manuscrite lisible, ou importer une image. Tesseract.js (6.0.1, langue française) s’exécute dans le navigateur avec le moteur, le worker et les données de langue servis par le site ; aucune photo n’est envoyée par l’application vers Supabase ou un service OCR. Prévisualisation, rotation, progression et correction dans un champ à raison d’un article par ligne. Les doublons identiques encore à acheter sont ignorés (y compris casse et accents), les articles terminés peuvent être ajoutés de nouveau. La confirmation crée de vraies tâches non cochées en liste Courses, enregistrées et synchronisées comme les autres tâches. Le moteur OCR classique est moins fiable sur l’écriture cursive et la photo floue ; une relecture est indispensable. Aucun service payant ni compte supplémentaire.
+
+Les actifs OCR sont préparés par `bash scripts/prepare-ocr.sh` (paquets npm épinglés, sans scripts de cycle de vie) à la publication et en recette navigateur ; premier usage en ligne recommandé. Seuls les actifs publics générés sont publiés, jamais une photo.
 
 Synchronisation familiale optionnelle via un projet Supabase dédié : invitation privée fragment `#sync=v1.…`, données AES-GCM-256 chiffrées dans le navigateur, clé de chiffrement distincte du jeton d’accès, enregistrement local hors connexion et rapprochement à trois versions. Actualisation automatique lorsque l’application est ouverte, toutes les 10 secondes environ. Les changements incompatibles nécessitent un choix explicite. L’ancienne invitation locale et la démonstration restent disponibles. Ajouts express sur l’accueil : course, tâche, événement et idée.
 

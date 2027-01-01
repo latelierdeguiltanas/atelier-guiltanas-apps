@@ -5,7 +5,7 @@ const {readFile}=require('node:fs/promises');
 const {resolve,extname,sep}=require('node:path');
 const assert=require('node:assert/strict');
 const root=resolve(__dirname,'..');
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png'};
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.wasm':'application/wasm','.gz':'application/gzip'};
 (async()=>{
  const server=createServer(async(req,res)=>{try{const pathname=new URL(req.url,'http://localhost').pathname;const file=resolve(root,'.'+(pathname==='/'?'/index.html':pathname));if(!file.startsWith(root+sep)){res.writeHead(403).end();return}const bytes=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'}).end(bytes)}catch{res.writeHead(404).end()}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -174,7 +174,21 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   await course(pa,'Course de test A');await pa.locator('.sync-synced').waitFor();await pb.locator('[data-action=sync-now]').click();await pb.locator('.sync-synced').waitFor();await pb.locator('.mobile-nav [data-page=tasks]').click();await pb.getByText('Course de test A',{exact:true}).waitFor();check('UI-35 ajout express course partagé');
   await pb.locator('.mobile-nav [data-page=home]').click();offlineB=true;await course(pb,'Course de test hors ligne');await pb.locator('.sync-offline').waitFor();await course(pa,'Course de test A bis');await pa.locator('.sync-synced').waitFor();offlineB=false;await pb.locator('[data-action=sync-now]').click();await pb.locator('.sync-synced').waitFor();const result=await openSync(share,row);assert(result.tasks.some(t=>t.title==='Course de test A bis'));assert(result.tasks.some(t=>t.title==='Course de test hors ligne'));await pb.reload();await pb.locator('.sync-synced').waitFor();await pb.locator('.mobile-nav [data-page=tasks]').click();await pb.getByText('Course de test hors ligne',{exact:true}).waitFor();assert.equal(await pb.evaluate(()=>JSON.stringify(localStorage).includes('Course de test hors ligne')),false);check('UI-36 changement hors ligne, fusion et restauration automatique');
  }finally{await a.close();await b.close()}
+ // Photo fictive générée dans le navigateur, aucun document personnel.
+ const scanner=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'fr-FR'});
+ try{
+  const sp=await scanner.newPage();sp.on('pageerror',e=>errors.push(e.message));const outside=[];sp.on('request',req=>{if(!req.url().startsWith(url)&&!req.url().startsWith('blob:')&&!req.url().startsWith('data:'))outside.push(req.url())});
+  await sp.goto(url);await sp.getByRole('button',{name:'Voir la démonstration',exact:true}).click();
+  await sp.locator('.mobile-nav [data-page=tasks]').click();await sp.getByRole('button',{name:'Scanner',exact:true}).click();
+  const synthetic=await sp.evaluate(()=>{const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=600;const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,1000,600);ctx.fillStyle='black';ctx.font='54px Arial';['LISTE DE COURSES','2 bouteilles de lait','6 œufs','Pain','Beurre'].forEach((line,i)=>ctx.fillText(line,55,90+i*105));return canvas.toDataURL('image/png').split(',')[1]});
+  await sp.locator('#course-gallery').setInputFiles({name:'liste-fictive.png',mimeType:'image/png',buffer:Buffer.from(synthetic,'base64')});
+  await sp.locator('#course-progress').waitFor({state:'hidden',timeout:95000});
+  const read=await sp.locator('[name=courseText]').inputValue();assert.match(read,/bouteilles de lait/i);assert.match(read,/Pain/i);assert.match(read,/Beurre/i);assert.deepEqual(outside,[]);check('UI-37 reconnaissance OCR réelle d’une photo fictive, sans requête externe');
+  await sp.locator('[name=courseText]').fill('2 bouteilles de lait\nPain fictif\nPain fictif\n6 œufs');assert.match(await sp.locator('#course-summary').innerText(),/3 articles.*1 doublon/);
+  await sp.getByRole('button',{name:'Ajouter 3 articles',exact:true}).click();await sp.locator('#dialog').waitFor({state:'hidden'});await sp.getByRole('checkbox',{name:'Terminer Pain fictif',exact:true}).check();await sp.getByRole('button',{name:'Terminées',exact:true}).click();await sp.getByRole('checkbox',{name:'Terminer Pain fictif',exact:true}).waitFor();assert.equal(await sp.getByRole('checkbox',{name:'Terminer Pain fictif',exact:true}).isChecked(),true);check('UI-38 correction, import en lot, dédoublonnage et pointage');
+  await sp.getByRole('button',{name:'Scanner',exact:true}).click();await sp.locator('[name=courseText]').fill('Ne pas ajouter');await sp.getByRole('button',{name:'Annuler',exact:true}).click();assert.equal(await sp.getByText('Ne pas ajouter',{exact:true}).count(),0);check('UI-39 annulation sans modification');
+ }finally{await scanner.close()}
  assert.deepEqual(errors,[]);check('UI-10 aucune erreur JavaScript non gérée');
- console.log('RESULTAT '+passed.length+'/36 scénarios navigateur');
+ console.log('RESULTAT '+passed.length+'/39 scénarios navigateur');
  }finally{if(ctx)await ctx.close();if(browser)await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

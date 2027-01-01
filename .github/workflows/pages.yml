@@ -27,6 +27,9 @@ jobs:
       - name: Préparer les règles de progression
         run: node forge-of-heroes/scripts/build-universal-progression.cjs
 
+      - name: Préparer le lecteur OCR du QG familial
+        run: bash notre-qg-familial/scripts/prepare-ocr.sh
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:

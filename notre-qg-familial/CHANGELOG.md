@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 — scanner les listes de courses
+- Capture caméra arrière ou image importée, reconnaissance OCR française sur appareil, progression et rotation.
+- Correction du texte avant ajout groupé, quantités conservées, doublons ouverts ignorés, articles à cocher et synchronisation habituelle.
+- Actifs OCR locaux préparés automatiquement à la publication ; les photos ne sont pas conservées.
+- Tests de parsing et recette navigateur avec une image fictive générée.
+
 ## 0.7.0 — partage familial chiffré et ajout express
 - Projet Supabase séparé ; relais chiffré avec jeton distinct, RLS sans accès client direct et écriture conditionnelle par révision.
 - Lien familial partagé, coffre local préservé, synchronisation automatique au premier plan, mode hors ligne, fusion et arbitrage des conflits.
