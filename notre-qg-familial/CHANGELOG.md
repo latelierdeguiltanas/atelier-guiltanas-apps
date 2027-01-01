@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — partage familial chiffré et ajout express
+- Projet Supabase séparé ; relais chiffré avec jeton distinct, RLS sans accès client direct et écriture conditionnelle par révision.
+- Lien familial partagé, coffre local préservé, synchronisation automatique au premier plan, mode hors ligne, fusion et arbitrage des conflits.
+- Quatre raccourcis d’ajout du quotidien.
+- Tests unitaires et scénarios à deux contextes navigateur ; pas de test sur téléphones personnels.
+
 ## 0.6.0 — budgets des événements et vacances
 - Dépenses facultatives par événement et dépenses supplémentaires par réservation, catégories, montants prévus/payés, inconnues, reste et dépassement.
 - Regroupement des voyages contigus et budget global, étapes, détail par catégorie, événements liés sans doublon.

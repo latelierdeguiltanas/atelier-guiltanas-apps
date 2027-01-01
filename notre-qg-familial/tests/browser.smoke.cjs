@@ -157,7 +157,24 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   await ip2.locator('.today-card').getByRole('button',{name:/Événement créé après invitation/}).waitFor();
   check('UI-27 autre invitation ne remplace pas un coffre existant');
  }finally{await invited.close()}
+ // Two independent devices: encrypted network relay simulated with CAS.
+ const {makeSyncInvite,sealSync,openSync,SYNC_ENDPOINT}=await import('../src/sync.js');
+ const {context:share,link:shareLink}=await makeSyncInvite();
+ const initial=await sealSync(share,linkSeed,1);let row={...initial,initial_iv:initial.iv,initial_ciphertext:initial.ciphertext};let offlineB=false;
+ const a=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'fr-FR'}),b=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'fr-FR'});
+ const routeRelay=async(route,isB)=>{if(isB&&offlineB)return route.abort();const req=route.request(),headers={'access-control-allow-origin':'*','access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'apikey, content-type, x-qg-key','content-type':'application/json'};const reply=(status,data)=>route.fulfill({status,headers,body:JSON.stringify(data)});if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});const data=req.postDataJSON();assert.equal(req.headers()['x-qg-key'],share.token);assert.equal(data.id,share.id);if(data.op==='read')return reply(200,row);assert(!JSON.stringify(data).includes('Course de test'));if(data.revision!==row.revision)return reply(409,{});row={...row,revision:row.revision+1,iv:data.iv,ciphertext:data.ciphertext};return reply(200,{revision:row.revision})};
+ try{
+  await a.route(SYNC_ENDPOINT,r=>routeRelay(r,false));await b.route(SYNC_ENDPOINT,r=>routeRelay(r,true));
+  const pa=await a.newPage(),pb=await b.newPage();for(const p of [pa,pb])p.on('pageerror',e=>errors.push(e.message));
+  // Existing local invited vault is upgraded without resetting a local event.
+  await pa.goto(link);await pa.locator('.member-chip').filter({hasText:'Foyer invité fictif'}).waitFor();
+  await pa.locator('.topbar [data-action=add-event]').click();await pa.locator('[name=title]').fill('Événement avant partage');await pa.getByRole('button',{name:'Enregistrer',exact:true}).click();await pa.locator('#dialog').waitFor({state:'hidden'});
+  await pa.goto(url+'/#sync='+shareLink);await pa.locator('.sync-synced').waitFor();await pb.goto(url+'/#sync='+shareLink);await pb.locator('.sync-synced').waitFor();assert.equal(new URL(pb.url()).hash,'');await pb.locator('.today-card').getByText('Événement avant partage',{exact:true}).waitFor();check('UI-34 migration et deux appareils, lien direct');
+  async function course(p,title){await p.locator('.express-grid [data-action=add-course]').click();assert.equal(await p.locator('[name=list]').inputValue(),'Courses');await p.locator('[name=title]').fill(title);await p.getByRole('button',{name:'Enregistrer',exact:true}).click();await p.locator('#dialog').waitFor({state:'hidden'})}
+  await course(pa,'Course de test A');await pa.locator('.sync-synced').waitFor();await pb.locator('[data-action=sync-now]').click();await pb.locator('.sync-synced').waitFor();await pb.locator('.mobile-nav [data-page=tasks]').click();await pb.getByText('Course de test A',{exact:true}).waitFor();check('UI-35 ajout express course partagé');
+  await pb.locator('.mobile-nav [data-page=home]').click();offlineB=true;await course(pb,'Course de test hors ligne');await pb.locator('.sync-offline').waitFor();await course(pa,'Course de test A bis');await pa.locator('.sync-synced').waitFor();offlineB=false;await pb.locator('[data-action=sync-now]').click();await pb.locator('.sync-synced').waitFor();const result=await openSync(share,row);assert(result.tasks.some(t=>t.title==='Course de test A bis'));assert(result.tasks.some(t=>t.title==='Course de test hors ligne'));await pb.reload();await pb.locator('.sync-synced').waitFor();await pb.locator('.mobile-nav [data-page=tasks]').click();await pb.getByText('Course de test hors ligne',{exact:true}).waitFor();assert.equal(await pb.evaluate(()=>JSON.stringify(localStorage).includes('Course de test hors ligne')),false);check('UI-36 changement hors ligne, fusion et restauration automatique');
+ }finally{await a.close();await b.close()}
  assert.deepEqual(errors,[]);check('UI-10 aucune erreur JavaScript non gérée');
- console.log('RESULTAT '+passed.length+'/33 scénarios navigateur');
+ console.log('RESULTAT '+passed.length+'/36 scénarios navigateur');
  }finally{if(ctx)await ctx.close();if(browser)await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
