@@ -1,5 +1,12 @@
 # Matrice de recette
 
+## Version 0.2 — nouvelle interface et profils
+- **26/26 tests unitaires réussis localement** : les 21 précédents et cinq scénarios supplémentaires.
+- Parcours Chromium existants adaptés à l’accueil, complétés par UI-11 à UI-14 (14 scénarios au total, exécution CI en attente de preuve).
+- FAM-01 : migration V0.1 sans perte ; FAM-02 : validation profils et agendas liés ; FAM-03 : persistance du profil ; RES-05 : budget inconnu et statut prévu ; DASH-01 : prochains éléments sans doublons.
+- UI-11 : profil modifié et persistant ; UI-12 : agenda individuel et filtre tous ; UI-13 : budget inconnu préservé ; UI-14 : accueil, raccourci jour et largeur mobile.
+- Accès sécurisé entre téléphones, données médicales réelles et notifications : non validés, restent hors périmètre.
+
 ## Résultats 2027-01-01 — v0.1.0
 - **21/21 tests unitaires exécutés et réussis** avec Node 24.24.0 : commandes `npm test`, `node --check src/app.js`, `node --check src/core.js`.
 - **10/10 parcours navigateur exécutés et réussis** dans GitHub Actions, sous Chromium avec une largeur mobile simulée. La tentative locale précédente était bloquée par l'absence de Chromium ; la CI a permis de lever ce blocage. [Logs navigateur](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53127379360/job/164515957729).

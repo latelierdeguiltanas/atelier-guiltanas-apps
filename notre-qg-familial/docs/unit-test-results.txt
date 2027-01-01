@@ -1,34 +1,39 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> notre-qg-familial@0.1.0 test
+> notre-qg-familial@0.2.0 test
 > node --test tests/*.test.js
 
-✔ CAL-01 calendrier lundi, mois et année bissextile (4.630929ms)
-✔ CAL-02 événements multi-jours inclus et filtre agenda (0.987125ms)
-✔ CAL-03 validation dates et heures (0.831301ms)
-✔ CAL-04 création/édition : remplacement sans doublon (0.223216ms)
-✔ REC-01 hebdomadaire, intervalle 2 et date de fin inclusive (16.902572ms)
-✔ REC-02 quotidien et mensuel le 31 : mois inexistants ignorés (1.62109ms)
-✔ REC-03 anniversaire 29 février uniquement années bissextiles (8.113325ms)
-✔ REC-04 déplacer une occurrence hors de la période d’origine (0.700214ms)
-✔ REC-05 supprimer une occurrence, conserver la série (1.450804ms)
-✔ REC-06 rejeter une exception qui ne correspond pas à la règle (0.530819ms)
-✔ CAL-05 conflits horaires même agenda; fin contiguë non conflictuelle (2.385129ms)
-✔ RES-01 réservation affichée sans dupliquer les événements (0.231238ms)
-✔ RES-02 calcul exact en centimes et exclusion annulée (0.543037ms)
-✔ RES-03 validation montant payé et dates (2.124984ms)
-✔ DATA-01 persistance et restauration JSON (1.83364ms)
-✔ DATA-02 données invalides non écrites (2.271533ms)
-✔ DATA-03 doublons, version incompatible, couleur hostile refusés (0.832933ms)
-✔ TASK-01 conserver statut, attribution et échéance (0.392921ms)
-✔ SEC-01 démarrage vide sans données familiales (0.25266ms)
-✔ RES-04 réserver en attente : détecter les événements à coordonner, exclure annulés (0.614164ms)
-✔ DATA-04 échéances de tâche et solde projetées dans l’agenda (0.515586ms)
-ℹ tests 21
+✔ CAL-01 calendrier lundi, mois et année bissextile (5.211473ms)
+✔ CAL-02 événements multi-jours inclus et filtre agenda (3.407198ms)
+✔ CAL-03 validation dates et heures (0.961758ms)
+✔ CAL-04 création/édition : remplacement sans doublon (0.282195ms)
+✔ REC-01 hebdomadaire, intervalle 2 et date de fin inclusive (18.207751ms)
+✔ REC-02 quotidien et mensuel le 31 : mois inexistants ignorés (1.327988ms)
+✔ REC-03 anniversaire 29 février uniquement années bissextiles (12.041833ms)
+✔ REC-04 déplacer une occurrence hors de la période d’origine (0.561135ms)
+✔ REC-05 supprimer une occurrence, conserver la série (0.306832ms)
+✔ REC-06 rejeter une exception qui ne correspond pas à la règle (0.331749ms)
+✔ CAL-05 conflits horaires même agenda; fin contiguë non conflictuelle (2.90353ms)
+✔ RES-01 réservation affichée sans dupliquer les événements (0.689768ms)
+✔ RES-02 calcul exact en centimes et exclusion annulée (4.539622ms)
+✔ RES-03 validation montant payé et dates (1.968993ms)
+✔ DATA-01 persistance et restauration JSON (5.742883ms)
+✔ DATA-02 données invalides non écrites (2.077737ms)
+✔ DATA-03 doublons, version incompatible, couleur hostile refusés (3.838256ms)
+✔ TASK-01 conserver statut, attribution et échéance (0.988147ms)
+✔ SEC-01 démarrage vide sans données familiales (0.488666ms)
+✔ RES-04 réserver en attente : détecter les événements à coordonner, exclure annulés (2.022013ms)
+✔ DATA-04 échéances de tâche et solde projetées dans l’agenda (4.005578ms)
+✔ FAM-01 migration depuis le prototype précédent sans perte des agendas existants (2.387924ms)
+✔ FAM-02 profils invalides ou orphelins rejetés (2.508595ms)
+✔ FAM-03 personnalisation fictive et persistance avec agenda individuel (5.469692ms)
+✔ RES-05 budget inconnu non comptabilisé, statut prévu autorisé (1.295489ms)
+✔ DASH-01 aperçu des prochains éléments sans doublon et sans annulations (12.977716ms)
+ℹ tests 26
 ℹ suites 0
-ℹ pass 21
+ℹ pass 26
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 289.826803
+ℹ duration_ms 506.765344

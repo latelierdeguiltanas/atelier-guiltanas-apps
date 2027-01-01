@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — expérience familiale
+- Accueil quotidien, semaine rapide, accès direct par profil familial, actions rapides et navigation simplifiée.
+- Refonte mobile et bureau, cartes et filtres d’agenda plus lisibles, formulaires tactiles.
+- Profils familiaux modifiables liés à leur agenda ; migration sans perte des sauvegardes V0.1.
+- Statut Prévu et budgets inconnus distincts des montants à zéro.
+- Copie autonome personnelle possible, séparée du code public, sans synchronisation ni stockage automatique.
+- 26 scénarios unitaires réussis localement ; 14 scénarios Chromium à valider en CI pour cette version.
+
 ## 0.1.0 — 2027-01-01 (prototype public, instance réelle non déployée)
 - Agenda configurable, vues jour/semaine/mois/année, récurrences/occurrences.
 - Réservations et état de paiement, projection dans l'agenda, échéances et détection de chevauchements.

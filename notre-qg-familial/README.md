@@ -2,10 +2,11 @@
 
 Application personnelle de coordination du foyer. **Code de démonstration public, dans un dossier autonome.** Les données réelles resteront privées dans une instance distincte. Nom de travail : Notre QG familial.
 
-## État de la version 0.1.0
+## État de la version 0.2.0
 
-Prototype local, sans compte, sans serveur, sans synchronisation. Ne pas utiliser pour des données réelles : le stockage local et les sauvegardes JSON sont en clair. Les exemples sont entièrement fictifs, et aucun membre réel du foyer n'est renseigné.
+Prototype local de démonstration public, sans compte, sans serveur, sans synchronisation. Une copie autonome personnelle peut être créée hors GitHub : sans réseau, sans stockage automatique, avec export manuel non chiffré. Ne jamais déposer cette copie dans le dépôt. Ne pas utiliser pour des données réelles : le stockage local et les sauvegardes JSON sont en clair. Les exemples sont entièrement fictifs, et aucun membre réel du foyer n'est renseigné.
 
+- Accueil quotidien, semaine rapide, profils familiaux personnalisables et agendas individuels, accès direct aux tâches et aux séjours.
 - Agenda jour/semaine/mois/année, calendriers personnalisables et filtrables, création/édition/suppression, rendez-vous multijours, statuts, récurrences et modification d'une occurrence.
 - Réservations intégrées à l'agenda sans double saisie ; montants en centimes, état de confirmation, solde, échéance.
 - Listes de tâches attribuables à des catégories locales et notes.
@@ -28,7 +29,7 @@ Ouvrir http://localhost:8080. Ne pas exposer ce serveur de développement à Int
 npm test
 ```
 
-**Recette GitHub Actions : 21 tests unitaires et 10 parcours navigateur réussis** ([preuve](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53127379360)).
+**Recette V0.1 GitHub Actions : 21 tests unitaires et 10 parcours navigateur réussis** ([preuve](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53127379360)).
 
 Node 20+ ; aucun paquet tiers nécessaire pour le code ni les tests unitaires. Pour le parcours Chromium, installer Playwright dans un environnement de test : `npm install --no-save --ignore-scripts playwright@1.62.1`, puis `npx playwright install chromium` et `npm run test:browser`. La CI dédiée distingue les tests unitaires des tests navigateur, sans déploiement volontaire.
 
