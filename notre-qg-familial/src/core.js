@@ -2,6 +2,7 @@ export const VERSION=1;
 export const STATUSES=['confirmed','planned','tentative','cancelled'];
 export const FAMILY_ROLES=['','papa','maman','grande-soeur','petite-soeur','grand-frere','petit-frere','parent','enfant','autre'];
 export const REPEATS=['none','daily','weekly','monthly','yearly'];
+export const BUDGET_CATEGORIES={accommodation:'Hébergement',transport:'Transport',food:'Repas & courses',activities:'Activités & loisirs',shopping:'Achats',other:'Autres'};
 export const CALENDAR_DEFAULTS=[
  {id:'family',name:'Famille',color:'#267b72'},{id:'parent1',name:'Parent 1',color:'#557fc9'},
  {id:'parent2',name:'Parent 2',color:'#c4769c'},{id:'kids',name:'Enfants',color:'#d48d35'},
@@ -49,8 +50,16 @@ export function eventMatchesCalendars(e,allowed,members=[]){
  if(!allowed)return true;
  return allowed.has(e.calendarId)||participantIdsFor(e,members).some(id=>members.some(m=>m.id===id&&allowed.has(m.calendarId)));
 }
+export function validateBudgetLines(lines){
+ if(lines===undefined)return;
+ if(!Array.isArray(lines)||lines.length>100||new Set(lines.map(x=>x?.id)).size!==lines.length)throw Error('Liste de dépenses invalide.');
+ for(const x of lines){
+  if(!x||!idOk(x.id)||!Object.hasOwn(BUDGET_CATEGORIES,x.category)||!isText(x.label)||!x.label.trim()||x.label.length>120||![x.planned,x.paid].every(n=>n===null||Number.isSafeInteger(n)&&n>=0))throw Error('Dépense invalide : vérifiez le libellé et les montants.');
+ }
+}
 export function validateEvent(e,calendars,members=null){
  if(!idOk(e.id)||!isText(e.title)||!e.title.trim()||!calendars.some(c=>c.id===e.calendarId))throw Error('Titre ou agenda invalide.');
+ validateBudgetLines(e.budgetLines);if(e.linkedBookingId!==undefined&&(typeof e.linkedBookingId!=='string'||e.linkedBookingId!==''&&!idOk(e.linkedBookingId)))throw Error('Séjour associé invalide.');
  if(e.participantIds!==undefined&&(!Array.isArray(e.participantIds)||e.participantIds.length>10000||new Set(e.participantIds).size!==e.participantIds.length||e.participantIds.some(id=>!idOk(id)||(members&&!members.some(m=>m.id===id)))))throw Error('Personnes concernées invalides.');
  if(!validDate(e.start)||!validDate(e.end)||e.end<e.start||diff(e.end,e.start)>3660)throw Error('Dates invalides (durée maximale de 10 ans).');
  if(!timeOk(e.time)||!timeOk(e.endTime)||(!e.time&&e.endTime)||(e.time&&e.endTime&&e.start===e.end&&e.endTime<=e.time))throw Error('Horaires invalides.');
@@ -61,6 +70,7 @@ export function validateEvent(e,calendars,members=null){
  return e;
 }
 export function validateBooking(b,calendars){
+ validateBudgetLines(b.budgetLines);
  if(!idOk(b.id)||!isText(b.title)||!b.title.trim()||!calendars.some(c=>c.id===b.calendarId)||!validDate(b.start)||!validDate(b.end)||b.end<b.start||diff(b.end,b.start)>370||!STATUSES.includes(b.status))throw Error('Réservation invalide.');
  if(!(b.total===null&&b.paid===null)&&(!Number.isSafeInteger(b.total)||!Number.isSafeInteger(b.paid)||b.total<0||b.paid<0||b.paid>b.total))throw Error('Les paiements doivent être compris entre 0 et le montant total.');
  if(b.due!==''&&!validDate(b.due))throw Error('Échéance invalide.');
@@ -88,6 +98,7 @@ export function validateState(input){
  for(const k of ['calendars','members','events','tasks','bookings','notes']){if(new Set(s[k].map(x=>x.id)).size!==s[k].length)throw Error('Identifiants en double.')}
  s.members.forEach(m=>validateMember(m,s.calendars));if(new Set(s.members.map(m=>m.calendarId)).size!==s.members.length)throw Error('Un agenda individuel ne peut être attribué à deux profils.');
  s.events.forEach(e=>validateEvent(e,s.calendars,s.members));s.bookings.forEach(b=>validateBooking(b,s.calendars));
+ for(const e of s.events){const links=[e.linkedBookingId,...Object.values(e.exceptions).filter(ex=>!ex.cancelled).map(ex=>ex.linkedBookingId)];if(links.some(link=>link&&!s.bookings.some(b=>b.id===link)))throw Error('Un événement est associé à un séjour introuvable.');}
  for(const t of s.tasks){if(!idOk(t.id)||!isText(t.title)||!t.title.trim()||!isText(t.list)||!t.list.trim()||typeof t.done!=='boolean'||(t.due!==''&&!validDate(t.due))||(t.assignee!==''&&!s.calendars.some(c=>c.id===t.assignee)))throw Error('Tâche invalide.')}
  for(const n of s.notes){if(!idOk(n.id)||!isText(n.title)||!n.title.trim()||!isText(n.text)||!isText(n.kind))throw Error('Note invalide.')}
  return s;
@@ -129,6 +140,38 @@ export function occurrences(events,bookings,from,to,allowed=null,members=[]){
 }
 export function onDay(items,day){return items.filter(e=>e.start<=day&&e.end>=day)}
 export function conflicts(items,members=[]){const result=[];for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j];if(a.status==='cancelled'||b.status==='cancelled'||a.source!=='event'||b.source!=='event'||!a.time||!a.endTime||!b.time||!b.endTime)continue;const ap=participantIdsFor(a,members),bp=participantIdsFor(b,members),known=a.participantIds!==undefined||b.participantIds!==undefined||ap.length||bp.length;if(known?!ap.some(id=>bp.includes(id)):a.calendarId!==b.calendarId)continue;if(a.start+'T'+a.time<b.end+'T'+b.endTime&&b.start+'T'+b.time<a.end+'T'+a.endTime)result.push([a,b]);}return result}
+// Les montants sont en centimes et les inconnues ne deviennent jamais zéro.
+export function summarizeBudget(lines){
+ const s={planned:0,paid:0,remaining:0,over:0,plannedKnown:0,paidKnown:0,pairedKnown:0,unknown:0,count:lines.length,pairedPlanned:0,pairedPaid:0};
+ for(const x of lines){
+  if(x.planned!==null){s.planned+=x.planned;s.plannedKnown++}
+  if(x.paid!==null){s.paid+=x.paid;s.paidKnown++}
+  if(x.planned!==null&&x.paid!==null){s.pairedKnown++;s.pairedPlanned+=x.planned;s.pairedPaid+=x.paid;s.remaining+=Math.max(0,x.planned-x.paid);s.over+=Math.max(0,x.paid-x.planned)}
+  else s.unknown++;
+ }
+ return s;
+}
+export function eventBudgetLines(e){return e.status==='cancelled'?[]:(e.budgetLines||[])}
+export function bookingBudgetLines(booking,events=[]){
+ if(booking.status==='cancelled')return [];
+ const lines=[{id:'reservation-'+booking.id,label:booking.title,category:booking.calendarId==='travel'?'accommodation':'other',planned:booking.total,paid:booking.paid,source:'reservation'},...(booking.budgetLines||[]).map(x=>({...x,source:'extra'}))];
+ // Les événements liés sont comptés une fois, par occurrence réelle pour les récurrences.
+ // Un événement non récurrent peut être une dépense de préparation hors dates du séjour.
+ const candidates=events.filter(e=>e.linkedBookingId===booking.id||Object.values(e.exceptions).some(ex=>!ex.cancelled&&ex.linkedBookingId===booking.id));
+ const linked=[...occurrences(candidates,[],booking.start,booking.end).filter(e=>e.linkedBookingId===booking.id&&e.status!=='cancelled'),...candidates.filter(e=>e.repeat==='none'&&e.linkedBookingId===booking.id&&e.status!=='cancelled'&&(e.start>booking.end||e.end<booking.start)).map(e=>({...e,original:e.start}))];
+ for(const e of linked)for(const x of eventBudgetLines(e))lines.push({...x,id:e.id+'-'+e.original+'-'+x.id,source:'event',eventId:e.id,original:e.original,eventTitle:e.title});
+ return lines;
+}
+export function groupTravelBookings(bookings){
+ const groups=[],active=bookings.filter(b=>b.status!=='cancelled').slice().sort((a,b)=>a.start.localeCompare(b.start)||a.end.localeCompare(b.end)||a.id.localeCompare(b.id));
+ for(const b of active.filter(b=>b.calendarId==='travel')){
+  const last=groups[groups.length-1];
+  if(last&&b.start<=shift(last.end,1)){last.bookings.push(b);if(b.end>last.end)last.end=b.end;}
+  else groups.push({start:b.start,end:b.end,travel:true,bookings:[b]});
+ }
+ for(const b of active.filter(b=>b.calendarId!=='travel'))groups.push({start:b.start,end:b.end,travel:false,bookings:[b]});
+ return groups.sort((a,b)=>a.start.localeCompare(b.start));
+}
 export function balance(b){return b.total===null?null:b.total-b.paid}
 export function totals(bookings){return bookings.filter(b=>b.status!=='cancelled'&&b.total!==null).reduce((a,b)=>({total:a.total+b.total,paid:a.paid+b.paid,remaining:a.remaining+balance(b)}),{total:0,paid:0,remaining:0})}
 export function patchOccurrence(e,original,patch){if(!repeatOn(e,original))throw Error('Occurrence inconnue.');return {...e,exceptions:{...e.exceptions,[original]:patch}}}

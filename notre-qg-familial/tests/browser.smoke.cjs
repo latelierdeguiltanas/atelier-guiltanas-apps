@@ -89,6 +89,25 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  await nav('Famille');await page.locator('.profile-card').filter({hasText:'Parent 1'}).click();await field('name','Profil fictif');await field('birthYear','1990');await save();await page.locator('.profile-card').filter({hasText:'Profil fictif'}).waitFor();await page.reload();await nav('Famille');await page.locator('.profile-card').filter({hasText:'Profil fictif'}).waitFor();check('UI-11 profil du foyer modifié et persistant');
  await nav('Accueil');await page.locator('.member-chip').filter({hasText:'Profil fictif'}).click();await waitHeading('Notre calendrier');assert.equal(await page.getByLabel('Profil fictif',{exact:true}).isChecked(),true);assert.equal(await page.getByLabel('Famille',{exact:true}).isChecked(),false);await page.getByRole('button',{name:'Tout afficher',exact:true}).click();assert.equal(await page.getByLabel('Famille',{exact:true}).isChecked(),true);check('UI-12 raccourci agenda individuel et retour tous les agendas');
  await nav('Sorties');await click('＋ Réservation');await field('title','Séjour budget inconnu');await select('status','planned');await save();const unknown=page.locator('.booking').filter({hasText:'Séjour budget inconnu'});await unknown.getByText('Budget et paiements à renseigner',{exact:true}).waitFor();await unknown.getByText('Prévu',{exact:true}).waitFor();assert.match(await page.locator('.metrics').innerText(),/250,00/);check('UI-13 budget inconnu sans inventer zéro');
+ // Budgets de voyage fictifs pour valider la somme des étapes.
+ const addExpense=async(label,category,planned,paid)=>{await click('＋ Ajouter une dépense');const line=page.locator('#editor .budget-line-editor').last();await line.locator('[data-budget-field=category]').selectOption(category);await line.locator('[data-budget-field=label]').fill(label);await line.locator('[data-budget-field=planned]').fill(planned);await line.locator('[data-budget-field=paid]').fill(paid);return line};
+ const createStay=async(title,start,end,total,paid)=>{await click('＋ Réservation');await field('title',title);await field('start',start);await field('end',end);await field('total',total);await field('paid',paid)};
+ // Dates inédites, éloignées des exemples et des réservations de test.
+ await createStay('Camping fictif budget','2027-07-03','2027-07-10','700','200');await addExpense('Carburant fictif','transport','120','0');await save();
+ await createStay('Hôtel fictif budget','2027-07-10','2027-07-20','1000','500');await save();
+ const trip=()=>page.locator('.budget-overview').filter({has:page.getByRole('button',{name:/Camping fictif budget/})});
+ await trip().waitFor();assert.match(await trip().innerText(),/1[\s ]820,00/);assert.match(await trip().innerText(),/700,00/);assert.match(await trip().innerText(),/1[\s ]120,00/);
+ assert.equal(await trip().locator('.budget-stage').count(),2);check('UI-31 budget groupé des réservations contiguës, transport et reste à payer');
+ const hotelId=await page.locator('.booking').filter({hasText:'Hôtel fictif budget'}).locator('[data-action=edit-booking]').getAttribute('data-id');
+ await nav('Calendrier');await click('＋ Événement');await field('title','Excursion fictive budget');await field('start','2027-07-11');await field('end','2027-07-11');await select('linkedBookingId',hotelId);await addExpense('Billets fictifs','activities','80','30');await evidence('BUDGET_FORM');await save();
+ await nav('Sorties');await trip().waitFor();assert.match(await trip().innerText(),/1[\s ]900,00/);assert.match(await trip().innerText(),/730,00/);assert.match(await trip().innerText(),/1[\s ]170,00/);assert.equal(await page.locator('.booking').filter({hasText:'Hôtel fictif budget'}).locator('.budget-detail-line').filter({hasText:'Billets fictifs'}).count(),1);
+ await trip().scrollIntoViewIfNeeded();await evidence('BUDGET_TRIP');check('UI-32 événement lié au séjour, budget global exact sans doublon');
+ await nav('Calendrier');await click('Année');await page.locator('[data-action=open-month][data-date="2027-07-01"]').click();await page.locator('.day[data-date="2027-07-11"]').click();const expenseEvent=page.locator('.day-summary .event-row').filter({hasText:'Excursion fictive budget'});await expenseEvent.waitFor();assert.match(await expenseEvent.locator('.event-budget').innerText(),/80,00/);
+ await expenseEvent.click();await addExpense('Montant à compléter','food','','');assert.match(await page.locator('.budget-live').innerText(),/à compléter/);await page.locator('#editor .budget-line-editor').last().getByRole('button',{name:'Retirer la dépense'}).click();await page.locator('#editor .budget-line-editor [data-budget-field=paid]').fill('80');await save();
+ await nav('Sorties');await trip().waitFor();assert.match(await trip().innerText(),/780,00/);assert.match(await trip().innerText(),/1[\s ]120,00/);await page.reload();await nav('Sorties');await trip().waitFor();assert.match(await trip().innerText(),/780,00/);
+ check('UI-33 ajout, suppression, paiement, persistance et aperçu budget dans le calendrier');
+ await nav('Calendrier');await page.getByRole('button',{name:"Aujourd'hui",exact:true}).click();
+
  await nav('Accueil');await waitHeading('Notre QG familial');assert.equal(await page.locator('.member-chip').count(),4);await page.locator('.week-tile.current').click();await waitHeading('Notre calendrier');await page.getByRole('button',{name:'Jour',exact:true}).waitFor();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await nav('Accueil');check('UI-14 tableau de bord, raccourci jour et largeur mobile');
  await nav('Famille');await click('＋ Membre');await field('name','Membre ajouté');await select('role','other');await save();await page.locator('.profile-card').filter({hasText:'Membre ajouté'}).waitFor();check('UI-15 création profil et agenda');
  // Use a completely fictitious seed, not any real family information.
@@ -123,12 +142,12 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   assert.equal(await ip.evaluate(()=>JSON.stringify(localStorage).includes('Foyer invité fictif')),false);
   assert.equal(await ip.evaluate(p=>JSON.stringify(localStorage).includes(p),token.split('.')[1]),false);
   check('UI-24 lien familial : ouverture directe sans import, fragment supprimé');
-  await ip.locator('.topbar [data-action=add-event]').click();await ip.locator('#editor [name=title]').fill('Événement créé après invitation');await ip.locator('#editor input[value=m-adult2]').check();await ip.locator('#editor input[value=m-child1]').check();
+  await ip.locator('.topbar [data-action=add-event]').click();await ip.locator('#editor [name=title]').fill('Événement créé après invitation');await ip.locator('#editor input[value=m-adult2]').check();await ip.locator('#editor input[value=m-child1]').check();await ip.getByRole('button',{name:'＋ Ajouter une dépense',exact:true}).click();await ip.locator('#editor [data-budget-field=label]').fill('Budget privé fictif');await ip.locator('#editor [data-budget-field=planned]').fill('42');await ip.locator('#editor [data-budget-field=paid]').fill('12');
   await ip.getByRole('button',{name:'Enregistrer',exact:true}).click();
   await ip.locator('.today-card').getByRole('button',{name:/Événement créé après invitation/}).waitFor();
   await ip.close();const ip2=await invited.newPage();await ip2.goto(url);
   await ip2.locator('.member-chip').filter({hasText:'Foyer invité fictif'}).waitFor();
-  await ip2.locator('.today-card').getByRole('button',{name:/Événement créé après invitation/}).waitFor();assert.equal(await ip2.locator('.today-card .event-row').filter({hasText:'Événement créé après invitation'}).locator('.person-badge').count(),2);
+  await ip2.locator('.today-card').getByRole('button',{name:/Événement créé après invitation/}).waitFor();assert.equal(await ip2.locator('.today-card .event-row').filter({hasText:'Événement créé après invitation'}).locator('.person-badge').count(),2);assert.match(await ip2.locator('.today-card .event-row').filter({hasText:'Événement créé après invitation'}).locator('.event-budget').innerText(),/42,00/);assert.equal(await ip2.evaluate(()=>JSON.stringify(localStorage).includes('Budget privé fictif')),false);
   check('UI-25 ouverture de l’adresse normale et modifications conservées après fermeture');
   await ip2.locator('.mode-action').click();await ip2.getByRole('heading',{name:'Votre QG familial',exact:true}).waitFor();
   await ip2.reload();await ip2.getByRole('heading',{name:'Votre QG familial',exact:true}).waitFor();assert.equal(await ip2.getByText('Foyer invité fictif',{exact:true}).count(),0);
@@ -139,6 +158,6 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   check('UI-27 autre invitation ne remplace pas un coffre existant');
  }finally{await invited.close()}
  assert.deepEqual(errors,[]);check('UI-10 aucune erreur JavaScript non gérée');
- console.log('RESULTAT '+passed.length+'/30 scénarios navigateur');
+ console.log('RESULTAT '+passed.length+'/33 scénarios navigateur');
  }finally{if(ctx)await ctx.close();if(browser)await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

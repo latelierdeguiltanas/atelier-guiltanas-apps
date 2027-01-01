@@ -2,7 +2,9 @@
 
 Application personnelle de coordination du foyer. **Code de démonstration public, dans un dossier autonome.** Les données réelles resteront privées dans une instance distincte. Nom de travail : Notre QG familial.
 
-## État de la version 0.5.1
+## État de la version 0.6.0
+
+Budgets facultatifs par événement et frais additionnels des réservations : catégories, montants prévus et payés en centimes, inconnues distinctes de zéro, reste à payer et dépassement. Les séjours de voyage contigus sont regroupés automatiquement (même date ou lendemain), les événements explicitement rattachés sont comptés une seule fois dans le séjour, par occurrence réelle pour les récurrences. Les réservations annulées et événements annulés sont exclus des totaux. Pas de montant réel inventé.
 
 Les événements peuvent concerner plusieurs membres (identifiants de profil stables). La catégorie reste distincte. Sélection visuelle, raccourcis « Toute la famille », badges sur le mois, la semaine, le jour et les listes, filtres individuels, exceptions de récurrence et détection de chevauchements par personne. Les anciens agendas personnels gardent leur association implicite ; une ancienne catégorie ne reçoit pas de participants inventés.
 

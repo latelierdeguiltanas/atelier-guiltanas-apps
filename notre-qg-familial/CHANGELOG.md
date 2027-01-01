@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — budgets des événements et vacances
+- Dépenses facultatives par événement et dépenses supplémentaires par réservation, catégories, montants prévus/payés, inconnues, reste et dépassement.
+- Regroupement des voyages contigus et budget global, étapes, détail par catégorie, événements liés sans doublon.
+- Aperçu sur l’accueil et le calendrier. Les budgets ne figurent pas dans la vue enfants.
+- Six contrôles unitaires et trois parcours navigateur supplémentaires.
+
 ## 0.5.1 — filtres et lisibilité mobile
 - Tous et les quatre profils dans une seule rangée mobile ; initiales cohérentes avec les rôles affichés.
 - Test de persistance des personnes concernées dans le coffre privé après fermeture.

@@ -86,3 +86,40 @@ test('PEOPLE-06 vue enfants ne divulgue pas un rendez-vous par simple affectatio
  const {familyViewItems}=await import('../src/core.js');const s=emptyState();s.events=[e({calendarId:'appointments',participantIds:[s.members[2].id]})];
  assert.equal(familyViewItems(s,'2027-01-04','2027-01-04').length,0);
 });
+
+const expense=(o={})=>({id:'expense',category:'transport',label:'Frais fictifs',planned:12000,paid:2000,...o});
+test('BUD-01 centimes, dépassement et inconnues distinguées des zéros',async()=>{
+ const {summarizeBudget}=await import('../src/core.js');const summary=summarizeBudget([expense(),expense({id:'x',planned:1000,paid:1300}),expense({id:'y',planned:5000,paid:null}),expense({id:'z',planned:null,paid:400})]);
+ assert.deepEqual([summary.planned,summary.paid,summary.remaining,summary.over,summary.unknown],[18000,3700,10000,300,2]);assert.equal(summary.pairedKnown,2);
+ const empty=summarizeBudget([expense({planned:null,paid:null})]);assert.equal(empty.plannedKnown,0);assert.equal(empty.paidKnown,0);assert.equal(empty.pairedKnown,0);
+ const zero=summarizeBudget([expense({planned:0,paid:0})]);assert.equal(zero.pairedKnown,1);assert.equal(zero.remaining,0);
+});
+test('BUD-02 sauvegarde des dépenses facultatives et refus des montants invalides/liens orphelins',()=>{
+ const s=emptyState();s.bookings=[b({budgetLines:[expense()]})];s.events=[e({linkedBookingId:'booking',budgetLines:[expense({category:'food',planned:null,paid:1000})]})];
+ const storage=store();saveState(storage,s);assert.deepEqual(loadState(storage),s);
+ assert.throws(()=>validateState({...s,events:[e({linkedBookingId:'missing'})]}),/introuvable/);
+ assert.throws(()=>validateState({...s,events:[e({budgetLines:[expense({paid:-1})]})]}),/Dépense/);
+ assert.throws(()=>validateState({...s,bookings:[b({budgetLines:[expense(),expense()]})]}),/Liste de dépenses/);
+ assert.throws(()=>validateState({...s,bookings:[b({budgetLines:[expense({category:'bad'})]})]}),/Dépense/);
+});
+test('BUD-03 regroupe les étapes de voyage contiguës, exclut annulés et séjours éloignés',async()=>{
+ const {groupTravelBookings}=await import('../src/core.js');
+ const rows=[b({id:'stay1',start:'2027-07-03',end:'2027-07-10'}),b({id:'stay2',start:'2027-07-10',end:'2027-07-20'}),b({id:'other',calendarId:'family',start:'2027-07-07',end:'2027-07-08'}),b({id:'later',start:'2027-08-03',end:'2027-08-10'}),b({id:'cancel',start:'2027-07-20',end:'2027-08-03',status:'cancelled'})];
+ const groups=groupTravelBookings(rows);assert.deepEqual(groups.map(g=>g.bookings.map(b=>b.id)),[['stay1','stay2'],['other'],['later']]);assert.equal(groups[0].end,'2027-07-20');
+});
+test('BUD-04 réservation, frais supplémentaires et événements liés comptés une fois, autres exclus',async()=>{
+ const {bookingBudgetLines,summarizeBudget}=await import('../src/core.js');const booking=b({budgetLines:[expense()]});
+ const linked=e({id:'linked',start:'2027-08-05',end:'2027-08-05',linkedBookingId:booking.id,budgetLines:[expense({id:'ticket',planned:5000,paid:5000})]});
+ const prep=e({id:'prep',start:'2027-07-01',end:'2027-07-01',linkedBookingId:booking.id,budgetLines:[expense({planned:3000,paid:0})]});
+ const lines=bookingBudgetLines(booking,[linked,prep,{...linked,id:'unlinked',linkedBookingId:''},{...linked,id:'cancel',status:'cancelled'}]);assert.equal(lines.length,4);const sum=summarizeBudget(lines);assert.deepEqual([sum.planned,sum.paid,sum.remaining],[50000,12000,38000]);
+ assert.equal(bookingBudgetLines({...booking,status:'cancelled'},[linked]).length,0);
+});
+test('BUD-05 budget par occurrence et changement d’affectation sans doublon',async()=>{
+ const {bookingBudgetLines,summarizeBudget}=await import('../src/core.js');const booking=b({start:'2027-08-03',end:'2027-08-10'});
+ let x=e({start:'2027-08-03',end:'2027-08-03',repeat:'daily',linkedBookingId:booking.id,budgetLines:[expense({planned:1000,paid:100})]});
+ x=patchOccurrence(x,'2027-08-04',{linkedBookingId:''});x=patchOccurrence(x,'2027-08-06',{cancelled:true});
+ const lines=bookingBudgetLines(booking,[x]);assert.equal(lines.filter(l=>l.source==='event').length,6);assert.equal(summarizeBudget(lines).planned,36000);
+});
+test('BUD-06 anciens dossiers sans budget restent strictement compatibles, inconnus pas additionnés',async()=>{
+ const {bookingBudgetLines,summarizeBudget}=await import('../src/core.js');const s=emptyState();s.bookings=[b({total:null,paid:null})];s.events=[e()];assert.deepEqual(validateState(s),s);const result=summarizeBudget(bookingBudgetLines(s.bookings[0],s.events));assert.equal(result.plannedKnown,0);assert.equal(result.unknown,1);
+});
