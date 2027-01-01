@@ -81,20 +81,10 @@ Le rapprochement ne remplace jamais automatiquement un écart important par le s
 
 
 ## v0.8 — import Crédit Agricole + épargnes
-Audit des deux classeurs :
-- `Comptes LCL 2026.xlsx` : historique LCL mensuel ; les lignes « Epargne » sont des sorties/virements mensuels, pas un registre autonome de livrets ;
-- `Comptes CA 2026.xlsx` : historique du compte courant Crédit Agricole + onglet `EPARGNE`.
-
 L'import Excel reconnaît automatiquement le type de classeur :
 - fichier LCL → compte courant LCL ;
 - fichier Crédit Agricole → compte courant Crédit Agricole ;
 - fichier Crédit Agricole → import/mise à jour automatique des épargnes suivies dans `EPARGNE`.
-
-Épargnes détectées dans le classeur CA :
-- Crédit Agricole / Johanna / Travaux - charges maison ;
-- Crédit Agricole / Mathieu / Parents Math ;
-- LCL / Johanna / Parents Jo ;
-- LCL / Mathieu / Voyages.
 
 Chaque épargne importée conserve :
 - solde courant ;
@@ -106,3 +96,7 @@ Chaque épargne importée conserve :
 - source Excel.
 
 Les réimports mettent à jour les mêmes épargnes au lieu de les dupliquer et conservent les objectifs saisis manuellement.
+
+## Installation PWA
+
+Ouvrir Budget Guiltanas en HTTPS et utiliser « Installer l’application ». L’application s’ouvre en mode autonome ; les données existantes ne sont pas modifiées. Le service worker met en cache uniquement les fichiers publics de l’application et ses dépendances statiques, jamais les données bancaires ni les requêtes de synchronisation.
