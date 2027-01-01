@@ -1,0 +1,232 @@
+[
+  {
+    "id": "QG-01",
+    "priority": "P0",
+    "area": "Socle",
+    "title": "Gouvernance du code et séparation du projet",
+    "state": "Partiel",
+    "description": "Isoler le code de démonstration public dans un dossier dédié, organiser le suivi et protéger les données réelles.",
+    "acceptance": "Code et tickets sans informations personnelles; chemin dédié; historique versionné; aucune instance réelle exposée.",
+    "tests": "GIT-01; CI-01"
+  },
+  {
+    "id": "QG-02",
+    "priority": "P0",
+    "area": "Agenda",
+    "title": "Agenda et catégories configurables",
+    "state": "Implémenté localement",
+    "description": "Créer, renommer, colorer, filtrer plusieurs agendas, visualiser mois/semaine/jour/année.",
+    "acceptance": "Naviguer et afficher les événements multijours; filtrer une catégorie; rejeter dates invalides; désactiver ou supprimer catégorie sans orphelins.",
+    "tests": "CAL-01..04; UI-01,02,07"
+  },
+  {
+    "id": "QG-03",
+    "priority": "P0",
+    "area": "Agenda",
+    "title": "Récurrences et exceptions",
+    "state": "Implémenté localement",
+    "description": "Quotidien, hebdomadaire, mensuel, annuel; modifier/supprimer une occurrence ou la série.",
+    "acceptance": "Conserver les autres occurrences, respecter borne et exceptions déplacées; tester mois courts, février, heure d'été, changement de règle.",
+    "tests": "REC-01..06; UI-03; TZ-01 à créer"
+  },
+  {
+    "id": "QG-04",
+    "priority": "P0",
+    "area": "Agenda",
+    "title": "Chevauchements et recherche",
+    "state": "Partiel",
+    "description": "Détecter les conflits horaires et les événements qui recouvrent une réservation, ajouter recherche multi-agendas et disponibilités.",
+    "acceptance": "Horaire contigu non conflictuel; annulation exclue; signaler conflit sur une même personne même si deux catégories; filtre et recherche fonctionnels.",
+    "tests": "CAL-05; RES-04; recherche et affectation réelle à créer"
+  },
+  {
+    "id": "QG-05",
+    "priority": "P0",
+    "area": "Sécurité",
+    "title": "Authentification et foyer privé",
+    "state": "À faire",
+    "description": "Deux comptes individuels, invitations à usage unique, accès limité au foyer, choix du backend et du budget.",
+    "acceptance": "Deux comptes invités partagent les catégories autorisées; compte extérieur rejeté; révocation et expiration efficaces; aucun secret frontend.",
+    "tests": "AUTH-01..06 à créer"
+  },
+  {
+    "id": "QG-06",
+    "priority": "P0",
+    "area": "Sécurité",
+    "title": "Calendriers personnels et visibilité côté serveur",
+    "state": "À faire",
+    "description": "Distinction privé/partagé/occupé; accès par membre, RLS/grants si Supabase, stockage sûr.",
+    "acceptance": "Tests API et lecture directe inter-foyers, modification, suppression, subscriptions, refus par défaut.",
+    "tests": "SEC-02..10 à créer"
+  },
+  {
+    "id": "QG-07",
+    "priority": "P0",
+    "area": "Synchronisation",
+    "title": "Synchroniser deux téléphones",
+    "state": "À faire",
+    "description": "Événements, tâches, réservations, notes synchronisés, changements concurrents, déconnexion/reconnexion.",
+    "acceptance": "Création A → B, modification B → A, conflit détecté, suppression propagée; pas de doublon après reconnexion; aucun écrasement silencieux.",
+    "tests": "SYNC-01..09 à créer"
+  },
+  {
+    "id": "QG-08",
+    "priority": "P0",
+    "area": "Notifications",
+    "title": "Rappels système et événements modifiés",
+    "state": "À faire",
+    "description": "Rappels paramétrables, récurrences, changement/annulation, respect des permissions.",
+    "acceptance": "Tester écran verrouillé, téléphone éteint/reconnecté, autorisation refusée, heure locale, confidentialité; suppresser les rappels annulés.",
+    "tests": "NOTIF-01..08 à créer"
+  },
+  {
+    "id": "QG-09",
+    "priority": "P0",
+    "area": "Données",
+    "title": "Sauvegarde, restauration et mode hors connexion",
+    "state": "Partiel",
+    "description": "JSON de test local déjà présent; cache shell; prévoir sauvegarde sécurisée et file de synchronisation.",
+    "acceptance": "Import invalide ne corrompt rien; restauration complète testée; PWA offline vérifiée; aucune donnée sensible en clair sans validation.",
+    "tests": "DATA-01..04; UI-08,09; sauvegardes backend à créer"
+  },
+  {
+    "id": "QG-10",
+    "priority": "P0",
+    "area": "Migration",
+    "title": "Transition progressive depuis TimeTree",
+    "state": "À faire",
+    "description": "Vérifier options actuelles autorisées; ICS import/export; saisie assistée, aperçu et rapprochement.",
+    "acceptance": "Importer échantillon autorisé, récurrences et fuseau conservés; détecter doublons; annuler un import; coexistence puis décision utilisateur.",
+    "tests": "MIG-01..07 à créer"
+  },
+  {
+    "id": "QG-11",
+    "priority": "P1",
+    "area": "Réservations",
+    "title": "Réservations, paiements et agenda lié",
+    "state": "Implémenté localement",
+    "description": "Statuts, dates, lieu, référence, montant total, payé, échéance, solde, détection événements concomitants.",
+    "acceptance": "Une seule source dans l'agenda, calcul au centime, statut annulé exclu, échéance projetée, validation dates/paiements.",
+    "tests": "RES-01..04; DATA-04; UI-04"
+  },
+  {
+    "id": "QG-12",
+    "priority": "P1",
+    "area": "Voyages",
+    "title": "Dossiers de séjour et transition",
+    "state": "À faire",
+    "description": "Regrouper étapes, transport, participants, réservations, idées, catégories, conditions d'annulation, tâches, confirmations.",
+    "acceptance": "Construire un séjour multi-étapes fictif; afficher confirmations, budget global, trajet et checklist; lier les rendez-vous à coordonner sans les dupliquer.",
+    "tests": "TRIP-01..08 à créer"
+  },
+  {
+    "id": "QG-13",
+    "priority": "P1",
+    "area": "Rendez-vous",
+    "title": "Logistique des rendez-vous récurrents et accompagnement",
+    "state": "Partiel",
+    "description": "Agenda dédié générique déjà disponible. Ajouter responsable, transport, confirmation, contact, durée, liste des préparatifs, occurrence exceptionnelle.",
+    "acceptance": "Séance fictive déplacée sans toucher la série; assigner l'accompagnement; détecter recouvrement séjour; signaler confirmation manquante; confidentialité validée.",
+    "tests": "REC-04,05; RES-04; RDV-01..06 à créer"
+  },
+  {
+    "id": "QG-14",
+    "priority": "P1",
+    "area": "Enfants",
+    "title": "École, activités et qui dépose/récupère",
+    "state": "À faire",
+    "description": "Événements récurrents, responsables, lieux, matériel, vacances et anniversaires; accès adultes uniquement.",
+    "acceptance": "Activité récurrente, exception vacances, attribution du trajet, rappel affaire à préparer, vue du planning par enfant.",
+    "tests": "KIDS-01..06 à créer"
+  },
+  {
+    "id": "QG-15",
+    "priority": "P1",
+    "area": "Listes",
+    "title": "Courses, tâches et échéances",
+    "state": "Implémenté localement",
+    "description": "Listes personnalisées, tâche cochable, attribution de catégorie, échéance dans agenda; prochaine étape vraie attribution utilisateur, commentaires et tâches récurrentes.",
+    "acceptance": "Créer/éditer/finir, filtrer, échéance disparaît une fois terminée; synchronisation à valider séparément.",
+    "tests": "TASK-01; DATA-04; UI-05"
+  },
+  {
+    "id": "QG-16",
+    "priority": "P1",
+    "area": "Accueil",
+    "title": "Aujourd'hui, semaine, ce qui reste à confirmer",
+    "state": "Partiel",
+    "description": "Agenda du jour, réservations en attente, tâches à échéance; prévoir briefing semaine et priorités.",
+    "acceptance": "Vue synthétique, changement d'agenda, événements/échéances exacts; pas de détails privés dans une vue non autorisée.",
+    "tests": "UI-01; DASH-01..06 à créer"
+  },
+  {
+    "id": "QG-17",
+    "priority": "P2",
+    "area": "Notes",
+    "title": "Carnet d'idées et activités",
+    "state": "Implémenté localement",
+    "description": "Notes classées, idées de sorties, favoris; transformation d'une idée en réservation ou événement ultérieurement.",
+    "acceptance": "Créer modifier supprimer, validation saisie et rendu sans HTML actif; lier projet et événement plus tard.",
+    "tests": "UI-06; NOTE-02..03 à créer"
+  },
+  {
+    "id": "QG-18",
+    "priority": "P2",
+    "area": "Administration",
+    "title": "Dossiers, démarches et délais",
+    "state": "À faire",
+    "description": "Responsable, statut, prochaine action, pièces attendues, échéance, historique minimal; liens vers agenda.",
+    "acceptance": "Dossier fictif, rappel date limite, action terminée, accès contrôlé; aucune pièce réelle dans GitHub.",
+    "tests": "ADMIN-01..05 à créer"
+  },
+  {
+    "id": "QG-19",
+    "priority": "P2",
+    "area": "Documents",
+    "title": "Pièces jointes et contacts privés",
+    "state": "À faire",
+    "description": "Stockage dédié privé, accès via autorisation, expiration des liens, suppression, taille et formats; contacts utiles.",
+    "acceptance": "Accès membre autorisé, rejet extérieur, expiration/révocation, suppression, copie de sauvegarde restaurée.",
+    "tests": "DOC-01..08 à créer"
+  },
+  {
+    "id": "QG-20",
+    "priority": "P2",
+    "area": "Budget",
+    "title": "Budget familial et échéances hors réservations",
+    "state": "À faire",
+    "description": "Budget prévisionnel, engagements, dépenses fictives, paiements, abonnements, exports; pas de connexion bancaire en V1.",
+    "acceptance": "Centimes exacts; ventilation et échéances; confidentialité compte et export; aucun identifiant bancaire.",
+    "tests": "BUD-01..06 à créer"
+  },
+  {
+    "id": "QG-21",
+    "priority": "P2",
+    "area": "Maison",
+    "title": "Entretien maison et véhicules",
+    "state": "À faire",
+    "description": "Tâches récurrentes, dates, garanties, rendez-vous, historique et coûts; option menus et courses liées.",
+    "acceptance": "Échéances récurrentes sans doublon, report d'entretien, liste de courses depuis menus si retenu.",
+    "tests": "HOME-01..05 à créer"
+  },
+  {
+    "id": "QG-22",
+    "priority": "P0",
+    "area": "Recette",
+    "title": "Qualité mobile et accessibilité",
+    "state": "Bloqué",
+    "description": "Exécuter navigateur et tests Android réels; tailles, texte lisible, contraste, contrôles tactiles, installation, fonctionnement offline.",
+    "acceptance": "10 scénarios Chromium réussis; deux appareils testés, clavier et accessibilité de base; aucune erreur JS.",
+    "tests": "UI-01..10; AND-01..06 à créer"
+  },
+  {
+    "id": "QG-23",
+    "priority": "P0",
+    "area": "Mise en service",
+    "title": "Déploiement instance privée et récupération",
+    "state": "À faire",
+    "description": "Choisir hébergement séparé, authentification obligatoire, procédure sauvegarde et restauration, tests de sécurité et coût.",
+    "acceptance": "Accès anonyme refusé, deux membres autorisés, restauration testée, consentement et confidentialité, aucune exposition GitHub Pages.",
+    "tests": "DEP-01..08 à créer"
+  }
+]

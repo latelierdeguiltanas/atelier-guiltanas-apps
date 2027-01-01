@@ -1,0 +1,51 @@
+# Matrice de recette
+
+## Résultats 2027-01-01 — v0.1.0
+- **21/21 tests unitaires exécutés et réussis** avec Node 24.24.0 : commandes `npm test`, `node --check src/app.js`, `node --check src/core.js`.
+- **0/10 parcours navigateur exécutés** : tentative de lancement Playwright, bloquée avant le premier scénario car le binaire Chromium est absent (le wrapper /usr/bin/chromium cible un fichier inexistant). Les scénarios sont écrits, pas validés. Le workflow GitHub proposé installe Chromium dans un environnement de CI.
+- Aucun test de synchronisation, de sécurité backend, de notification push ou sur smartphone réel, aucun backend ni déploiement.
+- Preuve brute : [unit-test-results.txt](unit-test-results.txt).
+
+## Scénarios unitaires
+
+| Identifiant | Vérifie | Résultat |
+|---|---|---|
+| CAL-01 | Lundi, changement de mois, année bissextile | Réussi |
+| CAL-02 | Jours inclus, filtres | Réussi |
+| CAL-03 | Validation dates/heures et agenda | Réussi |
+| CAL-04 | Mise à jour sans doublon | Réussi |
+| CAL-05 | Chevauchement même agenda et horaire contigu | Réussi |
+| REC-01 | Hebdomadaire, intervalle, borne inclusive | Réussi |
+| REC-02 | Quotidien et 31 du mois | Réussi |
+| REC-03 | Anniversaire du 29 février | Réussi |
+| REC-04 | Déplacer une occurrence hors de sa période | Réussi |
+| REC-05 | Supprimer une occurrence seule | Réussi |
+| REC-06 | Rejeter date hors série | Réussi |
+| RES-01 | Réservation projetée une fois dans agenda | Réussi |
+| RES-02 | Budget exact, annulations exclues | Réussi |
+| RES-03 | Validation montants et dates | Réussi |
+| DATA-01 | Persistance et aller-retour JSON | Réussi |
+| DATA-02 | Rejeter sauvegarde invalide sans écraser | Réussi |
+| DATA-03 | Rejeter doublons, version, couleur hostile | Réussi |
+| TASK-01 | Attribution, échéance, statut | Réussi |
+| SEC-01 | Démarrage sans données personnelles | Réussi |
+| RES-04 | Événements à coordonner avec réservation | Réussi |
+| DATA-04 | Échéances projetées dans l’agenda | Réussi |
+
+## Parcours navigateur écrits, non exécutés
+
+| Identifiant | Vérifie | Résultat |
+|---|---|---|
+| UI-01 | Vue mobile 390 px, démarrage vide | Non exécuté |
+| UI-02 | Création puis rechargement | Non exécuté |
+| UI-03 | Série modifiée, occurrence isolée | Non exécuté |
+| UI-04 | Réservation et solde, agenda lié | Non exécuté |
+| UI-05 | Tâche cochée/filtrée | Non exécuté |
+| UI-06 | Note et échappement de HTML | Non exécuté |
+| UI-07 | Nouvel agenda et filtre | Non exécuté |
+| UI-08 | Export JSON | Non exécuté |
+| UI-09 | Shell et données après rechargement hors ligne | Non exécuté |
+| UI-10 | Aucun incident JS non géré | Non exécuté |
+
+## Règles de suivi
+Un ticket est « validé » uniquement après ses critères d'acceptation ET les tests requis, avec commit, date, commande et preuve. Implémenté ≠ validé. Les fonctions encore sans code sont « à faire » ; les tests prévus mais non joués restent « non exécutés ». Toute régression réouvre un ticket. Pas de pourcentage de productivité arbitraire : compteur de scénarios réussis/exécutés/prévus par usage et par phase.

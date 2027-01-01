@@ -1,0 +1,34 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> notre-qg-familial@0.1.0 test
+> node --test tests/*.test.js
+
+✔ CAL-01 calendrier lundi, mois et année bissextile (4.630929ms)
+✔ CAL-02 événements multi-jours inclus et filtre agenda (0.987125ms)
+✔ CAL-03 validation dates et heures (0.831301ms)
+✔ CAL-04 création/édition : remplacement sans doublon (0.223216ms)
+✔ REC-01 hebdomadaire, intervalle 2 et date de fin inclusive (16.902572ms)
+✔ REC-02 quotidien et mensuel le 31 : mois inexistants ignorés (1.62109ms)
+✔ REC-03 anniversaire 29 février uniquement années bissextiles (8.113325ms)
+✔ REC-04 déplacer une occurrence hors de la période d’origine (0.700214ms)
+✔ REC-05 supprimer une occurrence, conserver la série (1.450804ms)
+✔ REC-06 rejeter une exception qui ne correspond pas à la règle (0.530819ms)
+✔ CAL-05 conflits horaires même agenda; fin contiguë non conflictuelle (2.385129ms)
+✔ RES-01 réservation affichée sans dupliquer les événements (0.231238ms)
+✔ RES-02 calcul exact en centimes et exclusion annulée (0.543037ms)
+✔ RES-03 validation montant payé et dates (2.124984ms)
+✔ DATA-01 persistance et restauration JSON (1.83364ms)
+✔ DATA-02 données invalides non écrites (2.271533ms)
+✔ DATA-03 doublons, version incompatible, couleur hostile refusés (0.832933ms)
+✔ TASK-01 conserver statut, attribution et échéance (0.392921ms)
+✔ SEC-01 démarrage vide sans données familiales (0.25266ms)
+✔ RES-04 réserver en attente : détecter les événements à coordonner, exclure annulés (0.614164ms)
+✔ DATA-04 échéances de tâche et solde projetées dans l’agenda (0.515586ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 289.826803

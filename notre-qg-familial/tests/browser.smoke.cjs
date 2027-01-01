@@ -1,0 +1,51 @@
+/* Tests de parcours sur Chromium. Exécuter avec Playwright installé. */
+const {chromium}=require('playwright');
+const {createServer}=require('node:http');
+const {readFile}=require('node:fs/promises');
+const {resolve,extname,sep}=require('node:path');
+const assert=require('node:assert/strict');
+const root=resolve(__dirname,'..');
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png'};
+(async()=>{
+ const server=createServer(async(req,res)=>{try{const pathname=new URL(req.url,'http://localhost').pathname;const file=resolve(root,'.'+(pathname==='/'?'/index.html':pathname));if(!file.startsWith(root+sep)){res.writeHead(403).end();return}const bytes=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'}).end(bytes)}catch{res.writeHead(404).end()}});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ let browser,ctx;
+ const passed=[];
+ try{
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']});
+ ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'fr-FR'});
+ const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const url='http://127.0.0.1:'+server.address().port;
+ const waitHeading=async name=>page.getByRole('heading',{name,exact:true}).waitFor();
+ const nav=async name=>{await page.locator('.mobile-nav').getByRole('button',{name,exact:true}).click()};
+ const click=async name=>{await page.getByRole('button',{name,exact:true}).click()};
+ const save=async()=>{await click('Enregistrer');await page.locator('#dialog').waitFor({state:'hidden'})};
+ const field=async(name,value)=>{await page.locator('#editor').locator('[name="'+name+'"]').fill(value)};
+ const select=async(name,value)=>page.locator('#editor').locator('[name="'+name+'"]').selectOption(value);
+ const check=(id)=>{passed.push(id);console.log('PASS '+id)};
+ await page.goto(url);await waitHeading('Notre agenda');assert.equal(await page.locator('.notice').innerText().then(x=>x.includes('Mode prototype local')),true);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ check('UI-01 démarrage vide / largeur mobile 390px');
+ await click('＋ Événement');await field('title','Événement test');await field('time','11:00');await field('endTime','12:00');await save();
+ await page.locator('.day-summary').getByRole('button',{name:/Événement test/}).waitFor();
+ await page.reload();await page.locator('.day-summary').getByRole('button',{name:/Événement test/}).waitFor();check('UI-02 création et persistance après rechargement');
+ await page.locator('.day-summary').getByRole('button',{name:/Événement test/}).click();await field('title','Événement récurrent');await select('repeat','weekly');await save();
+ await page.locator('.day-summary').getByRole('button',{name:/Événement récurrent/}).click();await field('title','Exception modifiée');await save();
+ await page.locator('.day-summary').getByRole('button',{name:/Exception modifiée/}).waitFor();
+ await page.getByRole('button',{name:'Semaine',exact:true}).click();await page.getByRole('button',{name:'Période suivante'}).click();await page.getByRole('button',{name:/Événement récurrent/}).first().waitFor();
+ check('UI-03 série hebdomadaire, modification isolée, semaine suivante');
+ await page.getByRole('button',{name:'Aujourd’hui',exact:false}).count().catch(()=>0);
+ await page.getByRole('button',{name:"Aujourd'hui",exact:true}).click();
+ await nav('Réservations');await waitHeading('Réservations');await click('＋ Réservation');await field('title','Séjour test');await field('total','300');await field('paid','50');await save();
+ assert.match(await page.locator('.metrics').innerText(),/250,00/);await nav('Agenda');await page.locator('.day-summary').getByRole('button',{name:/Séjour test/}).waitFor();
+ check('UI-04 réservation, solde exact et agenda lié');
+ await nav('Listes');await click('＋ Tâche');await field('title','Tâche test');await save();await page.getByRole('checkbox',{name:'Terminer Tâche test'}).check();await waitHeading('Listes & tâches');await click('Terminées');await page.getByRole('checkbox',{name:'Terminer Tâche test'}).waitFor();assert.equal(await page.getByRole('checkbox',{name:'Terminer Tâche test'}).isChecked(),true);check('UI-05 tâche cochée et filtrée');
+ await nav('Notes');await click('＋ Note');await field('title','Idée test');await field('text','<img src=x onerror=alert(1)>');await save();assert.equal(await page.locator('.note-text').innerText(),'<img src=x onerror=alert(1)>');assert.equal(await page.locator('.note-text img').count(),0);check('UI-06 note et échappement HTML');
+ await nav('Réglages');await click('＋ Agenda');await field('name','Agenda test');await field('color','#304e95');await save();await page.getByText('Agenda test',{exact:true}).waitFor();await nav('Agenda');await page.getByLabel('Agenda test',{exact:true}).uncheck();check('UI-07 agenda personnalisé et filtre');
+ await nav('Réglages');const dlPromise=page.waitForEvent('download');await click('Exporter JSON');const dl=await dlPromise;assert.match(dl.suggestedFilename(),/^qg-demo-.*\.json$/);check('UI-08 export JSON');
+ await nav('Agenda');await page.getByRole('button',{name:'Mois',exact:true}).click();await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);await ctx.setOffline(true);await page.reload();await waitHeading('Notre agenda');await page.locator('.day-summary').getByRole('button',{name:/Exception modifiée/}).waitFor();await ctx.setOffline(false);check('UI-09 rechargement hors connexion, données locales intactes');
+ if(process.env.SCREENSHOT)await page.screenshot({path:process.env.SCREENSHOT,fullPage:true});
+ assert.deepEqual(errors,[]);check('UI-10 aucune erreur JavaScript non gérée');
+ console.log('RESULTAT '+passed.length+'/10 scénarios navigateur');
+ }finally{if(ctx)await ctx.close();if(browser)await browser.close();server.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});
