@@ -113,11 +113,11 @@ Regrouper étapes, transport, participants, réservations, idées, catégories, 
 
 **Acceptation** : Construire un séjour multi-étapes fictif; afficher confirmations, budget global, trajet et checklist; lier les rendez-vous à coordonner sans les dupliquer.
 
-### QG-13 — Logistique des rendez-vous récurrents et accompagnement
+### QG-13 — Services utiles pour les vacances
 
-Agenda dédié générique déjà disponible. Ajouter responsable, transport, confirmation, contact, durée, liste des préparatifs, occurrence exceptionnelle.
+Aucun module de suivi médical : les seuls éléments spécifiques sont les contacts publics de centres de dialyse vacancière, taxis et transports et informations pratiques par pays.
 
-**Acceptation** : Séance fictive déplacée sans toucher la série; assigner l'accompagnement; détecter recouvrement séjour; signaler confirmation manquante; confidentialité validée.
+**Acceptation** : destination issue du séjour et modifiable ; coordonnées directes vérifiées et sourcées ; pas de garantie de place, tarif ou remboursement ; aucun suivi de séance ni dossier médical.
 
 ### QG-14 — École, activités et qui dépose/récupère
 

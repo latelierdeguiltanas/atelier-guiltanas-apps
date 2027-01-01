@@ -17,7 +17,7 @@ export function destinationFor(location=''){
  const value=norm(location);
  for(const [code,label] of countries)if(code!=='OTHER'&&value.includes(norm(label)))return {country:code,city:String(location)};
  if(/\bmontblanc\b|tarrag[oa]n|\breus\b|spain|catal(o|u)g?n/.test(value))return {country:'ES',city:String(location)};
- return {country:'FR',city:String(location)};
+ return {country:value?'OTHER':'FR',city:String(location)};
 }
 const catalog=[
  {id:'es-tarragona-dialysis',type:'dialysis',name:'NephroCare — Centro de Diálisis Tarragona',city:'Tarragone',country:'ES',address:'Carrer Joan Fuster i Ortells, s/n, 43007 Tarragona, Espagne',phone:'+34 977 29 15 01',site:'https://nephrocare.com/fr-fr/clinic/tarragona/',detail:'Le centre publie une procédure de demande de place pour les vacances.',booking:'https://fme-travel.com/'},

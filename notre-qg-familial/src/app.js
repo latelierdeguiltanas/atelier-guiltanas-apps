@@ -70,7 +70,7 @@ const membersHTML=(clickable=true)=>state.members.map(m=>`<button class="member-
 const pendingBookings=()=>state.bookings.filter(b=>['tentative','planned'].includes(b.status)&&b.end>=today());
 const homeItems=(from,to)=>{const allowed=state.calendars.map(c=>c.id);return [...occurrences(state.events,state.bookings,from,to,allowed),...dueItems(state.tasks,state.bookings,from,to,allowed,state.calendars.some(c=>c.id==='family')?'family':state.calendars[0].id)].filter(e=>e.status!=='cancelled').sort((a,b)=>a.start.localeCompare(b.start)||a.time.localeCompare(b.time)||a.title.localeCompare(b.title,'fr'))};
 function travelArt(b){const text=(b.title+' '+(b.location||'')).toLowerCase();return /camp|nature|parc|montagne/.test(text)?'⛺':/hôtel|hotel|mer|plage/.test(text)?'🏖️':'🧳'}
-function eventArt(e){if(e.source==='booking')return /^Solde :/.test(e.title)?'💳':travelArt(e);if(e.source==='task')return '✅';const icons={appointments:'🩺',birthdays:'🎂',kids:'🎨',travel:'🌴',family:'👨‍👩‍👧‍👧'};const m=state.members.find(m=>m.calendarId===e.calendarId);return icons[e.calendarId]||(m?emojiFor(m):'📅')}
+function eventArt(e){if(e.source==='booking')return /^Solde :/.test(e.title)?'💳':travelArt(e);if(e.source==='task')return '✅';const icons={appointments:'📌',birthdays:'🎂',kids:'🎨',travel:'🌴',family:'👨‍👩‍👧‍👧'};const m=state.members.find(m=>m.calendarId===e.calendarId);return icons[e.calendarId]||(m?emojiFor(m):'📅')}
 const whenText=(date,now=today())=>date===now?"Aujourd’hui":date===shift(now,1)?'Demain':dateLabel(date,{weekday:'long',day:'numeric',month:'long'});
 function countdown(b,now=today()){const n=diff(b.start,now);return n>0?'Dans '+n+' jour'+(n>1?'s':''):n===0?'C’est aujourd’hui !':'En cours'}
 function homePage(){
