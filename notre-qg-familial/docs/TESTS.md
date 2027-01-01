@@ -1,10 +1,12 @@
 # Matrice de recette
 
 ## Version 0.2 — nouvelle interface et profils
-- **26/26 tests unitaires réussis localement** : les 21 précédents et cinq scénarios supplémentaires.
-- Parcours Chromium existants adaptés à l’accueil, complétés par UI-11 à UI-14 (14 scénarios au total, exécution CI en attente de preuve).
+- **26/26 tests unitaires réussis localement et dans GitHub Actions** : les 21 précédents et cinq scénarios supplémentaires.
+- Parcours Chromium existants adaptés à l’accueil, complétés par UI-11 à UI-14 (14/14 scénarios réussis dans GitHub Actions).
 - FAM-01 : migration V0.1 sans perte ; FAM-02 : validation profils et agendas liés ; FAM-03 : persistance du profil ; RES-05 : budget inconnu et statut prévu ; DASH-01 : prochains éléments sans doublons.
 - UI-11 : profil modifié et persistant ; UI-12 : agenda individuel et filtre tous ; UI-13 : budget inconnu préservé ; UI-14 : accueil, raccourci jour et largeur mobile.
+- Commit testé : `bb64edd5605fc1fa42b14d1e714a60e779b3e5f1`. [CI réussie](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53129491370), [unitaires](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53129491370/job/164522522811), [navigateur](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53129491370/job/164522523044), [déploiement Pages réussi](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53129491416).
+- Tests 390 px sur Chromium simulé, pas sur appareil Android réel. Création d’un nouveau profil : contrôle navigateur spécifique restant à exécuter.
 - Accès sécurisé entre téléphones, données médicales réelles et notifications : non validés, restent hors périmètre.
 
 ## Résultats 2027-01-01 — v0.1.0

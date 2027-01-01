@@ -6,7 +6,7 @@
 - Profils familiaux modifiables liés à leur agenda ; migration sans perte des sauvegardes V0.1.
 - Statut Prévu et budgets inconnus distincts des montants à zéro.
 - Copie autonome personnelle possible, séparée du code public, sans synchronisation ni stockage automatique.
-- 26 scénarios unitaires réussis localement ; 14 scénarios Chromium à valider en CI pour cette version.
+- 26/26 scénarios unitaires et 14/14 scénarios Chromium réussis dans GitHub Actions ; déploiement Pages réussi. Tests sur Android réel à faire.
 
 ## 0.1.0 — 2027-01-01 (prototype public, instance réelle non déployée)
 - Agenda configurable, vues jour/semaine/mois/année, récurrences/occurrences.
