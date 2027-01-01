@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — expérience familiale visuelle
+- Palette saturée par usage, cartes très arrondies, illustrations pictographiques, libellés lisibles et navigation simplifiée.
+- Profils avec relation familiale et âge déclaré facultatif.
+- Vue « Voir avec les enfants » en lecture seule : aujourd’hui, demain et prochain séjour ; sans budget et sans rendez-vous adultes, selon les calendriers.
+- Import de mise à jour des profils correspondants sans remplacer les autres données privées.
+- 32/32 unitaires locaux ; 20 parcours Chromium prévus en CI.
+
 ## 0.3.1 — correctif visuel
 - Corrige le compte à rebours du prochain séjour, avec assertion de non-régression.
 

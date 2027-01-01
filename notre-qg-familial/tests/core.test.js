@@ -31,3 +31,20 @@ test('FAM-02 profils invalides ou orphelins rejetés',()=>{const s=emptyState();
 test('FAM-03 personnalisation fictive et persistance avec agenda individuel',()=>{const s=emptyState();s.members[0].name='Profil fictif';s.calendars.find(c=>c.id===s.members[0].calendarId).name='Profil fictif';const storage=store();saveState(storage,s);assert.equal(loadState(storage).members[0].name,'Profil fictif');assert.equal(loadState(storage).calendars.find(c=>c.id===s.members[0].calendarId).name,'Profil fictif')});
 test('RES-05 budget inconnu non comptabilisé, statut prévu autorisé',()=>{const unknown=b({id:'unknown',total:null,paid:null,status:'planned'});assert.deepEqual(validateBooking(unknown,calendars),unknown);assert.deepEqual(totals([b(),unknown]),{total:30000,paid:5000,remaining:25000});assert.throws(()=>validateBooking({...unknown,paid:100},calendars))});
 test('DASH-01 aperçu des prochains éléments sans doublon et sans annulations',async()=>{const {upcomingItems}=await import('../src/core.js');const items=[...occurrences([e(),e({id:'cancel',status:'cancelled'})],[b()],'2027-01-01','2027-12-31')];assert.equal(upcomingItems([...items,...items],'2027-01-01',8).length,2);assert.equal(upcomingItems(items,'2027-02-01',8).length,1)});
+
+test('FAM-04 rôles familiaux et âges déclarés facultatifs, contrôle des valeurs',async()=>{
+ const {validateMember}=await import('../src/core.js');const s=emptyState();const m={...s.members[0],familyRole:'papa',age:'40'};assert.equal(validateMember(m,s.calendars),m);
+ assert.throws(()=>validateMember({...m,familyRole:'intrus'},s.calendars),/rôle/i);assert.throws(()=>validateMember({...m,age:'-2'},s.calendars),/âge/i);assert.throws(()=>validateMember({...m,age:'121'},s.calendars),/âge/i);
+ assert.ok(validateMember(s.members[0],s.calendars));
+});
+test('FAM-05 import des seuls profils sans écraser événements, réservations, listes et membres ajoutés',async()=>{
+ const {mergeMemberProfiles}=await import('../src/core.js');const old=demoState('2027-01-01'),fresh=structuredClone(old);
+ old.calendars.push({id:'extra',name:'Autre',color:'#abcdef'});old.members.push({id:'extra-member',name:'Autre',role:'other',calendarId:'extra',birthYear:''});old.events[0].title='Événement fictif conservé';fresh.members[0].name='Nouveau prénom fictif';fresh.members[0].familyRole='papa';fresh.members[0].age='40';fresh.calendars.find(x=>x.id===fresh.members[0].calendarId).color='#123456';fresh.events=[];fresh.bookings=[];fresh.tasks=[];fresh.notes=[];
+ const result=mergeMemberProfiles(old,fresh);assert.equal(result.count,4);assert.equal(result.state.members.length,5);assert.equal(result.state.members[0].name,'Nouveau prénom fictif');assert.equal(result.state.members[0].familyRole,'papa');assert.equal(result.state.calendars.find(x=>x.id===fresh.members[0].calendarId).color,'#123456');
+ for(const k of ['events','bookings','tasks','notes'])assert.deepEqual(result.state[k],old[k]);
+ assert.equal(old.members[0].name,'Camille');
+});
+test('KID-01 vue à regarder ensemble : activités famille/enfants et vacances, pas de rendez-vous adulte, tâche ou échéance',async()=>{
+ const {familyViewItems}=await import('../src/core.js');const s=demoState('2027-01-01');s.events.push({...s.events[0],id:'adult-event',title:'Rendez-vous adulte fictif',calendarId:'parent1'});
+ const list=familyViewItems(s,'2027-01-01','2027-02-28');assert(list.some(e=>e.title==='Sortie au parc'));assert(list.some(e=>e.source==='booking'));assert(!list.some(e=>e.calendarId==='appointments'||e.calendarId==='parent1'||e.source==='task'||e.title.startsWith('Solde :')));
+});

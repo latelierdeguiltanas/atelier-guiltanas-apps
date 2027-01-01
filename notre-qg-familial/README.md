@@ -2,11 +2,13 @@
 
 Application personnelle de coordination du foyer. **Code de démonstration public, dans un dossier autonome.** Les données réelles resteront privées dans une instance distincte. Nom de travail : Notre QG familial.
 
-## État de la version 0.3.0
+## État de la version 0.4.0
 
-Démonstration publique préremplie d'exemples entièrement fictifs, avec interface claire mobile. Le bouton « Ma vraie famille » permet d'initialiser un coffre local à partir d'un fichier JSON privé conservé hors dépôt, ou de restaurer un export chiffré. La phrase secrète reste sur l'appareil : PBKDF2-SHA-256 (600 000 itérations), sel aléatoire et AES-GCM-256 à IV aléatoire. Le coffre est verrouillé au rechargement. Les modifications sont enregistrées automatiquement sous forme chiffrée, les exports du coffre sont chiffrés. Pas de transmission de données, pas de compte, pas de synchronisation. Ne jamais déposer de fichier familial réel dans le dépôt. La démo et ses exports restent fictifs.
+Interface familiale colorée : cartes de personnes avec prénom, rôle et âge déclaré facultatif ; couleurs des calendriers, pictogrammes associés aux catégories, grands raccourcis et navigation explicite. La vue « Voir avec les enfants » présente aujourd'hui et demain, ainsi que le prochain séjour, sans modifier les données ni afficher le budget. Elle filtre les calendriers famille, enfants, anniversaires et voyages (ce n'est pas une protection d'accès ; ne pas diffuser d'informations sensibles dans ces calendriers).
 
-**Limites** : protection au repos seulement, pas une authentification serveur ni une protection contre un script malveillant sur la même origine, une extension, un appareil compromis ou un navigateur ouvert. Conserver une sauvegarde chiffrée et la phrase secrète, ne pas stocker de données médicales détaillées. La suppression des données navigateur efface le coffre.
+La démonstration publique est préremplie d'exemples entièrement fictifs. « Ma vraie famille » initialise un coffre local avec un fichier JSON privé conservé hors dépôt ou une sauvegarde chiffrée. Les personnes déjà importées peuvent être actualisées dans Famille avec le fichier corrigé ; seuls les profils existants correspondants et leurs calendriers sont mis à jour. Les événements, réservations, tâches, notes et autres profils restent intacts.
+
+**Sécurité et limites :** PBKDF2-SHA-256 (600 000 itérations), sel aléatoire et AES-GCM-256 à IV aléatoire. La phrase secrète reste sur l'appareil, le coffre est verrouillé au rechargement, modifications et exports du coffre chiffrés. Protection au repos seulement : pas de compte serveur, pas de synchronisation, pas d'audit complet. Ne jamais déposer de fichier familial réel dans le dépôt. La suppression des données navigateur efface le coffre. Conserver une sauvegarde chiffrée et la phrase secrète. Les âges affichés sont déclarés, pas calculés à partir de dates de naissance inconnues.
 
 - Accueil quotidien, semaine rapide, profils familiaux personnalisables et agendas individuels, accès direct aux tâches et aux séjours.
 - Agenda jour/semaine/mois/année, calendriers personnalisables et filtrables, création/édition/suppression, rendez-vous multijours, statuts, récurrences et modification d'une occurrence.

@@ -1,5 +1,10 @@
 # Matrice de recette
 
+## Version 0.4 — expérience familiale visuelle
+- 32/32 tests unitaires locaux verts : FAM-04 rôles/âges, FAM-05 import non destructif, KID-01 filtrage de la vue familiale.
+- UI-18 nouvelle vue familiale en lecture seule et rôles/âges ; UI-19 largeur 320/390 px ; UI-20 mise à jour des profils d’un coffre sans écraser ses événements. Recette CI en cours.
+- Les captures de recette CI contiennent uniquement des exemples fictifs. Encore aucun test sur Android physique ou avec des enfants réels.
+
 ## Version 0.3 — démo peuplée, mobile et coffre
 - 29/29 tests unitaires réussis localement, dont VAULT-01..03 (AES-GCM, écriture, mauvaise phrase, conflit, sauvegarde, restauration, intégrité).
 - UI-01 démarrage avec exemples fictifs, UI-15 création profil, UI-16 import fictif local, verrouillage et persistance, UI-17 export chiffré et séparation de la démo : 17/17 parcours Chromium réussis dans GitHub Actions (commit `03f607d8b7a04697e390f9e49c4e303fca5e8071`, [preuve navigateur](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53131188524/job/164527845733), [unitaires](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53131188524/job/164527845387), [Pages](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53131188427)). Test supplémentaire J−12 dans UI-01 après vérification de la page publiée.

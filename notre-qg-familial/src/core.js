@@ -1,5 +1,6 @@
 export const VERSION=1;
 export const STATUSES=['confirmed','planned','tentative','cancelled'];
+export const FAMILY_ROLES=['','papa','maman','grande-soeur','petite-soeur','grand-frere','petit-frere','parent','enfant','autre'];
 export const REPEATS=['none','daily','weekly','monthly','yearly'];
 export const CALENDAR_DEFAULTS=[
  {id:'family',name:'Famille',color:'#267b72'},{id:'parent1',name:'Parent 1',color:'#557fc9'},
@@ -28,7 +29,7 @@ export const dateLabel=(s,opts={day:'numeric',month:'long'})=>new Intl.DateTimeF
 export const euro=c=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(c/100);
 export function money(value){const s=String(value).trim().replace(',','.'); if(!/^\d+(\.\d{1,2})?$/.test(s))throw Error('Montant invalide (2 décimales maximum).');const [eu,ce='']=s.split('.');const n=Number(eu)*100+Number(ce.padEnd(2,'0'));if(!Number.isSafeInteger(n))throw Error('Montant trop élevé.');return n}
 export function emptyState(){return {version:VERSION,calendars:structuredClone(CALENDAR_DEFAULTS),members:structuredClone(DEFAULT_MEMBERS),events:[],tasks:[],bookings:[],notes:[],demo:false}}
-export function demoState(base=today()){const s=emptyState();s.demo=true;['Camille','Alex','Nina','Lou'].forEach((name,i)=>{s.members[i].name=name;s.calendars.find(c=>c.id===s.members[i].calendarId).name=name});s.events=[
+export function demoState(base=today()){const s=emptyState();s.demo=true;['Camille','Alex','Nina','Lou'].forEach((name,i)=>{s.members[i].name=name;s.members[i].familyRole=['papa','maman','grande-soeur','petite-soeur'][i];s.members[i].age=['','','9','5'][i];const c=s.calendars.find(c=>c.id===s.members[i].calendarId);c.name=name;c.color=['#2869cf','#d64c80','#20976d','#e58b1f'][i]});s.events=[
  {id:'sample1',title:'Sortie au parc',calendarId:'family',start:shift(base,1),end:shift(base,1),time:'14:00',endTime:'17:00',location:'Parc (exemple)',notes:'',status:'confirmed',repeat:'none',interval:1,until:'',exceptions:{}},
  {id:'sample2',title:'Activité des enfants',calendarId:'kids',start:base,end:base,time:'16:30',endTime:'17:30',location:'',notes:'',status:'confirmed',repeat:'weekly',interval:1,until:'',exceptions:{}},
  {id:'sample3',title:'Rendez-vous à confirmer',calendarId:'appointments',start:shift(base,3),end:shift(base,3),time:'09:00',endTime:'10:00',location:'',notes:'',status:'tentative',repeat:'none',interval:1,until:'',exceptions:{}},
@@ -56,6 +57,8 @@ export function validateBooking(b,calendars){
 }
 export function validateMember(m,calendars){
  if(!m||!idOk(m.id)||!isText(m.name)||!m.name.trim()||m.name.length>80||!['adult','child','other'].includes(m.role)||!calendars.some(c=>c.id===m.calendarId)||typeof m.birthYear!=='string'||(m.birthYear!==''&&!/^(19|20)\d\d$/.test(m.birthYear)))throw Error('Profil familial invalide.');
+ if(m.familyRole!==undefined&&!FAMILY_ROLES.includes(m.familyRole))throw Error('Rôle familial invalide.');
+ if(m.age!==undefined&&(typeof m.age!=='string'||(m.age!==''&&(!/^\d{1,3}$/.test(m.age)||Number(m.age)>120))))throw Error('Âge invalide.');
  return m;
 }
 export function normalizeState(s){
@@ -77,6 +80,27 @@ export function validateState(input){
  for(const t of s.tasks){if(!idOk(t.id)||!isText(t.title)||!t.title.trim()||!isText(t.list)||!t.list.trim()||typeof t.done!=='boolean'||(t.due!==''&&!validDate(t.due))||(t.assignee!==''&&!s.calendars.some(c=>c.id===t.assignee)))throw Error('Tâche invalide.')}
  for(const n of s.notes){if(!idOk(n.id)||!isText(n.title)||!n.title.trim()||!isText(n.text)||!isText(n.kind))throw Error('Note invalide.')}
  return s;
+}
+// Une mise à jour des profils depuis un fichier privé ne touche jamais les activités, séjours ou listes.
+export function mergeMemberProfiles(current,source){
+ const old=validateState(current),incoming=validateState(source),next=structuredClone(old);
+ let count=0;
+ for(const member of next.members){
+  const found=incoming.members.find(m=>m.id===member.id&&m.calendarId===member.calendarId);
+  if(!found)continue;
+  const sourceCal=incoming.calendars.find(c=>c.id===found.calendarId),targetCal=next.calendars.find(c=>c.id===member.calendarId);
+  for(const key of ['name','role','birthYear','familyRole','age'])if(found[key]!==undefined)member[key]=found[key];
+  if(sourceCal&&targetCal){targetCal.name=found.name;targetCal.color=sourceCal.color}
+  count++;
+ }
+ if(!count)throw Error('Aucun profil correspondant dans ce fichier.');
+ return {state:validateState(next),count};
+}
+// Aperçu pour regarder ensemble. Ne constitue pas un contrôle d'accès.
+// Les rendez-vous des adultes, échéances financières, tâches et notes sont volontairement exclus.
+export function familyViewItems(state,from,to){
+ const allowed=['family','kids','birthdays','travel',...state.members.filter(m=>m.role==='child').map(m=>m.calendarId)];
+ return occurrences(state.events,state.bookings,from,to,allowed).filter(x=>x.status!=='cancelled');
 }
 export function saveState(storage,state){const normalized=validateState(state);storage.setItem('qg-family-v1',JSON.stringify(normalized));return normalized}
 export function loadState(storage){const raw=storage.getItem('qg-family-v1');return raw?validateState(JSON.parse(raw)):emptyState()}
