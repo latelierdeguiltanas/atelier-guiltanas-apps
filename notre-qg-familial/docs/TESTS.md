@@ -1,5 +1,11 @@
 # Matrice de recette
 
+## Version 0.3 — démo peuplée, mobile et coffre
+- 29/29 tests unitaires réussis localement, dont VAULT-01..03 (AES-GCM, écriture, mauvaise phrase, conflit, sauvegarde, restauration, intégrité).
+- UI-01 démarrage avec exemples fictifs, UI-15 création profil, UI-16 import fictif local, verrouillage et persistance, UI-17 export chiffré et séparation de la démo : CI à vérifier.
+- Tentative locale Chromium impossible : binaire absent ; recette GitHub Actions requise.
+- Pas de validation matérielle Android, pas de synchronisation ou audit de sécurité complet.
+
 ## Version 0.2 — nouvelle interface et profils
 - **26/26 tests unitaires réussis localement et dans GitHub Actions** : les 21 précédents et cinq scénarios supplémentaires.
 - Parcours Chromium existants adaptés à l’accueil, complétés par UI-11 à UI-14 (14/14 scénarios réussis dans GitHub Actions).

@@ -2,9 +2,11 @@
 
 Application personnelle de coordination du foyer. **Code de démonstration public, dans un dossier autonome.** Les données réelles resteront privées dans une instance distincte. Nom de travail : Notre QG familial.
 
-## État de la version 0.2.0
+## État de la version 0.3.0
 
-Prototype local de démonstration public, sans compte, sans serveur, sans synchronisation. Une copie autonome personnelle peut être créée hors GitHub : sans réseau, sans stockage automatique, avec export manuel non chiffré. Ne jamais déposer cette copie dans le dépôt. Ne pas utiliser pour des données réelles : le stockage local et les sauvegardes JSON sont en clair. Les exemples sont entièrement fictifs, et aucun membre réel du foyer n'est renseigné.
+Démonstration publique préremplie d'exemples entièrement fictifs, avec interface claire mobile. Le bouton « Ma vraie famille » permet d'initialiser un coffre local à partir d'un fichier JSON privé conservé hors dépôt, ou de restaurer un export chiffré. La phrase secrète reste sur l'appareil : PBKDF2-SHA-256 (600 000 itérations), sel aléatoire et AES-GCM-256 à IV aléatoire. Le coffre est verrouillé au rechargement. Les modifications sont enregistrées automatiquement sous forme chiffrée, les exports du coffre sont chiffrés. Pas de transmission de données, pas de compte, pas de synchronisation. Ne jamais déposer de fichier familial réel dans le dépôt. La démo et ses exports restent fictifs.
+
+**Limites** : protection au repos seulement, pas une authentification serveur ni une protection contre un script malveillant sur la même origine, une extension, un appareil compromis ou un navigateur ouvert. Conserver une sauvegarde chiffrée et la phrase secrète, ne pas stocker de données médicales détaillées. La suppression des données navigateur efface le coffre.
 
 - Accueil quotidien, semaine rapide, profils familiaux personnalisables et agendas individuels, accès direct aux tâches et aux séjours.
 - Agenda jour/semaine/mois/année, calendriers personnalisables et filtrables, création/édition/suppression, rendez-vous multijours, statuts, récurrences et modification d'une occurrence.
@@ -21,7 +23,7 @@ Prototype local de démonstration public, sans compte, sans serveur, sans synchr
 python3 -m http.server 8080
 ```
 
-Ouvrir http://localhost:8080. Ne pas exposer ce serveur de développement à Internet. Cliquer sur « Charger les exemples » pour explorer des données fictives. Les données restent dans le navigateur. La PWA n'a pas encore été testée sur Android réel.
+Ouvrir http://localhost:8080. Ne pas exposer ce serveur de développement à Internet. Un planning fictif est chargé automatiquement. Les données restent dans le navigateur. La PWA n'a pas encore été testée sur Android réel.
 
 ## Tests
 

@@ -25,7 +25,12 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  const check=(id)=>{passed.push(id);console.log('PASS '+id)};
  await page.goto(url);await waitHeading('Notre QG familial');assert.equal(await page.locator('.notice').innerText().then(x=>x.includes('Démo publique')),true);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
- check('UI-01 démarrage vide / largeur mobile 390px');
+ await page.locator('.member-chip').filter({hasText:'Camille'}).waitFor();
+ await page.locator('.today-card').getByRole('button',{name:/Activité des enfants/}).waitFor();
+ await nav('Séjours');assert.equal(await page.locator('.booking').count(),2);await nav('Accueil');
+ if(process.env.SCREENSHOT)await page.screenshot({path:process.env.SCREENSHOT,fullPage:true});
+ check('UI-01 démo préremplie / largeur mobile 390px');
+ await nav('Famille');page.once('dialog',d=>d.accept());await click('Vider le prototype');await nav('Accueil');
  await page.locator('.topbar').getByRole('button',{name:'＋ Événement',exact:true}).click();await field('title','Événement test');await field('time','11:00');await field('endTime','12:00');await save();
  await page.locator('.today-card').getByRole('button',{name:/Événement test/}).waitFor();
  await page.reload();await page.locator('.today-card').getByRole('button',{name:/Événement test/}).waitFor();await nav('Agenda');await page.locator('.day-summary').getByRole('button',{name:/Événement test/}).waitFor();check('UI-02 création et persistance après rechargement');
@@ -48,8 +53,23 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  await nav('Accueil');await page.locator('.member-chip').filter({hasText:'Profil fictif'}).click();await waitHeading('Notre agenda');assert.equal(await page.getByLabel('Profil fictif',{exact:true}).isChecked(),true);assert.equal(await page.getByLabel('Famille',{exact:true}).isChecked(),false);await page.getByRole('button',{name:'Tout afficher',exact:true}).click();assert.equal(await page.getByLabel('Famille',{exact:true}).isChecked(),true);check('UI-12 raccourci agenda individuel et retour tous les agendas');
  await nav('Séjours');await click('＋ Réservation');await field('title','Séjour budget inconnu');await select('status','planned');await save();const unknown=page.locator('.booking').filter({hasText:'Séjour budget inconnu'});await unknown.getByText('Budget et paiements à renseigner',{exact:true}).waitFor();await unknown.getByText('Prévu',{exact:true}).waitFor();assert.match(await page.locator('.metrics').innerText(),/250,00/);check('UI-13 budget inconnu sans inventer zéro');
  await nav('Accueil');await waitHeading('Notre QG familial');assert.equal(await page.locator('.member-chip').count(),4);await page.locator('.week-tile.current').click();await waitHeading('Notre agenda');await page.getByRole('button',{name:'Jour',exact:true}).waitFor();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await nav('Accueil');check('UI-14 tableau de bord, raccourci jour et largeur mobile');
- if(process.env.SCREENSHOT)await page.screenshot({path:process.env.SCREENSHOT,fullPage:true});
+ await nav('Famille');await click('＋ Membre');await field('name','Membre ajouté');await select('role','other');await save();await page.locator('.profile-card').filter({hasText:'Membre ajouté'}).waitFor();check('UI-15 création profil et agenda');
+ // Use a completely fictitious seed, not any real family information.
+ const seed=await page.evaluate(()=>JSON.parse(localStorage.getItem('qg-family-v1')));seed.members[0].name='Compte fictif privé';seed.calendars.find(c=>c.id===seed.members[0].calendarId).name='Compte fictif privé';seed.demo=false;
+ await nav('Accueil');await page.locator('.mode-action').click();
+ await page.locator('input[name=seed]').setInputFiles({name:'seed-fictif.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(seed))});
+ await field('password','phrase de test locale');await field('confirmation','phrase de test locale');await click('Créer mon espace');await page.locator('.member-chip').filter({hasText:'Compte fictif privé'}).waitFor();
+ assert.equal(await page.evaluate(()=>JSON.stringify(localStorage).includes('Compte fictif privé')),false);
+ await page.locator('.topbar').getByRole('button',{name:'＋ Événement',exact:true}).click();await field('title','Événement privé fictif');await save();await page.locator('.today-card').getByRole('button',{name:/Événement privé fictif/}).waitFor();
+ await page.reload();await waitHeading('Votre QG familial');assert.equal(await page.getByText('Compte fictif privé',{exact:true}).count(),0);
+ await click('Déverrouiller mon espace');await field('password','phrase incorrecte test');await click('Déverrouiller');await page.locator('#form-error').filter({hasText:'incorrecte'}).waitFor();
+ await field('password','phrase de test locale');await click('Déverrouiller');await page.locator('.member-chip').filter({hasText:'Compte fictif privé'}).waitFor();
+ await page.locator('.today-card').getByRole('button',{name:/Événement privé fictif/}).waitFor();assert.equal(await page.evaluate(()=>JSON.stringify(localStorage).includes('Événement privé fictif')),false);
+ check('UI-16 import local chiffré, persistance, verrouillage et déverrouillage');
+ await nav('Famille');const backupP=page.waitForEvent('download');await click('Sauvegarde chiffrée');const backup=await backupP;assert.match(backup.suggestedFilename(),/^qg-coffre-.*\.json$/);const backupText=await readFile(await backup.path(),'utf8');assert(!backupText.includes('Compte fictif privé'));assert(JSON.parse(backupText).ciphertext);
+ await page.locator('.mode-action').click();await click('Voir la démonstration');assert.equal(await page.getByText('Compte fictif privé',{exact:true}).count(),0);
+ check('UI-17 sauvegarde chiffrée et cloisonnement de la démo');
  assert.deepEqual(errors,[]);check('UI-10 aucune erreur JavaScript non gérée');
- console.log('RESULTAT '+passed.length+'/14 scénarios navigateur');
+ console.log('RESULTAT '+passed.length+'/17 scénarios navigateur');
  }finally{if(ctx)await ctx.close();if(browser)await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

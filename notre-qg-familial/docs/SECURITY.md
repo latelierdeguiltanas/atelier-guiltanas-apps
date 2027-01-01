@@ -25,3 +25,6 @@ Une copie HTML hors ligne peut être livrée directement au propriétaire dans s
 6. Hébergement privé **de l'instance réelle** (un dépôt privé n'est pas une application authentifiée). La démonstration publique sur Pages reste réservée aux exemples fictifs ; l'instance réelle nécessite une authentification vérifiée et une origine distincte.
 7. Plan de sauvegarde et récupération testé ; règles de suppression, purges, durée de conservation et réponse aux incidents.
 8. Tests réels sur les deux appareils avec données fictives ; validation par les deux adultes avant migration.
+
+## V0.3 : coffre local intermédiaire
+Le coffre utilise AES-GCM 256 bits, PBKDF2 SHA-256 600 000 itérations et sel de 16 octets, IV unique aléatoire de 12 octets à chaque écriture. Clé non extractible et conservée uniquement en mémoire. La démonstration demeure indépendante. Le fichier import initial est en clair et doit rester hors GitHub ; le coffre et ses exports sont chiffrés. Pas de transport, de partage ni de compte. Les scripts de la même origine, extensions et appareils compromis constituent des risques résiduels ; ne pas saisir de documents ni de détails médicaux réels. Une suppression du stockage local peut supprimer le coffre, donc sauvegarde chiffrée essentielle. La phrase secrète ne peut être récupérée.

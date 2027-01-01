@@ -28,13 +28,13 @@ export const dateLabel=(s,opts={day:'numeric',month:'long'})=>new Intl.DateTimeF
 export const euro=c=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(c/100);
 export function money(value){const s=String(value).trim().replace(',','.'); if(!/^\d+(\.\d{1,2})?$/.test(s))throw Error('Montant invalide (2 décimales maximum).');const [eu,ce='']=s.split('.');const n=Number(eu)*100+Number(ce.padEnd(2,'0'));if(!Number.isSafeInteger(n))throw Error('Montant trop élevé.');return n}
 export function emptyState(){return {version:VERSION,calendars:structuredClone(CALENDAR_DEFAULTS),members:structuredClone(DEFAULT_MEMBERS),events:[],tasks:[],bookings:[],notes:[],demo:false}}
-export function demoState(base=today()){const s=emptyState();s.demo=true;s.events=[
+export function demoState(base=today()){const s=emptyState();s.demo=true;['Camille','Alex','Nina','Lou'].forEach((name,i)=>{s.members[i].name=name;s.calendars.find(c=>c.id===s.members[i].calendarId).name=name});s.events=[
  {id:'sample1',title:'Sortie au parc',calendarId:'family',start:shift(base,1),end:shift(base,1),time:'14:00',endTime:'17:00',location:'Parc (exemple)',notes:'',status:'confirmed',repeat:'none',interval:1,until:'',exceptions:{}},
  {id:'sample2',title:'Activité des enfants',calendarId:'kids',start:base,end:base,time:'16:30',endTime:'17:30',location:'',notes:'',status:'confirmed',repeat:'weekly',interval:1,until:'',exceptions:{}},
  {id:'sample3',title:'Rendez-vous à confirmer',calendarId:'appointments',start:shift(base,3),end:shift(base,3),time:'09:00',endTime:'10:00',location:'',notes:'',status:'tentative',repeat:'none',interval:1,until:'',exceptions:{}},
  {id:'sample4',title:'Anniversaire (exemple)',calendarId:'birthdays',start:shift(base,5),end:shift(base,5),time:'',endTime:'',location:'',notes:'',status:'confirmed',repeat:'yearly',interval:1,until:'',exceptions:{}}
  ];s.tasks=[{id:'samplet',title:'Préparer le sac de sortie',list:'Maison',due:shift(base,1),done:false,assignee:'parent1'},{id:'samplet2',title:'Acheter des fruits',list:'Courses',due:'',done:false,assignee:''}];
- s.bookings=[{id:'sampleb',title:'Week-end nature (exemple)',calendarId:'travel',start:shift(base,12),end:shift(base,14),status:'tentative',total:24000,paid:6000,due:shift(base,8),location:'',reference:'',notes:''}];s.notes=[{id:'samplen',title:'Idées pour un week-end',text:'Balade, pique-nique, jeux.',kind:'Idée'}];return s}
+ s.bookings=[{id:'sampleb',title:'Week-end nature (exemple)',calendarId:'travel',start:shift(base,12),end:shift(base,14),status:'tentative',total:24000,paid:6000,due:shift(base,8),location:'',reference:'',notes:''},{id:'sampleb2',title:'Vacances à la mer (exemple)',calendarId:'travel',start:shift(base,35),end:shift(base,42),status:'planned',total:null,paid:null,due:'',location:'Destination à choisir',reference:'',notes:''}];s.notes=[{id:'samplen',title:'Idées pour un week-end',text:'Balade, pique-nique, jeux.',kind:'Idée'}];return s}
 const isText=x=>typeof x==='string'&&x.length<=10000;
 const idOk=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x);
 const timeOk=x=>typeof x==='string'&&(x===''||/^([01]\d|2[0-3]):[0-5]\d$/.test(x));
