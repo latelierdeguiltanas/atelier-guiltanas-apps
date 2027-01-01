@@ -2,7 +2,13 @@
 
 Application personnelle de coordination du foyer. **Code de démonstration public, dans un dossier autonome.** Les données réelles resteront privées dans une instance distincte. Nom de travail : Notre QG familial.
 
-## État de la version 0.8.0
+## État de la version 0.9.0
+
+**Installation PWA.** Depuis l’accueil ou Famille, bouton Installer : invitation du navigateur si disponible, instructions Android/Chrome, Safari iOS et PC sinon. Le QG installé ouvre le même espace familial mémorisé sur le même profil navigateur. Un seul lien privé partagé, à utiliser une fois par appareil ; l’effacement des données ou un verrouillage impose une réouverture. Aucun nouveau compte requis.
+
+**Services pour les vacances uniquement.** Dans Sorties, annuaire par pays et destination préremplie depuis la réservation, téléphones directs, cartes, sites sources, procédures et liens de recherche locaux. Contacts publics vérifiés dans la région de Tarragone / Reus / Montblanc ; ailleurs, annuaires officiels et recherche ciblée sans résultats inventés. Le taxi ordinaire n’est pas assimilé à un transport conventionné. Aucun suivi de santé, séance, dossier, analyse ni document médical prévu.
+
+**TimeTree et migration.** TimeTree indique que l’export n’est pas disponible et que son ancienne API est arrêtée ; une intégration MCP a été annoncée pour début 2027 (non disponible via notre QG à ce stade). La page Importer un agenda permet une demande d’export au support et l’import local d’un fichier iCalendar .ics obtenu par ailleurs, avec destination, aperçu, sélection, notes facultatives et dédoublonnage par agenda. Horaires convertis en Europe/Paris, journées entières et répétitions simples supportées ; les répétitions complexes ou exceptions sont signalées et exclues. Aucune connexion directe à TimeTree, aucune saisie automatique d’événements médicaux.
 
 **Scanner une liste de courses.** Dans À faire, photographier une liste imprimée ou manuscrite lisible, ou importer une image. Tesseract.js (6.0.1, langue française) s’exécute dans le navigateur avec le moteur, le worker et les données de langue servis par le site ; aucune photo n’est envoyée par l’application vers Supabase ou un service OCR. Prévisualisation, rotation, progression et correction dans un champ à raison d’un article par ligne. Les doublons identiques encore à acheter sont ignorés (y compris casse et accents), les articles terminés peuvent être ajoutés de nouveau. La confirmation crée de vraies tâches non cochées en liste Courses, enregistrées et synchronisées comme les autres tâches. Le moteur OCR classique est moins fiable sur l’écriture cursive et la photo floue ; une relecture est indispensable. Aucun service payant ni compte supplémentaire.
 
@@ -29,7 +35,7 @@ La démonstration publique est préremplie d'exemples entièrement fictifs. « M
 - Réservations intégrées à l'agenda sans double saisie ; montants en centimes, état de confirmation, solde, échéance.
 - Listes de tâches attribuables à des catégories locales et notes.
 - Sauvegarde/restauration JSON local, contrôle de structure, icônes et manifeste PWA, service worker de mise en cache du code.
-- **Pas encore livré** : comptes individuels, notifications système, vraie confidentialité par membre, documents, import ICS, tests Android réels, déploiement privé de l'instance réelle.
+- **Pas encore livré** : comptes individuels, notifications système, vraie confidentialité par membre, documents, import direct TimeTree, tests Android réels, déploiement privé de l'instance réelle.
 
 ## Essayer sur un ordinateur
 
@@ -49,7 +55,7 @@ npm test
 
 **Recette V0.1 GitHub Actions : 21 tests unitaires et 10 parcours navigateur réussis** ([preuve](https://github.com/latelierdeguiltanas/atelier-guiltanas-apps/actions/runs/53127379360)).
 
-Node 20+ ; aucun paquet tiers nécessaire pour le code ni les tests unitaires. Pour le parcours Chromium, installer Playwright dans un environnement de test : `npm install --no-save --ignore-scripts playwright@1.62.1`, puis `npx playwright install chromium` et `npm run test:browser`. La CI dédiée distingue les tests unitaires des tests navigateur, sans déploiement volontaire.
+Node 20+ ; les tests unitaires ne nécessitent pas de paquet tiers. Le moteur OCR est préparé avant la recette navigateur via bash scripts/prepare-ocr.sh. Pour le parcours Chromium, installer Playwright dans un environnement de test : `npm install --no-save --ignore-scripts playwright@1.62.1`, puis `npx playwright install chromium` et `npm run test:browser`. La CI dédiée distingue les tests unitaires des tests navigateur, sans déploiement volontaire.
 
 ## Pilotage
 

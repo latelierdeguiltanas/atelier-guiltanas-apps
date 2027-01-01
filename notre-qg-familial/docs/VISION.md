@@ -8,14 +8,14 @@ Le but n'est pas de reproduire TimeTree. Il s'agit de conserver les usages appr�
 - Saisies rapides avec valeurs par défaut, vues filtrées par catégorie et personne, affichage de la disponibilité sans révéler un événement privé.
 - Les confirmations et changements de date sont visibles aux deux adultes ; historique et correction faciles.
 - Temps, démarches, budget, projets et vie quotidienne sont utiles, mais un module ne doit pas surcharger l'écran principal.
-- Les deux adultes sont administrateurs du foyer par défaut (choix à valider). Aucun compte enfant requis en V1.
+- Un seul accès familial partagé par les adultes, mémorisé sur chaque appareil ; aucun compte individuel ou enfant requis pour le moment.
 - Le code et la démonstration peuvent être publics ; l'instance et les données de chaque foyer doivent rester strictement privées.
 
 ## Parcours principaux
 
 1. **Agenda partagé** : « Qui fait quoi aujourd'hui ? » Mois/semaine/jour/année, recherche, agenda personnel, commun, enfants, anniversaires, travail, soins, école, vacances, autres agendas configurables. Événement partagé/privé, statut, localisation, responsable, notes, récurrences, modifications ponctuelles, invitation, rappel, couleur.
 2. **Voyages / réservations / sorties** : idée → à vérifier → option → réservé → terminé/annulé, dates et destinations, participants, prix, acomptes, solde et échéances, conditions d'annulation, contacts, justificatifs si stockage sûr, checklist de départ, trajet et liens utiles. Comparer les possibilités sans engager de dépense.
-3. **Rendez-vous et soins** : informations purement logistiques (date, créneau, lieu, transport, accompagnement, préparation, rappel, confirmation). Série récurrente, séance déplacée, organisation autour des vacances, liste des contacts si consentement. Pas de diagnostic, de recommandations cliniques, de résultats d'analyse ou de dossier médical dans la première version. Pas d'affichage de détails médicaux sur écran verrouillé. Les séances sont planifiées uniquement conformément aux créneaux communiqués par l'équipe de soins.
+3. **Services utiles pour les vacances** : annuaire de centres accueillant des demandes de dialyse vacancière, taxis et transports, contacts vérifiés et sites sources, informations pratiques selon le pays. Aucun suivi médical, planification de soins dédiée, résultats, dossier de santé ni documents médicaux. Les rendez-vous ordinaires restent disponibles dans l’agenda familial.
 4. **Enfants, école et activités** : réunions, sport, anniversaires, horaires, autorisations, affaires à préparer, qui emmène/cherche, vacances scolaires éventuellement importées depuis une source vérifiée. Aucune photo ni donnée scolaire sensible dans les premiers tests.
 5. **Listes et tâches** : courses communes, maison, démarches, cadeaux, projets, attribution, échéance et récurrence, priorité, checklist d'un événement, historique et répartition de la charge.
 6. **Budget des sorties et du foyer** : prévision, engagé, payé, à payer, remboursements et échéances. Pas de connexion bancaire en V1 ; aucun identifiant bancaire ni donnée sensible par défaut.

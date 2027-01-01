@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 — installation, vacances pratiques et migration agenda
+- Bouton Installer et guide de secours, même lien familial mémorisé par appareil.
+- Annuaire de voyage : centres de dialyse vacancière et taxis, pays, contacts vérifiés, téléphone, itinéraire, sources et démarches. Pas de suivi médical.
+- Import iCalendar local par agenda, sélection préalable, descriptions facultatives, répétitions simples et doublons ; série complexe signalée. TimeTree : annonce officielle, support et import prêt pour un fichier compatible, aucune connexion directe non autorisée.
+
 ## 0.8.0 — scanner les listes de courses
 - Capture caméra arrière ou image importée, reconnaissance OCR française sur appareil, progression et rotation.
 - Correction du texte avant ajout groupé, quantités conservées, doublons ouverts ignorés, articles à cocher et synchronisation habituelle.

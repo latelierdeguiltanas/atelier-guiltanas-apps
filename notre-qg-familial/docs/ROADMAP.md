@@ -24,10 +24,10 @@ Date : 1er janvier 2027. Suivi des usages du projet QG familial, tickets identif
 | QG-07 | P0 | Synchronisation | Synchroniser deux téléphones | À faire | SYNC-01..09 à créer |
 | QG-08 | P0 | Notifications | Rappels système et événements modifiés | À faire | NOTIF-01..08 à créer |
 | QG-09 | P0 | Données | Sauvegarde, restauration et mode hors connexion | Partiel | DATA-01..04; UI-08,09; sauvegardes backend à créer |
-| QG-10 | P0 | Migration | Transition progressive depuis TimeTree | À faire | MIG-01..07 à créer |
+| QG-10 | P0 | Migration | Import ICS avec aperçu ; accès officiel TimeTree à attendre | Partiel | ICAL-01..03; UI-42 |
 | QG-11 | P1 | Réservations | Réservations, paiements et agenda lié | Validé — prototype local | RES-01..04; DATA-04; UI-04 |
-| QG-12 | P1 | Voyages | Dossiers de séjour et transition | À faire | TRIP-01..08 à créer |
-| QG-13 | P1 | Rendez-vous | Logistique des rendez-vous récurrents et accompagnement | Partiel | REC-04,05; RES-04; RDV-01..06 à créer |
+| QG-12 | P1 | Voyages | Dossiers de séjour, annuaire pratique centre/taxi | Partiel | TRAVEL-01; UI-41 |
+| QG-13 | P1 | Vacances | Contacts et transports uniquement ; aucun suivi médical | Partiel | TRAVEL-01; UI-41 |
 | QG-14 | P1 | Enfants | École, activités et qui dépose/récupère | À faire | KIDS-01..06 à créer |
 | QG-15 | P1 | Listes | Courses, tâches et échéances | Implémenté localement | TASK-01; DATA-04; UI-05 |
 | QG-16 | P1 | Accueil | Aujourd'hui, semaine, ce qui reste à confirmer | Partiel | UI-01; DASH-01..06 à créer |
@@ -67,9 +67,9 @@ Détecter les conflits horaires et les événements qui recouvrent une réservat
 
 ### QG-05 — Authentification et foyer privé
 
-Deux comptes individuels, invitations à usage unique, accès limité au foyer, choix du backend et du budget.
+Un seul accès familial partagé et mémorisé sur chaque appareil, avec une option d’installation PWA. Les comptes individuels ne sont pas demandés à ce stade.
 
-**Acceptation** : Deux comptes invités partagent les catégories autorisées; compte extérieur rejeté; révocation et expiration efficaces; aucun secret frontend.
+**Acceptation** : Deux appareils ouvrent leur foyer à partir du même lien privé ; aucun secret familial ni donnée personnelle en clair dans le dépôt. Révocation par appareil non disponible.
 
 ### QG-06 — Calendriers personnels et visibilité côté serveur
 
@@ -97,7 +97,7 @@ JSON de test local déjà présent; cache shell; prévoir sauvegarde sécurisée
 
 ### QG-10 — Transition progressive depuis TimeTree
 
-Vérifier options actuelles autorisées; ICS import/export; saisie assistée, aperçu et rapprochement.
+Import ICS standard, aperçu et sélection par agenda, dédoublonnage. TimeTree : export non disponible selon le support, ancienne API arrêtée ; intégration officielle MCP annoncée pour début 2027, accès réel à vérifier lorsqu’elle sera disponible.
 
 **Acceptation** : Importer échantillon autorisé, récurrences et fuseau conservés; détecter doublons; annuler un import; coexistence puis décision utilisateur.
 
