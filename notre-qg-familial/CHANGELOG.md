@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 — filtres et lisibilité mobile
+- Tous et les quatre profils dans une seule rangée mobile ; initiales cohérentes avec les rôles affichés.
+- Test de persistance des personnes concernées dans le coffre privé après fermeture.
+
 ## 0.5.0 — événements multi-personnes
 - Choix d’un ou plusieurs membres avec cases colorées, sélection de toute la famille.
 - Badges nominatifs dans les listes et initiales colorées dans le mois, filtres individuels toutes catégories.

@@ -164,3 +164,11 @@ button,input,textarea,select{color-scheme:only light}
  .day{min-height:74px}
 }
 @media(max-width:365px){.participant-grid{grid-template-columns:1fr}.participant-option{grid-template-columns:35px minmax(0,1fr) 22px}.participant-art{width:35px;height:35px}.participant-info strong{font-size:14px}.mini-person{min-width:11px;height:12px;font-size:8px}.people-filter{font-size:11px}}
+
+/* V0.5.1 : les quatre personnes et Tous tiennent sur une seule rangée mobile. */
+@media(max-width:700px){
+ .people-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .people-filter{min-width:0;min-height:55px;flex-direction:column;justify-content:center;gap:3px;padding:5px 3px}
+ .people-filter>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .filter-person-avatar{font-size:21px;line-height:1}
+}

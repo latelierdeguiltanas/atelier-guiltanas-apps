@@ -54,7 +54,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  await page.locator('#editor input[value=m-adult2]').check();await page.locator('#editor input[value=m-child1]').check();await select('calendarId','appointments');await evidence('PEOPLE_FORM');await save();
  const shared=()=>page.locator('.day-summary .event-row').filter({hasText:'Rendez-vous partagé fictif'});
  await shared().waitFor();assert.equal(await shared().locator('.person-badge').count(),2);assert.match(await shared().innerText(),/Maman/);assert.match(await shared().innerText(),/Nina/);
- const mark=page.locator('.month-event').filter({hasText:'Rendez-vous partagé fictif'});assert.equal(await mark.locator('.mini-person').count(),2);await evidence('PEOPLE_MONTH');
+ const mark=page.locator('.month-event').filter({hasText:'Rendez-vous partagé fictif'});assert.equal(await mark.locator('.mini-person').count(),2);assert.deepEqual(await mark.locator('.mini-person').allTextContents(),['M','N']);assert.equal(await page.locator('.people-filter').evaluateAll(nodes=>new Set(nodes.map(x=>Math.round(x.getBoundingClientRect().top))).size),1);await evidence('PEOPLE_MONTH');
  check('UI-28 sélection multiple, toute la famille et badges dans le mois et le détail');
  await page.reload();await nav('Calendrier');await shared().waitFor();await shared().click();assert.equal(await page.locator('#editor input[value=m-adult2]').isChecked(),true);assert.equal(await page.locator('#editor input[value=m-child1]').isChecked(),true);assert.equal(await page.locator('#editor input:checked[name=participantIds]').count(),2);await click('Annuler');
  await page.locator('.people-filters [data-id=m-adult2]').click();await shared().waitFor();assert.equal(await shared().count(),1);
@@ -123,12 +123,12 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   assert.equal(await ip.evaluate(()=>JSON.stringify(localStorage).includes('Foyer invité fictif')),false);
   assert.equal(await ip.evaluate(p=>JSON.stringify(localStorage).includes(p),token.split('.')[1]),false);
   check('UI-24 lien familial : ouverture directe sans import, fragment supprimé');
-  await ip.locator('.topbar [data-action=add-event]').click();await ip.locator('#editor [name=title]').fill('Événement créé après invitation');
+  await ip.locator('.topbar [data-action=add-event]').click();await ip.locator('#editor [name=title]').fill('Événement créé après invitation');await ip.locator('#editor input[value=m-adult2]').check();await ip.locator('#editor input[value=m-child1]').check();
   await ip.getByRole('button',{name:'Enregistrer',exact:true}).click();
   await ip.locator('.today-card').getByRole('button',{name:/Événement créé après invitation/}).waitFor();
   await ip.close();const ip2=await invited.newPage();await ip2.goto(url);
   await ip2.locator('.member-chip').filter({hasText:'Foyer invité fictif'}).waitFor();
-  await ip2.locator('.today-card').getByRole('button',{name:/Événement créé après invitation/}).waitFor();
+  await ip2.locator('.today-card').getByRole('button',{name:/Événement créé après invitation/}).waitFor();assert.equal(await ip2.locator('.today-card .event-row').filter({hasText:'Événement créé après invitation'}).locator('.person-badge').count(),2);
   check('UI-25 ouverture de l’adresse normale et modifications conservées après fermeture');
   await ip2.locator('.mode-action').click();await ip2.getByRole('heading',{name:'Votre QG familial',exact:true}).waitFor();
   await ip2.reload();await ip2.getByRole('heading',{name:'Votre QG familial',exact:true}).waitFor();assert.equal(await ip2.getByText('Foyer invité fictif',{exact:true}).count(),0);
