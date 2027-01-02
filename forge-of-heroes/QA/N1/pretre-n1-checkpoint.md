@@ -1,6 +1,6 @@
-# Prêtre pur N1 — 12/16 critères acquis (75 %)
+# Prêtre pur N1 — 13/16 critères acquis (81,3 %)
 
-Le suivi calculé faisant foi est `centre-synchronisation/forge-n1/pure-finalization.json`. Les pourcentages comptent seize critères documentés par profil, jamais une probabilité d’absence de bug. Le suivi global atteint193/224 critères (86,2 %), avec dix profils sur quatorze terminés. Le Prêtre reste le seul profil actif ; Rôdeur, Sorcier et Voleur suivent ensuite.
+Le suivi calculé faisant foi est `centre-synchronisation/forge-n1/pure-finalization.json`. Les pourcentages comptent seize critères documentés par profil, jamais une probabilité d’absence de bug. Le suivi global atteint 194/224 critères (86,6 %), avec dix profils sur quatorze terminés. Le Prêtre reste le seul profil actif ; Rôdeur, Sorcier et Voleur suivent ensuite.
 
 ## Calculs et acquisitions
 
@@ -24,11 +24,21 @@ Les dix paires de voies et32 configurations des huit peuples/quatre âges sont c
 
 ## Hors connexion et garde-fous
 
-La réparation est précachée à l’URL exacte demandée par la fiche. Deux rechargements réellement hors connexion couvrent accès direct et installation individuelle. La suite générale compte161 exclusions réussies ; après l’ajustement isolé de cette URL de cache, six exclusions ciblées vérifient les empreintes des installations, le témoin hors connexion et le registre de progression. Les deux exécutions conservent leurs propres dates et preuves.
+La réparation est précachée à l’URL exacte demandée par la fiche. Deux rechargements réellement hors connexion couvrent accès direct et installation individuelle. La suite générale est rejouée : 169 exclusions réussies, dont huit nouvelles exclusions PDF ; après l’ajustement isolé de cette URL de cache, six exclusions ciblées vérifient les empreintes des installations, le témoin hors connexion et le registre de progression. Les deux exécutions conservent leurs propres dates et preuves.
+
+## PDF officiel et annexes
+
+96 fichiers privés réels contrôlés : 42 configurations du Prêtre dans les deux exporteurs (84 PDF), plus 12 PDF avec les choix d’Érudit et de Courtisan. Les cinq voies aux rangs1–3, les deux variantes de Vêtements sacrés, le rang3 de la deuxième colonne et les trente religions intégrées sont représentés. Cinq variantes supplémentaires couvrent Arwendée arc/lanceur en armure légère, Gorom AGI/CON sans armure et Sélenne AGI. Linnarré reste différée au rang4.
+
+Les résumés décrivent l’effet complet, conservent les choix et signalent les capacités inactives selon l’équipement. L’annexe conserve le texte source et ajoute le choix explicite. Le coût affiché distingue le coût de base du surcoût d’armure : Révélation divine d’Oumaros sous chemise de mailles affiche6PM (2+4). Ces informations imprimées ne certifient pas encore l’exécution des sorts dans la fiche.
+
+Les 14976 champs/widgets sont contrôlés indépendamment avec pypdf ; les pages contiennent du texte et les apparences des cases sont cohérentes. Dix pages ont été rendues et relues, dont deux annexes avec choix d’historique. Quatre téléchargements ont été effectués au clic dans Chromium : import du modèle officiel puis réexport, en393 et1280px. Le modèle fourni, les PDF créés et leurs images restent privés ; seules les métadonnées et empreintes sont déposées.
+
+Le périmètre PDF permet de reconstruire exactement les deux exporteurs précédents. Les anciennes preuves mécaniques sont conservées seulement hors du bloc PDF isolé. Le rapport brut de mise à jour Moine et sa preuve dérivée sont publiés ensemble, avec provenance de l’artefact CI ; six exclusions supplémentaires empêchent une preuve manquante, divergente ou défaillante de devenir complète.
 
 ## Encore ouvert
 
-Les trois critères d’effets R1/R2/R3 et le PDF officiel nécessitent leurs preuves propres. Les30 capacités divines empruntées, coûts, limites, cibles, durées et interactions de combat ne sont pas certifiés par des contrôles d’acquisition et de calcul permanent. Arshran et Möndovaël restent exclus du catalogue actuel et ne sont pas ajoutés par cette étape. Les hybrides, niveaux supérieurs, prestiges et extensions restent suivis séparément.
+Les trois critères d’effets R1/R2/R3 nécessitent leurs preuves propres. Les30 capacités divines empruntées, coûts, limites, cibles, durées et interactions de combat ne sont pas certifiés par des contrôles d’acquisition et de calcul permanent. Arshran et Möndovaël restent exclus du catalogue actuel et ne sont pas ajoutés par cette étape. Les hybrides, niveaux supérieurs, prestiges et extensions restent suivis séparément.
 
 ## Reproduction
 

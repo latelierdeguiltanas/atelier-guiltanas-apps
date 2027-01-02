@@ -1,12 +1,12 @@
 {
   "schema": "FOH_N1_PURE_FINALIZATION_V1",
-  "generatedAt": "2026-12-30T10:18:49.539Z",
+  "generatedAt": "2027-01-02T12:09:08.174Z",
   "sourceCommit": null,
-  "indexSha256": "da0f39c0dcdf455ceb625c8b7bd2d40a4f73fcef0109e461b095ea2ca74c75ab",
+  "indexSha256": "98d556718f34bf7f4a5ae1c9f91122a7179108a8be99c6cc6737f808095bb857",
   "runtimeCurrent": true,
   "indexScopeContinuity": {
     "beforeSha256": "518a214060b8da4ac758a849ee4ae16c62ee40fbe0efe41d87fbe9874e4d9f2a",
-    "afterSha256": "da0f39c0dcdf455ceb625c8b7bd2d40a4f73fcef0109e461b095ea2ca74c75ab",
+    "afterSha256": "98d556718f34bf7f4a5ae1c9f91122a7179108a8be99c6cc6737f808095bb857",
     "changed": "Reject extra mastery choices for profiles without that entitlement before inspecting its optional limits. Ordinary creation and exporter code exactly reconstruct the prior source. Mobile navigation places the same live-hero button between Back and Next in normal flow; no fixed control can cover navigation. Pure Warrior PDF summaries and stored choices are explicit; the shared exporter is exactly restored when those isolated additions are removed. UI lists selected pure-profile R1 choices independently of invalid starting gear; acquired ranks and final equipment validation remain unchanged. Resilient now emits its rank bonus against stunned/weakened in canonical creation and exports. Warrior powder mastery excluded (COF2 p187). Its Specialisation uses the same canonical preferred-category and thrown-dagger test as attack and critical; fixes lance-pierre/couteaux-de-lancer substring matches and missing thrown dagger damage. Applies to any owner of that Warrior ability, including grants. Other class rules and PDF exporter unchanged. Native sheet repairs canonical legacy Warrior preference/powder records at load, preserving actor identity and all play data. Old common Warrior matrices use swords/dagger/shield with swords preference; fresh equipment witnesses cover changed cases.",
     "preservedProfiles": "Profils non affectés par chaque étape exacte ; témoins antérieurs conservés, pas réétiquetés comme nouvelles exécutions."
   },
@@ -16,9 +16,9 @@
     "profiles": 14,
     "completed": 10,
     "completionPercent": 71.4,
-    "criteriaPassed": 193,
+    "criteriaPassed": 194,
     "criteriaTotal": 224,
-    "criteriaPercent": 86.2
+    "criteriaPercent": 86.6
   },
   "activeProfile": {
     "id": "class:pretre:cof2-lb-2024",
@@ -1408,8 +1408,9 @@
         {
           "id": "pdf",
           "name": "PDF officiel et annexes",
-          "status": "A_VERIFIER",
-          "detail": "Recette complète à rapprocher des preuves propres à ce profil."
+          "status": "ACQUIS",
+          "detail": "96 PDF privés contrôlés : 84 variantes des cinq voies et trente religions dans les deux exporteurs, 12 historiques, 14976 champs/widgets, dix pages relues et quatre téléchargements réels mobile/ordinateur. Choix divins et spirituels conservés, inactivité et surcoût d’armure imprimés.",
+          "evidence": "QA/N1/pretre-official-pdf.json"
         },
         {
           "id": "click",
@@ -1419,9 +1420,9 @@
           "evidence": "QA/N1/pretre-10-real-mobile-pairs.json"
         }
       ],
-      "passed": 12,
+      "passed": 13,
       "total": 16,
-      "percent": 75,
+      "percent": 81.3,
       "completed": false,
       "matrix": {
         "passed": 400,

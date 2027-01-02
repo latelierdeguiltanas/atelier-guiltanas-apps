@@ -199,8 +199,16 @@ for(const[name,file,change,ids]of [
  ['Monk missing actual download','moine-official-template-real-click.json',j=>{j.downloads=2;},['pdf']]
 ]){const p=qa+'/'+file,original=fs.readFileSync(p);try{const j=JSON.parse(original);change(j);fs.writeFileSync(p,JSON.stringify(j));const r=execute();for(const id of ids)assert.notEqual(monk(r).checks.find(c=>c.id===id).status,'ACQUIS',name);assert.equal(r.profiles.filter(p=>p.completed).length,9,name);cases.push({name,status:'PASS'});}finally{fs.writeFileSync(p,original);}}
 for(const file of ['forge-of-heroes/ENGINE/moine-combat.js','fiches-personnages/fiche/moine.js'])mutation('Missing Monk runtime invalidates closure: '+file,'pure-finalization-runtime.json',(j,p)=>{delete j.files[file];fs.writeFileSync(p,JSON.stringify(j));});
-const priest=r=>r.profiles.find(p=>p.name==='Prêtre');assert.equal(priest(base).passed,12,'Twelve documented Priest criteria have positive witnesses; spells and PDF remain open');assert(!priest(base).completed);
+const priest=r=>r.profiles.find(p=>p.name==='Prêtre');assert.equal(priest(base).passed,13,'Thirteen documented Priest criteria have positive witnesses; native spell effects remain open');assert(!priest(base).completed);
 for(const[name,file,change,ids]of [
+ ['Priest missing religion PDF','pretre-official-pdf.json',j=>{j.exports.pop();},['pdf']],
+ ['Priest duplicate exporter cannot replace choice','pretre-official-pdf.json',j=>{j.exports[j.exports.length-1]=j.exports[0];},['pdf']],
+ ['Priest stale creator PDF','pretre-official-pdf.json',j=>{j.indexSha256='stale';},['pdf']],
+ ['Priest stale shared exporter PDF','pretre-official-pdf.json',j=>{j.sharedExporterSha256='stale';},['pdf']],
+ ['Priest missing historical PDF hash','pretre-history-choices-pdf.json',j=>{delete j.exports[0].sha256;},['pdf']],
+ ['Priest missing PDF widget','pretre-pdf-widget-audit.json',j=>{j.rows.pop();},['pdf']],
+ ['Priest mismatched PDF visual hash','pretre-pdf-visual.json',j=>{j.pdfHashes[0]='stale';},['pdf']],
+ ['Priest missing actual downloaded PDF','prêtre-official-template-real-click.json',j=>{j.downloads=2;},['pdf']],
  ['Priest stale independent source','pretre-source-oracle.json',j=>{j.indexSha256='stale';},['r3','derived']],
  ['Priest missing divine replacement','pretre-specialists.json',j=>{j.rows.pop();},['r3','derived']],
  ['Priest missing foreign armor boundary','pretre-specialists.json',j=>{j.armorRows.pop();},['r3','derived']],

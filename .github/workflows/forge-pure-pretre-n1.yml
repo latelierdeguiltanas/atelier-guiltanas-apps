@@ -6,6 +6,7 @@ on:
       - '.github/workflows/forge-pure-pretre-n1.yml'
       - 'forge-of-heroes/index.html'
       - 'forge-of-heroes/native-progression.js'
+      - 'forge-of-heroes/progression/official-pdf-engine.js'
       - 'forge-of-heroes/ENGINE/pretre-source-repair.js'
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/n1_pretre*.cjs'
       - 'forge-of-heroes/FINAL_FREEZE_TESTS/pretre-*.json'
@@ -29,6 +30,8 @@ jobs:
           node-version: '22'
       - run: |
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pretre_scope.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pretre_pdf_scope.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pretre_pdf_checks.cjs
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pretre_source_oracle.cjs
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pretre_specialists.cjs
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_pretre_equipment_oracle.cjs

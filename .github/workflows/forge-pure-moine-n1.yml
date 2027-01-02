@@ -82,6 +82,7 @@ jobs:
         run: |
           node -e "if(!require('./forge-of-heroes/FINAL_FREEZE_TESTS/n1_moine_effect_checks.cjs').effects)process.exit(1)"
           node forge-of-heroes/FINAL_FREEZE_TESTS/n1_moine_pdf_checks.cjs
+          node forge-of-heroes/FINAL_FREEZE_TESTS/n1_moine_update_pair_guard.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
